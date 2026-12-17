@@ -1,0 +1,539 @@
+import fs from "node:fs";
+import path from "node:path";
+import YAML from "yaml";
+
+export const BASE_PATH = "/seo-hp-demo" as const;
+
+export interface CtaLink {
+  readonly label: string;
+  readonly microcopy?: string;
+  readonly url: string;
+}
+
+export interface SeoMeta {
+  readonly title: string;
+  readonly description: string;
+  readonly h1: string;
+}
+
+export interface CareerItem {
+  readonly period: string;
+  readonly company: string;
+  readonly role: string;
+  readonly work: string;
+}
+
+export interface CompanyValueItem {
+  readonly number: string;
+  readonly title: string;
+  readonly body: string;
+}
+
+export interface CompanyProfile {
+  readonly brand_name: string;
+  readonly legal_name: string;
+  readonly legal_name_kana: string;
+  readonly site_url: string;
+  readonly logo_asset: string;
+  readonly established: string;
+  readonly headquarters: {
+    readonly postal_code: string;
+    readonly prefecture: string;
+    readonly address_display: string;
+    readonly access_note: string;
+  };
+  readonly representative: {
+    readonly title: string;
+    readonly name: string;
+    readonly english_name: string;
+    readonly photo_asset: string;
+    readonly video_url: string;
+    readonly message_summary: string;
+    readonly career: readonly CareerItem[];
+  };
+  readonly values: readonly CompanyValueItem[];
+  readonly about_section: {
+    readonly eyebrow: string;
+    readonly heading: string;
+    readonly paragraphs: readonly string[];
+    readonly cta_label: string;
+    readonly cta_url: string;
+  };
+  readonly footer_aio_summary: {
+    readonly heading: string;
+    readonly body: string;
+  };
+}
+
+export interface BrandTokens {
+  readonly theme_mode: "light" | "dark" | "hybrid";
+  readonly brand_archetype_note: string;
+  readonly colors: {
+    readonly primary: string;
+    readonly accent: string;
+    readonly brand_coral: string;
+    readonly surface_light: string;
+    readonly surface_tint: string;
+    readonly surface_dark: string;
+    readonly contrast_cta: string;
+    readonly contrast_cta_hover: string;
+    readonly text_primary: string;
+    readonly text_muted: string;
+    readonly border_subtle: string;
+  };
+  readonly typography_scale: {
+    readonly font_family_ja: string;
+    readonly font_family_num: string;
+    readonly base_pc_px: number;
+    readonly base_sp_px: number;
+    readonly h1_pc_px: number;
+    readonly h1_sp_px: number;
+    readonly h2_pc_px: number;
+    readonly h2_sp_px: number;
+  };
+  readonly spacing_rhythm: {
+    readonly section_y_pc_px: number;
+    readonly section_y_sp_px: number;
+    readonly container_max_px: number;
+    readonly article_max_px: number;
+  };
+  readonly photo_tone: string;
+}
+
+export interface ServiceSpec {
+  readonly slug: "ai" | "sales-enablement" | "staffing" | "bootcamp";
+  readonly url_path: string;
+  readonly number: string;
+  readonly audience: string;
+  readonly name: string;
+  readonly short_summary: string;
+  readonly icon_name: string;
+  readonly headline: string;
+  readonly lead: string;
+  readonly pains: readonly string[];
+  readonly process_steps: readonly {
+    readonly step: string;
+    readonly title: string;
+    readonly description: string;
+  }[];
+  readonly deliverables: readonly string[];
+  readonly deliverable_cards: readonly {
+    readonly title: string;
+    readonly body: string;
+  }[];
+  readonly pricing_guide: {
+    readonly display_text: string;
+    readonly initial_fee_note: string;
+    readonly contract_term_note: string;
+  };
+  readonly fit_companies: readonly string[];
+  readonly non_fit_companies: readonly string[];
+  readonly related_case_slugs: readonly string[];
+  readonly related_column_slugs: readonly string[];
+  readonly related_solution_slugs: readonly string[];
+  readonly seo_meta: SeoMeta;
+}
+
+export interface CaseSpec {
+  readonly slug: string;
+  readonly title: string;
+  readonly industry: string;
+  readonly client_display: string;
+  readonly anonymization_level: "named" | "anonymized_permitted";
+  readonly thumbnail_asset: string;
+  readonly challenge: string;
+  readonly actions: readonly string[];
+  readonly result_summary: string;
+  readonly period: string;
+  readonly before_state: string;
+  readonly after_state: string;
+  readonly deliverables: readonly string[];
+  readonly kpis: readonly string[];
+  readonly related_service_slugs: readonly string[];
+  readonly solution_url: string;
+  readonly solution_label: string;
+  readonly related_column_slugs: readonly string[];
+  readonly published_at: string;
+  readonly seo_meta: SeoMeta;
+}
+
+export interface FaqSpec {
+  readonly category: string;
+  readonly question: string;
+  readonly answer: string;
+  readonly display_pages: readonly string[];
+}
+
+export interface IndustryLpSpec {
+  readonly stage: string;
+  readonly slug: string;
+  readonly url_path: string;
+  readonly industry_name: string;
+  readonly hero_headline: string;
+  readonly lead: string;
+  readonly industry_pains: readonly string[];
+  readonly market_context: string;
+  readonly approaches: readonly string[];
+  readonly fit_companies: readonly string[];
+  readonly non_fit_companies: readonly string[];
+  readonly pricing_note: string;
+  readonly faqs: readonly { readonly question: string; readonly answer: string }[];
+  readonly featured_case_slugs: readonly string[];
+  readonly related_area_slugs: readonly string[];
+  readonly download_slug?: string;
+  readonly seo_meta: SeoMeta;
+}
+
+export interface AreaLpSpec {
+  readonly stage: string;
+  readonly slug: string;
+  readonly url_path: string;
+  readonly area_name: string;
+  readonly hero_headline: string;
+  readonly lead: string;
+  readonly in_person_support_policy: string;
+  readonly local_context: string;
+  readonly covered_prefectures: readonly string[];
+  readonly approaches: readonly string[];
+  readonly fit_companies: readonly string[];
+  readonly non_fit_companies: readonly string[];
+  readonly pricing_note: string;
+  readonly faqs: readonly { readonly question: string; readonly answer: string }[];
+  readonly featured_case_slugs: readonly string[];
+  readonly related_industry_slugs: readonly string[];
+  readonly seo_meta: SeoMeta;
+}
+
+export interface ColumnSectionSpec {
+  readonly heading: string;
+  readonly paragraphs: readonly string[];
+  readonly bullets?: readonly string[];
+  readonly inline_link?: {
+    readonly prefix: string;
+    readonly label: string;
+    readonly href: string;
+    readonly suffix: string;
+  };
+}
+
+export interface ColumnArticleSpec {
+  readonly slug: string;
+  readonly title: string;
+  readonly category: string;
+  readonly published_at: string;
+  readonly updated_at: string;
+  readonly reading_minutes: number;
+  readonly target_keyword: string;
+  readonly related_service_slugs: readonly string[];
+  readonly related_case_slug: string;
+  readonly related_solution_url: string;
+  readonly related_solution_label: string;
+  readonly lead: string;
+  readonly summary_points: readonly string[];
+  readonly sections: readonly ColumnSectionSpec[];
+  readonly faqs: readonly { readonly question: string; readonly answer: string }[];
+  readonly seo_meta: SeoMeta;
+}
+
+export interface FormFieldSpec {
+  readonly name: string;
+  readonly label: string;
+  readonly type: string;
+  readonly required: boolean;
+  readonly placeholder?: string;
+  readonly options?: readonly string[];
+}
+
+export interface QuizQuestionSpec {
+  readonly id: string;
+  readonly question: string;
+  readonly options: readonly string[];
+  readonly correct_answer: string;
+  readonly verification_hint: string;
+}
+
+export interface SiteSpec {
+  readonly schema_version: string;
+  readonly company_profile: CompanyProfile;
+  readonly brand_tokens: BrandTokens;
+  readonly header: {
+    readonly logo_top_tagline: string;
+    readonly nav_items: readonly { readonly label: string; readonly url: string }[];
+    readonly primary_cta: CtaLink;
+    readonly secondary_cta: CtaLink;
+    readonly exclude_noise: {
+      readonly hide_search: boolean;
+      readonly hide_rss: boolean;
+    };
+  };
+  readonly hero_fv: {
+    readonly target_label: string;
+    readonly headline: string;
+    readonly subcopy: string;
+    readonly proof_badges: readonly {
+      readonly label: string;
+      readonly value: string;
+      readonly note?: string;
+    }[];
+    readonly visual: {
+      readonly type: string;
+      readonly asset_path: string;
+      readonly alt: string;
+    };
+    readonly primary_cta: CtaLink;
+    readonly secondary_cta: CtaLink;
+  };
+  readonly pain_points: {
+    readonly heading: string;
+    readonly items: readonly string[];
+    readonly shortcut_cards: readonly {
+      readonly label: string;
+      readonly summary: string;
+      readonly target_url: string;
+      readonly icon_name: string;
+    }[];
+  };
+  readonly metrics_before_after: {
+    readonly section_heading: string;
+    readonly footnote: string;
+    readonly company_metrics_4up: readonly {
+      readonly label: string;
+      readonly value: string;
+      readonly unit: string;
+    }[];
+    readonly before_after_cards: readonly {
+      readonly industry: string;
+      readonly before_label: string;
+      readonly before_value: string;
+      readonly period_and_action: string;
+      readonly after_label: string;
+      readonly after_value: string;
+      readonly highlight_tag: string;
+      readonly case_slug: string;
+    }[];
+  };
+  readonly standard_pricing: {
+    readonly plan_name: string;
+    readonly scope: string;
+    readonly duration: string;
+    readonly monthly_fee: string;
+    readonly monthly_tax_note: string;
+    readonly initial_fee: string;
+    readonly initial_fee_exemption: string;
+    readonly payment_note: string;
+    readonly summary_line: string;
+    readonly additional_note: string;
+  };
+  readonly top_process_grid: {
+    readonly heading: string;
+    readonly lead: string;
+    readonly steps: readonly {
+      readonly number: string;
+      readonly icon_name: string;
+      readonly title: string;
+      readonly description: string;
+    }[];
+  };
+  readonly services: readonly ServiceSpec[];
+  readonly reasons: {
+    readonly heading: string;
+    readonly zigzag_items: readonly {
+      readonly number: string;
+      readonly title: string;
+      readonly lead: string;
+      readonly body: string;
+      readonly visual_asset: string;
+      readonly visual_alt: string;
+    }[];
+    readonly comparison_table: {
+      readonly title: string;
+      readonly columns: readonly string[];
+      readonly rows: readonly {
+        readonly axis: string;
+        readonly values: readonly string[];
+      }[];
+    };
+    readonly promises_can_do: readonly string[];
+    readonly promises_cannot_do: readonly string[];
+  };
+  readonly cases: readonly CaseSpec[];
+  readonly flow: {
+    readonly heading: string;
+    readonly steps: readonly {
+      readonly step_number: string;
+      readonly title: string;
+      readonly description: string;
+      readonly inline_link_text?: string;
+      readonly inline_link_url?: string;
+    }[];
+  };
+  readonly faqs: readonly FaqSpec[];
+  readonly industry_lps: readonly IndustryLpSpec[];
+  readonly area_lps: readonly AreaLpSpec[];
+  readonly column_config: {
+    readonly sidebar_mini_form_enabled: boolean;
+    readonly excluded_widgets: readonly string[];
+    readonly common_bottom_link_groups: readonly {
+      readonly group_title: string;
+      readonly source_type: "services" | "area_lps" | "industry_lps";
+    }[];
+    readonly articles_meta: readonly ColumnArticleSpec[];
+  };
+  readonly forms: {
+    readonly customer_contact: {
+      readonly url: string;
+      readonly hide_global_nav: boolean;
+      readonly response_sla: string;
+      readonly submit_label: string;
+      readonly fields: readonly FormFieldSpec[];
+      readonly message_placeholder_example: string;
+      readonly reassurance_items: readonly string[];
+      readonly sales_separation_notice: string;
+    };
+    readonly sales_partnership: {
+      readonly url: string;
+      readonly notification_subject_prefix: string;
+      readonly accepted_topics: readonly string[];
+      readonly quiz_questions: readonly QuizQuestionSpec[];
+    };
+    readonly document_download: {
+      readonly enabled: boolean;
+      readonly url: string;
+      readonly lead: string;
+      readonly items: readonly {
+        readonly slug: string;
+        readonly title: string;
+        readonly summary: string;
+        readonly field_count: number;
+        readonly target_industry: string;
+        readonly toc: readonly string[];
+      }[];
+    };
+  };
+  readonly seo_aio: {
+    readonly canonical_base_url: string;
+    readonly top_seo_meta: SeoMeta;
+    readonly jsonld_types_enabled: readonly string[];
+    readonly target_keyword_map: readonly {
+      readonly url_path: string;
+      readonly primary_keyword: string;
+      readonly page_role: string;
+    }[];
+  };
+  readonly pages_meta: {
+    readonly services: SeoMeta;
+    readonly why_wah: SeoMeta;
+    readonly cases: SeoMeta;
+    readonly column: SeoMeta;
+    readonly document: SeoMeta;
+    readonly about: SeoMeta;
+    readonly contact: SeoMeta;
+    readonly contact_sales: SeoMeta;
+    readonly privacy: SeoMeta;
+    readonly legal: SeoMeta;
+    readonly terms: SeoMeta;
+  };
+  readonly legal_pages: {
+    readonly privacy_enacted_date: string;
+    readonly privacy_articles: readonly {
+      readonly title: string;
+      readonly paragraphs: readonly string[];
+    }[];
+    readonly tokushoho_rows: readonly {
+      readonly label: string;
+      readonly value: string;
+    }[];
+    readonly terms_sections: readonly {
+      readonly title: string;
+      readonly body: string;
+    }[];
+  };
+}
+
+let cachedSpec: SiteSpec | null = null;
+
+export function getSiteSpec(): SiteSpec {
+  if (cachedSpec) {
+    return cachedSpec;
+  }
+  const specPath = path.join(process.cwd(), "content", "site-spec.yaml");
+  const raw = fs.readFileSync(specPath, "utf8");
+  cachedSpec = YAML.parse(raw) as SiteSpec;
+  return cachedSpec;
+}
+
+export function assetUrl(assetPath: string): string {
+  const normalized = assetPath.startsWith("/") ? assetPath : `/${assetPath}`;
+  return `${BASE_PATH}${normalized}`;
+}
+
+export function canonicalUrl(urlPath: string): string {
+  const base = getSiteSpec().seo_aio.canonical_base_url.replace(/\/$/, "");
+  const normalized = urlPath.startsWith("/") ? urlPath : `/${urlPath}`;
+  if (normalized === "/") {
+    return `${base}/`;
+  }
+  if (/\.[a-z0-9]+$/i.test(normalized)) {
+    return `${base}${normalized}`;
+  }
+  return `${base}${normalized.endsWith("/") ? normalized : `${normalized}/`}`;
+}
+
+export function getServiceBySlug(slug: ServiceSpec["slug"]): ServiceSpec {
+  const found = getSiteSpec().services.find((s) => s.slug === slug);
+  if (!found) {
+    throw new Error(`Service not found in site-spec.yaml: ${slug}`);
+  }
+  return found;
+}
+
+export function getCaseBySlug(slug: string): CaseSpec | undefined {
+  return getSiteSpec().cases.find((c) => c.slug === slug);
+}
+
+export function getArticleBySlug(slug: string): ColumnArticleSpec | undefined {
+  return getSiteSpec().column_config.articles_meta.find((a) => a.slug === slug);
+}
+
+export function getIndustryLpBySlug(slug: string): IndustryLpSpec {
+  const found = getSiteSpec().industry_lps.find((lp) => lp.slug === slug);
+  if (!found) {
+    throw new Error(`Industry LP not found in site-spec.yaml: ${slug}`);
+  }
+  return found;
+}
+
+export function getAreaLpBySlug(slug: string): AreaLpSpec {
+  const found = getSiteSpec().area_lps.find((lp) => lp.slug === slug);
+  if (!found) {
+    throw new Error(`Area LP not found in site-spec.yaml: ${slug}`);
+  }
+  return found;
+}
+
+export function getFaqsForPage(pageKey: string): readonly FaqSpec[] {
+  return getSiteSpec().faqs.filter((f) => f.display_pages.includes(pageKey));
+}
+
+export function getBrandTokenCssText(): string {
+  const { colors, typography_scale, spacing_rhythm } = getSiteSpec().brand_tokens;
+  return `:root {
+  --color-primary: ${colors.primary};
+  --color-accent: ${colors.accent};
+  --color-brand-coral: ${colors.brand_coral};
+  --color-surface-light: ${colors.surface_light};
+  --color-surface-tint: ${colors.surface_tint};
+  --color-surface-dark: ${colors.surface_dark};
+  --color-contrast-cta: ${colors.contrast_cta};
+  --color-contrast-cta-hover: ${colors.contrast_cta_hover};
+  --color-text-primary: ${colors.text_primary};
+  --color-text-muted: ${colors.text_muted};
+  --color-border-subtle: ${colors.border_subtle};
+  --font-ja: ${typography_scale.font_family_ja};
+  --font-num: ${typography_scale.font_family_num};
+  --section-py-pc: ${spacing_rhythm.section_y_pc_px}px;
+  --section-py-sp: ${spacing_rhythm.section_y_sp_px}px;
+  --container-max: ${spacing_rhythm.container_max_px}px;
+  --article-max: ${spacing_rhythm.article_max_px}px;
+}`;
+}

@@ -1,105 +1,108 @@
 import Link from "next/link";
-import { BlueprintShell } from "@/components/blueprint/blueprint-shell";
-import { BreadcrumbNav } from "@/components/blueprint/breadcrumb-nav";
-import { CtaBanner } from "@/components/blueprint/cta-banner";
-import { RepresentativeCard } from "@/components/blueprint/representative-card";
-import styles from "@/components/blueprint/blueprint.module.css";
-import {
-  breadcrumbJsonLd,
-  organizationJsonLd,
-} from "@/lib/blueprint/json-ld";
-import {
-  ABOUT_AI_SUMMARY,
-  AI_STANDARD_PRICING,
-  REPRESENTATIVE_PROFILE,
-} from "@/lib/blueprint/site-data";
-import { COMPANY } from "@/lib/constants";
-import { renewalMetadata } from "@/lib/renewal-metadata";
+import { ArrowRight } from "lucide-react";
+import { Breadcrumbs } from "@/components/breadcrumbs";
+import { CtaBand } from "@/components/cta-band";
+import { PricingCard } from "@/components/pricing-card";
+import { SiteShell } from "@/components/site-shell";
+import { breadcrumbJsonLd, organizationJsonLd } from "@/lib/json-ld";
+import { buildPageMetadata } from "@/lib/metadata";
+import { assetUrl, getSiteSpec } from "@/lib/site-spec";
 
-export const metadata = renewalMetadata(
-  "会社概要・代表プロフィール",
-  "株式会社WorkAsHobby（東京都品川区西五反田・2023年創業）の会社概要、代表取締役 小泉頌二郎の経歴、事業内容、料金・初期費用の考え方をご紹介します。",
-  "/about",
-);
-
-const VALUES = [
-  {
-    number: "01",
-    title: "実装まで、やりきる。",
-    body: "考えたことを、現場で毎日使える形にする。戦略と実務をつなぎ、担当者が自走して業務を終えられるところまで向き合います。",
-  },
-  {
-    number: "02",
-    title: "速く、誠実に。",
-    body: "小さく試し、実務の反応から学んで改善する。できないことや確認が必要な前提も率直に共有し、チームと一緒に前へ進みます。",
-  },
-  {
-    number: "03",
-    title: "成果に、向き合う。",
-    body: "ツール導入や資料作成そのものを目的にしない。売上・コスト・時間にどんな変化が残るかを起点に支援を組み立てます。",
-  },
-] as const;
+export function generateMetadata() {
+  const spec = getSiteSpec();
+  return buildPageMetadata(spec.pages_meta.about, "/about/");
+}
 
 export default function AboutPage() {
+  const spec = getSiteSpec();
+  const cp = spec.company_profile;
+  const rep = cp.representative;
+
   const breadcrumbs = [
     { name: "ホーム", path: "/" },
-    { name: "会社概要", path: "/about" },
+    { name: "会社概要", path: "/about/" },
   ] as const;
 
   const jsonLd = [organizationJsonLd(), breadcrumbJsonLd(breadcrumbs)];
 
   return (
-    <BlueprintShell jsonLd={jsonLd}>
-      <BreadcrumbNav entries={breadcrumbs} />
+    <SiteShell jsonLd={jsonLd}>
+      <Breadcrumbs entries={breadcrumbs} />
 
-      <section className={styles.hero} aria-labelledby="about-hero-title">
-        <div className={styles.container}>
-          <span className={styles.eyebrow}>COMPANY OVERVIEW / ABOUT US</span>
-          <h1 id="about-hero-title" className={styles.heroTitle}>
-            会社概要・代表プロフィール
+      <section className="bg-white py-12 md:py-20">
+        <div className="container-main max-w-4xl">
+          <div className="wah-accent-rule mb-5 w-12" />
+          <h1 className="text-3xl font-bold tracking-tight text-[#121213] md:text-4xl">
+            {spec.pages_meta.about.h1}
           </h1>
-          <div className={styles.aiSummaryBox}>
-            <p className={styles.aiSummaryLabel}>
-              株式会社WorkAsHobbyの概要（提供領域・強み・標準条件）
-            </p>
-            <p className={styles.aiSummaryText}>{ABOUT_AI_SUMMARY}</p>
+          <div className="mt-6 space-y-4 text-[15px] leading-[1.9] text-[#121213]/85 md:text-base">
+            {cp.about_section.paragraphs.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
           </div>
-          <div className={styles.ctaGroup}>
-            <Link href="/contact" className={styles.ctaButton}>
-              無料相談・お問い合わせ
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+            <Link href="/contact/" className="btn-cta-primary w-full sm:w-auto">
+              <span>無料相談・お問い合わせ</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
-            <Link href="/why-wah" className={styles.secondaryButton}>
+            <Link href="/why-wah/" className="btn-cta-secondary w-full sm:w-auto">
               選ばれる理由を見る
             </Link>
           </div>
         </div>
       </section>
 
-      <section
-        id="representative"
-        className={styles.section}
-        aria-labelledby="rep-section-title"
-      >
-        <div className={styles.container}>
-          <div className={styles.sectionHeader}>
-            <p className={styles.sectionKicker}>01 / REPRESENTATIVE</p>
-            <h2 id="rep-section-title" className={styles.sectionTitle}>
-              代表プロフィール・経歴
-            </h2>
+      {/* Representative & Career (#F5F6F8) */}
+      <section className="section-pad bg-[var(--color-surface-tint)]">
+        <div className="container-main space-y-8">
+          <div className="grid items-center gap-8 rounded-2xl border border-[var(--color-border-subtle)] bg-white p-6 sm:p-10 lg:grid-cols-12">
+            <div className="lg:col-span-3">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={assetUrl(rep.photo_asset)}
+                alt={`${rep.title} ${rep.name}`}
+                width={220}
+                height={220}
+                className="h-44 w-44 rounded-2xl object-cover"
+              />
+            </div>
+            <div className="lg:col-span-9">
+              <p className="text-xs font-bold text-[var(--color-contrast-cta)]">
+                代表プロフィール
+              </p>
+              <h2 className="mt-1.5 text-2xl font-bold text-[#121213]">
+                {rep.title} {rep.name}
+              </h2>
+              <p className="font-num text-xs text-[var(--color-text-muted)]">
+                {rep.english_name}
+              </p>
+              <p className="mt-4 text-[15px] leading-[1.9] text-[#121213]/90">
+                {rep.message_summary}
+              </p>
+            </div>
           </div>
 
-          <RepresentativeCard showAboutLink={false} />
-
-          <div className={styles.card} style={{ marginTop: 24 }}>
-            <h3 className={styles.cardTitle}>代表略歴（確認済み経歴）</h3>
-            <dl className={styles.dlTable}>
-              {REPRESENTATIVE_PROFILE.career.map((item) => (
-                <div key={item.period} className={styles.dlRow}>
-                  <dt>{item.period}</dt>
-                  <dd>
-                    <strong>{item.company}</strong>（{item.role}）
-                    <br />
-                    <span style={{ color: "var(--muted)" }}>{item.work}</span>
+          <div className="rounded-2xl border border-[var(--color-border-subtle)] bg-white p-6 sm:p-8">
+            <h2 className="text-lg font-bold text-[#121213]">代表経歴</h2>
+            <dl className="mt-4 divide-y divide-[var(--color-border-subtle)]">
+              {rep.career.map((item) => (
+                <div
+                  key={item.period}
+                  className="grid gap-1.5 py-4 sm:grid-cols-12 sm:gap-6"
+                >
+                  <dt className="font-num text-sm font-bold text-[var(--color-brand-coral)] sm:col-span-3">
+                    {item.period}
+                  </dt>
+                  <dd className="sm:col-span-9">
+                    <p className="text-sm font-bold text-[#121213]">
+                      {item.company}
+                      <span className="ml-2 font-normal text-[var(--color-text-muted)]">
+                        {item.role}
+                      </span>
+                    </p>
+                    <p className="mt-1 text-sm leading-relaxed text-[var(--color-text-muted)]">
+                      {item.work}
+                    </p>
                   </dd>
                 </div>
               ))}
@@ -108,146 +111,92 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section
-        className={`${styles.section} ${styles.sectionWhite}`}
-        aria-labelledby="pricing-policy-title"
-      >
-        <div className={styles.container}>
-          <div className={styles.sectionHeader}>
-            <p className={styles.sectionKicker}>02 / VALUES &amp; PRICING POLICY</p>
-            <h2 id="pricing-policy-title" className={styles.sectionTitle}>
-              大切にしている姿勢と、料金・初期費用の考え方
+      {/* Values & Standard Pricing (#FFFFFF) */}
+      <section className="section-pad bg-white">
+        <div className="container-main space-y-12">
+          <div>
+            <div className="wah-accent-rule mb-4 w-12" />
+            <h2 className="text-2xl font-bold tracking-tight text-[#121213]">
+              大切にしている姿勢
             </h2>
-          </div>
-
-          <div className={styles.grid3} style={{ marginBottom: 28 }}>
-            {VALUES.map((val) => (
-              <article key={val.number} className={styles.cardTint}>
-                <span className={styles.badge}>VALUE {val.number}</span>
-                <h3 className={styles.cardTitle}>{val.title}</h3>
-                <p className={styles.cardBody}>{val.body}</p>
-              </article>
-            ))}
-          </div>
-
-          <div className={styles.card}>
-            <span className={styles.badge}>料金・初期費用の考え方</span>
-            <h3 className={styles.cardTitle}>{AI_STANDARD_PRICING.planName}</h3>
-            <p className={styles.cardBody} style={{ color: "var(--ink)" }}>
-              主事業のAI業務実装支援では、対象範囲と完成条件を着手前に合意し、分かりやすい標準条件でご案内しています。新規スタンダード（
-              {AI_STANDARD_PRICING.scope}／{AI_STANDARD_PRICING.duration}）は
-              <strong>{AI_STANDARD_PRICING.monthlyFee}</strong>、
-              <strong>{AI_STANDARD_PRICING.initialFee}</strong>
-              です（{AI_STANDARD_PRICING.payment}）。
-            </p>
-            <p style={{ fontSize: 13, color: "var(--muted)", margin: 0 }}>
-              ※ {AI_STANDARD_PRICING.note}
-            </p>
-            <div>
-              <Link href="/services" className={styles.inlineTextLink}>
-                サービス一覧・料金の詳細を見る →
-              </Link>
+            <div className="mt-6 grid gap-5 md:grid-cols-3">
+              {cp.values.map((val) => (
+                <div
+                  key={val.number}
+                  className="rounded-2xl border border-[var(--color-border-subtle)] bg-[var(--color-surface-tint)]/60 p-6"
+                >
+                  <span className="font-num text-2xl font-bold text-[var(--color-brand-coral)]">
+                    {val.number}
+                  </span>
+                  <h3 className="mt-2.5 text-lg font-bold text-[#121213]">
+                    {val.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--color-text-muted)]">
+                    {val.body}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
+
+          <PricingCard />
         </div>
       </section>
 
-      <CtaBanner
-        variant="mid"
-        heading="会社・体制・対応エリアについてのご質問もお気軽にどうぞ"
-        body="東京都品川区西五反田拠点での対面打ち合わせ、全国オンライン相談のいずれも対応しています。"
-      />
-
-      <section
-        id="company"
-        className={styles.section}
-        aria-labelledby="company-info-title"
-      >
-        <div className={styles.container}>
-          <div className={styles.sectionHeader}>
-            <p className={styles.sectionKicker}>03 / CORPORATE PROFILE</p>
-            <h2 id="company-info-title" className={styles.sectionTitle}>
-              法人基本情報
-            </h2>
-          </div>
-
-          <div className={styles.card}>
-            <dl className={styles.dlTable}>
-              <div className={styles.dlRow}>
-                <dt>会社名</dt>
-                <dd>{COMPANY.name}</dd>
-              </div>
-              <div className={styles.dlRow}>
-                <dt>代表者</dt>
-                <dd>{COMPANY.ceo}</dd>
-              </div>
-              <div className={styles.dlRow}>
-                <dt>創業</dt>
-                <dd>2023年</dd>
-              </div>
-              <div className={styles.dlRow}>
-                <dt>所在地</dt>
-                <dd>{COMPANY.address}</dd>
-              </div>
-              <div className={styles.dlRow}>
-                <dt>事業内容</dt>
-                <dd>
-                  <ul className={styles.commonLinksList} style={{ marginTop: 0 }}>
-                    <li>
-                      <Link href="/ai" className={styles.inlineTextLink}>
-                        AI活用支援（主事業：AI業務実装・コンサルティング）
-                      </Link>
-                    </li>
-                    <li>
-                      <Link
-                        href="/sales-enablement"
-                        className={styles.inlineTextLink}
-                      >
-                        営業組織づくり・研修
-                      </Link>
-                    </li>
-                    <li>
-                      <Link
-                        href="/services/staffing"
-                        className={styles.inlineTextLink}
-                      >
-                        副業人材マッチング・BPO
-                      </Link>
-                    </li>
-                    <li>
-                      <Link
-                        href="/services/bootcamp"
-                        className={styles.inlineTextLink}
-                      >
-                        副業支援プログラム
-                      </Link>
-                    </li>
-                  </ul>
+      {/* Corporate Profile Table (#F5F6F8) */}
+      <section className="section-pad bg-[var(--color-surface-tint)]">
+        <div className="container-main">
+          <h2 className="text-2xl font-bold tracking-tight text-[#121213]">
+            法人基本情報
+          </h2>
+          <div className="mt-6 rounded-2xl border border-[var(--color-border-subtle)] bg-white p-6 sm:p-8">
+            <dl className="divide-y divide-[var(--color-border-subtle)] text-sm">
+              <div className="grid gap-2 py-4 sm:grid-cols-4">
+                <dt className="font-bold text-[#121213]">会社名</dt>
+                <dd className="text-[var(--color-text-muted)] sm:col-span-3">
+                  {cp.legal_name}（{cp.brand_name}）
                 </dd>
               </div>
-              <div className={styles.dlRow}>
-                <dt>連絡先</dt>
-                <dd>
-                  メール：{COMPANY.emailDisplay}
+              <div className="grid gap-2 py-4 sm:grid-cols-4">
+                <dt className="font-bold text-[#121213]">代表者</dt>
+                <dd className="text-[var(--color-text-muted)] sm:col-span-3">
+                  {rep.title} {rep.name}
+                </dd>
+              </div>
+              <div className="grid gap-2 py-4 sm:grid-cols-4">
+                <dt className="font-bold text-[#121213]">創業</dt>
+                <dd className="text-[var(--color-text-muted)] sm:col-span-3">
+                  {cp.established}
+                </dd>
+              </div>
+              <div className="grid gap-2 py-4 sm:grid-cols-4">
+                <dt className="font-bold text-[#121213]">所在地</dt>
+                <dd className="text-[var(--color-text-muted)] sm:col-span-3">
+                  〒{cp.headquarters.postal_code} {cp.headquarters.address_display}
                   <br />
-                  電話：
-                  <a
-                    href={`tel:${COMPANY.tel}`}
-                    className={styles.inlineTextLink}
-                  >
-                    {COMPANY.tel}
-                  </a>
+                  <span className="text-xs">{cp.headquarters.access_note}</span>
                 </dd>
               </div>
-              <div className={styles.dlRow}>
-                <dt>お問い合わせ窓口</dt>
-                <dd>
-                  <Link href="/contact" className={styles.inlineTextLink}>
-                    サービス導入のご相談（お客様専用フォーム）
+              <div className="grid gap-2 py-4 sm:grid-cols-4">
+                <dt className="font-bold text-[#121213]">事業内容</dt>
+                <dd className="space-y-1.5 sm:col-span-3">
+                  {spec.services.map((service) => (
+                    <div key={service.slug}>
+                      <Link href={service.url_path} className="inline-text-link">
+                        {service.name}
+                      </Link>
+                    </div>
+                  ))}
+                </dd>
+              </div>
+              <div className="grid gap-2 py-4 sm:grid-cols-4">
+                <dt className="font-bold text-[#121213]">お問い合わせ窓口</dt>
+                <dd className="flex flex-wrap gap-x-5 gap-y-1.5 sm:col-span-3">
+                  <Link href="/contact/" className="inline-text-link">
+                    サービス導入の無料相談（お客様専用）
                   </Link>
-                  {" ／ "}
-                  <Link href="/contact/sales" className={styles.inlineTextLink}>
-                    営業・協業のご連絡（専用フォーム）
+                  <Link href="/contact/sales/" className="inline-text-link">
+                    営業・協業・取材のご連絡（専用フォーム）
                   </Link>
                 </dd>
               </div>
@@ -256,7 +205,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <CtaBanner variant="final" />
-    </BlueprintShell>
+      <CtaBand />
+    </SiteShell>
   );
 }

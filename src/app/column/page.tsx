@@ -1,133 +1,88 @@
 import Link from "next/link";
-import { BlueprintShell } from "@/components/blueprint/blueprint-shell";
-import { BreadcrumbNav } from "@/components/blueprint/breadcrumb-nav";
-import { ColumnCommonLinks } from "@/components/blueprint/column-common-links";
-import { CtaBanner } from "@/components/blueprint/cta-banner";
-import styles from "@/components/blueprint/blueprint.module.css";
-import {
-  breadcrumbJsonLd,
-  organizationJsonLd,
-} from "@/lib/blueprint/json-ld";
-import {
-  AI_STANDARD_PRICING,
-  COLUMN_ARTICLES,
-} from "@/lib/blueprint/site-data";
-import { renewalMetadata } from "@/lib/renewal-metadata";
+import { ArrowRight, Calendar, Clock } from "lucide-react";
+import { Breadcrumbs } from "@/components/breadcrumbs";
+import { ColumnBottomLinks } from "@/components/column-bottom-links";
+import { CtaBand } from "@/components/cta-band";
+import { SiteShell } from "@/components/site-shell";
+import { breadcrumbJsonLd, organizationJsonLd } from "@/lib/json-ld";
+import { buildPageMetadata } from "@/lib/metadata";
+import { getSiteSpec } from "@/lib/site-spec";
 
-export const metadata = renewalMetadata(
-  "AI業務実装・営業組織構築コラム一覧",
-  "法人向けAI導入の定着手順、AI業務コンサルの選び方と費用相場、属人化した法人営業の仕組み化手順など、実務判断に役立つ記事をまとめています。",
-  "/column",
-);
+export function generateMetadata() {
+  const spec = getSiteSpec();
+  return buildPageMetadata(spec.pages_meta.column, "/column/");
+}
 
 export default function ColumnIndexPage() {
+  const spec = getSiteSpec();
   const breadcrumbs = [
     { name: "ホーム", path: "/" },
-    { name: "コラム", path: "/column" },
+    { name: "実務コラム", path: "/column/" },
   ] as const;
 
   const jsonLd = [organizationJsonLd(), breadcrumbJsonLd(breadcrumbs)];
 
   return (
-    <BlueprintShell jsonLd={jsonLd}>
-      <BreadcrumbNav entries={breadcrumbs} />
+    <SiteShell jsonLd={jsonLd}>
+      <Breadcrumbs entries={breadcrumbs} />
 
-      <section className={styles.hero} aria-labelledby="column-index-title">
-        <div className={styles.container}>
-          <span className={styles.eyebrow}>COLUMN / 実務解説記事</span>
-          <h1 id="column-index-title" className={styles.heroTitle}>
-            AI業務実装・営業組織構築コラム
+      <section className="bg-white py-12 md:py-20">
+        <div className="container-main max-w-4xl">
+          <div className="wah-accent-rule mb-5 w-12" />
+          <h1 className="text-3xl font-bold tracking-tight text-[#121213] md:text-4xl">
+            {spec.pages_meta.column.h1}
           </h1>
-          <p className={styles.sectionLead} style={{ color: "var(--ink)" }}>
-            「導入したAIをどう業務定着させるか」「外部支援会社の費用と選び方をどう見極めるか」「営業の属人化をどう解消するか」など、法人担当者の実務判断に直結する解説記事を公開しています。
+          <p className="mt-4 text-[15px] leading-[1.85] text-[var(--color-text-muted)] md:text-base">
+            中堅・中小企業の経営者・事業責任者様に向けて、法人AI導入の定着手順、支援会社の選び方と費用相場、営業組織の仕組み化を実務目線で解説しています。
           </p>
         </div>
       </section>
 
-      <section className={styles.section} aria-labelledby="column-list-heading">
-        <div className={styles.container}>
-          <div className={styles.columnLayout}>
-            <div>
-              <h2
-                id="column-list-heading"
-                className={styles.sectionTitle}
-                style={{ marginBottom: 22 }}
+      <section className="section-pad bg-[var(--color-surface-tint)]">
+        <div className="container-main">
+          <div className="grid gap-6 md:grid-cols-3">
+            {spec.column_config.articles_meta.map((article) => (
+              <Link
+                key={article.slug}
+                href={`/column/${article.slug}/`}
+                className="group flex flex-col justify-between rounded-2xl border border-[var(--color-border-subtle)] bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#121213]/35 hover:shadow-[0_10px_28px_rgba(18,18,19,0.06)]"
               >
-                公開記事一覧（{COLUMN_ARTICLES.length}本）
-              </h2>
-              <div style={{ display: "grid", gap: 20 }}>
-                {COLUMN_ARTICLES.map((article) => (
-                  <article key={article.slug} className={styles.card}>
-                    <div
-                      style={{
-                        display: "flex",
-                        flexWrap: "wrap",
-                        gap: 10,
-                        alignItems: "center",
-                      }}
-                    >
-                      <span className={styles.badge}>{article.category}</span>
-                      <time
-                        dateTime={article.publishedAt}
-                        style={{ fontSize: 12.5, color: "var(--muted)" }}
-                      >
-                        公開：{article.publishedAt}
+                <div>
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--color-text-muted)]">
+                    <span className="rounded-full bg-[var(--color-surface-tint)] px-2.5 py-0.5 font-semibold text-[#121213]">
+                      {article.category}
+                    </span>
+                    <span className="inline-flex items-center gap-1">
+                      <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+                      <time dateTime={article.published_at}>
+                        {article.published_at}
                       </time>
-                      <span style={{ fontSize: 12.5, color: "var(--muted)" }}>
-                        読了目安：約{article.readingMinutes}分
-                      </span>
-                    </div>
-                    <h3 className={styles.cardTitle} style={{ fontSize: 20 }}>
-                      <Link href={`/column/${article.slug}`}>
-                        {article.title}
-                      </Link>
-                    </h3>
-                    <p className={styles.cardBody}>{article.lead}</p>
-                    <div>
-                      <Link
-                        href={`/column/${article.slug}`}
-                        className={styles.inlineTextLink}
-                      >
-                        この記事を読む →
-                      </Link>
-                    </div>
-                  </article>
-                ))}
-              </div>
-
-              <ColumnCommonLinks />
-            </div>
-
-            <aside className={styles.sidebarSticky} aria-label="無料相談のご案内">
-              <div className={styles.sidebarCtaCard}>
-                <span className={styles.badge}>初回相談無料</span>
-                <h2 style={{ fontSize: 18, margin: 0, lineHeight: 1.5 }}>
-                  AI業務実装・営業仕組み化の無料相談
-                </h2>
-                <p className={styles.cardBody}>
-                  記事の内容を自社業務へどう当てはめるか、1業務の優先度整理から無料でお話しできます。
-                </p>
-                <p style={{ fontSize: 12.5, color: "var(--deep)", margin: 0 }}>
-                  標準目安：{AI_STANDARD_PRICING.monthlyFee}／
-                  {AI_STANDARD_PRICING.duration}
-                </p>
-                <Link
-                  href="/contact"
-                  className={styles.ctaButton}
-                  style={{ width: "100%", minHeight: 46, padding: "10px 18px" }}
-                >
-                  無料相談を申し込む
-                </Link>
-                <Link href="/services" className={styles.inlineTextLink}>
-                  サービス・標準料金を見る →
-                </Link>
-              </div>
-            </aside>
+                    </span>
+                    <span className="inline-flex items-center gap-1">
+                      <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                      約{article.reading_minutes}分
+                    </span>
+                  </div>
+                  <h2 className="mt-3.5 text-lg font-bold leading-snug text-[#121213] group-hover:text-[var(--color-contrast-cta)]">
+                    {article.title}
+                  </h2>
+                  <p className="mt-2.5 text-sm leading-relaxed text-[var(--color-text-muted)]">
+                    {article.lead}
+                  </p>
+                </div>
+                <span className="mt-5 inline-flex items-center gap-1 text-xs font-bold text-[var(--color-contrast-cta)]">
+                  <span>記事を読む</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </span>
+              </Link>
+            ))}
           </div>
+
+          <ColumnBottomLinks />
         </div>
       </section>
 
-      <CtaBanner variant="final" />
-    </BlueprintShell>
+      <CtaBand />
+    </SiteShell>
   );
 }

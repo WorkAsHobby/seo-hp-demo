@@ -1,242 +1,258 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BlueprintShell } from "@/components/blueprint/blueprint-shell";
-import { BreadcrumbNav } from "@/components/blueprint/breadcrumb-nav";
-import { CtaBanner } from "@/components/blueprint/cta-banner";
-import styles from "@/components/blueprint/blueprint.module.css";
+import { ArrowRight, Check } from "lucide-react";
+import { Breadcrumbs } from "@/components/breadcrumbs";
+import { CtaBand } from "@/components/cta-band";
+import { SiteShell } from "@/components/site-shell";
+import { breadcrumbJsonLd, organizationJsonLd } from "@/lib/json-ld";
+import { buildPageMetadata } from "@/lib/metadata";
 import {
-  articleJsonLd,
-  breadcrumbJsonLd,
-  organizationJsonLd,
-} from "@/lib/blueprint/json-ld";
-import {
-  CASE_STUDIES,
-  COLUMN_ARTICLES,
-  PLACEHOLDER_BADGE,
-  getCaseStudyBySlug,
-} from "@/lib/blueprint/site-data";
-import { renewalMetadata } from "@/lib/renewal-metadata";
+  assetUrl,
+  getCaseBySlug,
+  getServiceBySlug,
+  getSiteSpec,
+} from "@/lib/site-spec";
 
 export function generateStaticParams() {
-  return CASE_STUDIES.map((item) => ({ slug: item.slug }));
+  return getSiteSpec().cases.map((item) => ({ slug: item.slug }));
 }
 
 export async function generateMetadata({
   params,
 }: {
-  readonly params: Promise<{ readonly slug: string }>;
-}): Promise<Metadata> {
+  params: Promise<{ slug: string }>;
+}) {
   const { slug } = await params;
-  const item = getCaseStudyBySlug(slug);
-  if (!item) {
-    return renewalMetadata("導入事例", "導入事例の詳細ページです。", "/cases");
-  }
-  return renewalMetadata(item.title, item.summary, `/cases/${item.slug}`);
+  const item = getCaseBySlug(slug);
+  if (!item) return {};
+  return buildPageMetadata(item.seo_meta, `/cases/${item.slug}/`);
 }
 
 export default async function CaseDetailPage({
   params,
 }: {
-  readonly params: Promise<{ readonly slug: string }>;
+  params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const item = getCaseStudyBySlug(slug);
-  if (!item) notFound();
+  const item = getCaseBySlug(slug);
+  if (!item) {
+    notFound();
+  }
+
+  const spec = getSiteSpec();
+  const relatedServices = item.related_service_slugs.map((s) =>
+    getServiceBySlug(s as "ai" | "sales-enablement" | "staffing" | "bootcamp"),
+  );
+  const otherCases = spec.cases.filter((c) => c.slug !== item.slug);
+  const relatedColumns = spec.column_config.articles_meta.filter((a) =>
+    item.related_column_slugs.includes(a.slug),
+  );
 
   const breadcrumbs = [
     { name: "ホーム", path: "/" },
-    { name: "導入事例", path: "/cases" },
-    { name: `事例モデル ${item.number}`, path: `/cases/${item.slug}` },
+    { name: "支援モデル・導入事例", path: "/cases/" },
+    { name: item.title, path: `/cases/${item.slug}/` },
   ] as const;
 
-  const otherCases = CASE_STUDIES.filter((entry) => entry.slug !== item.slug);
-  const relatedColumns = COLUMN_ARTICLES.filter((col) =>
-    item.relatedColumnSlugs.includes(col.slug),
-  );
-
-  const jsonLd = [
-    organizationJsonLd(),
-    breadcrumbJsonLd(breadcrumbs),
-    articleJsonLd({
-      headline: item.title,
-      description: item.summary,
-      path: `/cases/${item.slug}`,
-      datePublished: item.publishedAt,
-      dateModified: item.publishedAt,
-      type: "Article",
-    }),
-  ];
+  const jsonLd = [organizationJsonLd(), breadcrumbJsonLd(breadcrumbs)];
 
   return (
-    <BlueprintShell jsonLd={jsonLd}>
-      <BreadcrumbNav entries={breadcrumbs} />
+    <SiteShell jsonLd={jsonLd}>
+      <Breadcrumbs entries={breadcrumbs} />
 
-      <section className={styles.hero} aria-labelledby="case-detail-title">
-        <div className={styles.container}>
-          <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 14 }}>
-            <span className={styles.badge}>
-              CASE {item.number} / {item.category}
-            </span>
-            <span className={styles.placeholderBadge}>{PLACEHOLDER_BADGE}</span>
-          </div>
-          <h1 id="case-detail-title" className={styles.heroTitle}>
-            {item.title}
+      <section className="bg-white py-12 md:py-16">
+        <div className="container-main max-w-4xl">
+          <span className="inline-block rounded-full bg-[var(--color-surface-tint)] px-3.5 py-1 text-xs font-bold text-[#121213]">
+            {item.industry}
+          </span>
+          <h1 className="mt-4 text-2xl font-bold leading-snug tracking-tight text-[#121213] sm:text-4xl">
+            {item.seo_meta.h1}
           </h1>
-          <p className={styles.sectionLead} style={{ color: "var(--ink)" }}>
-            {item.summary}
-          </p>
-          <p style={{ fontSize: 13, color: "#7c2d12", marginTop: 12 }}>
-            ※ {item.statusNote}
-          </p>
-          <div className={styles.ctaGroup}>
-            <Link href="/contact" className={styles.ctaButton}>
-              この事例に近い業務を無料相談する
-            </Link>
-            <Link href={item.serviceHref} className={styles.secondaryButton}>
-              {item.serviceLabel}
-            </Link>
+
+          <div className="mt-6 overflow-hidden rounded-2xl border border-[var(--color-border-subtle)] bg-[var(--color-surface-tint)]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={assetUrl(item.thumbnail_asset)}
+              alt={item.title}
+              width={960}
+              height={540}
+              className="aspect-[16/9] w-full object-cover"
+            />
           </div>
+
+          <dl className="mt-8 grid gap-4 rounded-2xl border border-[var(--color-border-subtle)] bg-[var(--color-surface-tint)] p-6 sm:grid-cols-2">
+            <div>
+              <dt className="text-xs font-bold text-[var(--color-text-muted)]">
+                対象部門・モデル
+              </dt>
+              <dd className="mt-1 text-sm font-semibold text-[#121213]">
+                {item.client_display}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-xs font-bold text-[var(--color-text-muted)]">
+                標準支援期間
+              </dt>
+              <dd className="mt-1 text-sm font-semibold text-[#121213]">
+                {item.period}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-xs font-bold text-[var(--color-text-muted)]">
+                導入前の状態（Before）
+              </dt>
+              <dd className="mt-1 text-sm font-semibold text-[#121213]">
+                {item.before_state}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-xs font-bold text-[var(--color-contrast-cta)]">
+                定着後の状態（After）
+              </dt>
+              <dd className="mt-1 text-sm font-bold text-[#121213]">
+                {item.after_state}
+              </dd>
+            </div>
+          </dl>
         </div>
       </section>
 
-      <section className={styles.section} aria-labelledby="case-body-title">
-        <div className={styles.containerNarrow}>
-          <div className={styles.card} style={{ gap: 24 }}>
-            <div>
-              <span className={styles.badge}>01 / 導入前の課題</span>
-              <h2 id="case-body-title" className={styles.articleH2} style={{ marginTop: 10 }}>
-                背景と現場のボトルネック
-              </h2>
-              <p className={styles.articleParagraph}>{item.challenge}</p>
-            </div>
+      <section className="section-pad bg-[var(--color-surface-tint)]">
+        <div className="container-main max-w-4xl space-y-10">
+          <div className="rounded-2xl border border-[var(--color-border-subtle)] bg-white p-6 sm:p-8">
+            <h2 className="text-xl font-bold text-[#121213]">1. 導入前の課題</h2>
+            <p className="mt-3 text-[15px] leading-[1.9] text-[var(--color-text-muted)]">
+              {item.challenge}
+            </p>
+          </div>
 
-            <div>
-              <span className={styles.badge}>02 / 実施した支援アプローチ</span>
-              <h2 className={styles.articleH2} style={{ marginTop: 10 }}>
-                業務設計・実装・定着の進め方
+          <div className="rounded-2xl border border-[var(--color-border-subtle)] bg-white p-6 sm:p-8">
+            <h2 className="text-xl font-bold text-[#121213]">2. ご支援内容と進め方</h2>
+            <ul className="mt-4 space-y-3">
+              {item.actions.map((action, idx) => (
+                <li
+                  key={action}
+                  className="flex items-start gap-3 text-[15px] leading-relaxed text-[#121213]"
+                >
+                  <span className="font-num mt-0.5 text-sm font-bold text-[var(--color-brand-coral)]">
+                    0{idx + 1}
+                  </span>
+                  <span>{action}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-2">
+            <div className="rounded-2xl border border-[var(--color-border-subtle)] bg-white p-6">
+              <h2 className="text-lg font-bold text-[#121213]">
+                3. 整備・納品する実務資産
               </h2>
-              <ul className={styles.checkList}>
-                {item.approach.map((step) => (
-                  <li key={step}>
-                    <span className={styles.checkMark} aria-hidden="true">
-                      ✓
-                    </span>
-                    <span>{step}</span>
+              <ul className="mt-4 space-y-2.5">
+                {item.deliverables.map((deliv) => (
+                  <li
+                    key={deliv}
+                    className="flex items-start gap-2.5 text-sm leading-relaxed text-[#121213]"
+                  >
+                    <Check
+                      className="mt-1 h-4 w-4 shrink-0 text-[var(--color-contrast-cta)]"
+                      aria-hidden="true"
+                    />
+                    <span>{deliv}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className={styles.grid2}>
-              <div className={styles.cardTint}>
-                <h3 className={styles.cardTitle}>主な成果物イメージ</h3>
-                <ul className={styles.bulletList}>
-                  {item.deliverables.map((deliv) => (
-                    <li key={deliv}>{deliv}</li>
+            <div className="rounded-2xl border border-[var(--color-border-subtle)] bg-white p-6">
+              <h2 className="text-lg font-bold text-[#121213]">
+                4. 着手前に合意する主要確認指標（KPI）
+              </h2>
+              <ul className="mt-4 space-y-2.5">
+                {item.kpis.map((kpi) => (
+                  <li
+                    key={kpi}
+                    className="flex items-start gap-2.5 text-sm leading-relaxed text-[#121213]"
+                  >
+                    <Check
+                      className="mt-1 h-4 w-4 shrink-0 text-[#0d7596]"
+                      aria-hidden="true"
+                    />
+                    <span>{kpi}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div className="rounded-2xl border border-[var(--color-border-subtle)] bg-white p-6 sm:p-8">
+            <h2 className="text-lg font-bold text-[#121213]">
+              関連するサービス・支援ページ
+            </h2>
+            <div className="mt-4 flex flex-wrap gap-3">
+              {relatedServices.map((service) => (
+                <Link
+                  key={service.slug}
+                  href={service.url_path}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#121213]/20 px-4 py-2 text-xs font-bold text-[#121213] hover:bg-[#121213] hover:text-white"
+                >
+                  <span>{service.name}</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              ))}
+              <Link
+                href={item.solution_url}
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#121213]/20 px-4 py-2 text-xs font-bold text-[#121213] hover:bg-[#121213] hover:text-white"
+              >
+                <span>{item.solution_label}</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            </div>
+
+            {relatedColumns.length > 0 ? (
+              <div className="mt-6 border-t border-[var(--color-border-subtle)] pt-5">
+                <p className="text-xs font-bold text-[var(--color-text-muted)]">
+                  関連コラム
+                </p>
+                <ul className="mt-2.5 space-y-2">
+                  {relatedColumns.map((col) => (
+                    <li key={col.slug}>
+                      <Link
+                        href={`/column/${col.slug}/`}
+                        className="inline-text-link text-sm"
+                      >
+                        {col.title}
+                      </Link>
+                    </li>
                   ))}
                 </ul>
               </div>
-              <div className={styles.cardTint}>
-                <h3 className={styles.cardTitle}>効果を確認する指標（KPI例）</h3>
-                <ul className={styles.bulletList}>
-                  {item.expectedKpis.map((kpi) => (
-                    <li key={kpi}>{kpi}</li>
-                  ))}
-                </ul>
-              </div>
-            </div>
+            ) : null}
+          </div>
 
-            <div
-              className={styles.previewGuardNotice}
-              data-placeholder-boundary="case-metrics-and-voice"
-            >
-              <h3 style={{ fontSize: 16, margin: "0 0 8px" }}>
-                定量実績値・お客様の声（{PLACEHOLDER_BADGE}）
-              </h3>
-              <p style={{ margin: "0 0 8px" }}>{item.confirmedResultPlaceholder}</p>
-              <p style={{ margin: 0 }}>{item.customerVoicePlaceholder}</p>
+          <div>
+            <h2 className="text-xl font-bold text-[#121213]">他の支援モデル</h2>
+            <div className="mt-4 grid gap-4 md:grid-cols-2">
+              {otherCases.map((other) => (
+                <Link
+                  key={other.slug}
+                  href={`/cases/${other.slug}/`}
+                  className="rounded-2xl border border-[var(--color-border-subtle)] bg-white p-5 transition-colors hover:border-[#121213]/40"
+                >
+                  <span className="text-xs font-bold text-[var(--color-contrast-cta)]">
+                    {other.industry}
+                  </span>
+                  <p className="mt-1.5 text-sm font-bold text-[#121213]">
+                    {other.title}
+                  </p>
+                </Link>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
-      <CtaBanner
-        variant="mid"
-        heading="同様の課題をお持ちでしたら、まずは無料相談で業務を整理しませんか？"
-        body="元資料や現在の工程を伺い、1業務から着手した場合の進め方と標準料金の目安をお伝えします。"
-      />
-
-      <section
-        className={`${styles.section} ${styles.sectionTint}`}
-        aria-labelledby="case-links-title"
-      >
-        <div className={styles.container}>
-          <h2
-            id="case-links-title"
-            className={styles.sectionTitle}
-            style={{ marginBottom: 20 }}
-          >
-            関連サービス・他の導入事例・コラム
-          </h2>
-          <div className={styles.grid3}>
-            <div className={styles.card}>
-              <h3 className={styles.cardTitle}>関連サービス・専用ページ</h3>
-              <ul className={styles.commonLinksList}>
-                <li>
-                  <Link href={item.serviceHref} className={styles.inlineTextLink}>
-                    {item.serviceLabel}
-                  </Link>
-                </li>
-                <li>
-                  <Link href={item.solutionHref} className={styles.inlineTextLink}>
-                    {item.solutionLabel}
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/why-wah" className={styles.inlineTextLink}>
-                    WorkAsHobbyが選ばれる理由を見る
-                  </Link>
-                </li>
-              </ul>
-            </div>
-
-            <div className={styles.card}>
-              <h3 className={styles.cardTitle}>他の導入事例モデル</h3>
-              <ul className={styles.commonLinksList}>
-                {otherCases.map((other) => (
-                  <li key={other.slug}>
-                    <Link
-                      href={`/cases/${other.slug}`}
-                      className={styles.inlineTextLink}
-                    >
-                      {other.title}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className={styles.card}>
-              <h3 className={styles.cardTitle}>関連コラム記事</h3>
-              <ul className={styles.commonLinksList}>
-                {relatedColumns.map((col) => (
-                  <li key={col.slug}>
-                    <Link
-                      href={`/column/${col.slug}`}
-                      className={styles.inlineTextLink}
-                    >
-                      {col.title}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <CtaBanner variant="final" />
-    </BlueprintShell>
+      <CtaBand />
+    </SiteShell>
   );
 }

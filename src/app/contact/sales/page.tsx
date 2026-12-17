@@ -1,85 +1,55 @@
-import { BlueprintShell } from "@/components/blueprint/blueprint-shell";
-import { SalesContactForm } from "@/components/blueprint/sales-contact-form";
-import styles from "@/components/blueprint/blueprint.module.css";
-import {
-  breadcrumbJsonLd,
-  organizationJsonLd,
-} from "@/lib/blueprint/json-ld";
-import { renewalMetadata } from "@/lib/renewal-metadata";
+import Link from "next/link";
+import { Breadcrumbs } from "@/components/breadcrumbs";
+import { SalesContactForm } from "@/components/sales-contact-form";
+import { SiteShell } from "@/components/site-shell";
+import { breadcrumbJsonLd, organizationJsonLd } from "@/lib/json-ld";
+import { buildPageMetadata } from "@/lib/metadata";
+import { getSiteSpec } from "@/lib/site-spec";
 
-export const metadata = renewalMetadata(
-  "営業・協業・取材専用フォーム",
-  "株式会社WorkAsHobbyへのパートナー提携・協業・営業提案・取材のご連絡専用フォームです。サービス導入をご検討中のお客様は通常のお問い合わせフォームをご利用ください。",
-  "/contact/sales",
-);
+export function generateMetadata() {
+  const spec = getSiteSpec();
+  return buildPageMetadata(spec.pages_meta.contact_sales, "/contact/sales/");
+}
 
 export default function SalesContactPage() {
+  const spec = getSiteSpec();
+  const salesCfg = spec.forms.sales_partnership;
+
   const breadcrumbs = [
     { name: "ホーム", path: "/" },
-    { name: "お問い合わせ", path: "/contact" },
-    { name: "営業・協業専用フォーム", path: "/contact/sales" },
+    { name: "営業・協業・取材のご連絡", path: "/contact/sales/" },
   ] as const;
 
   const jsonLd = [organizationJsonLd(), breadcrumbJsonLd(breadcrumbs)];
 
   return (
-    <BlueprintShell
-      jsonLd={jsonLd}
-      minimalChrome
-      minimalNote="営業・協業・取材専用窓口"
-      isSalesForm
-    >
-      <section
-        className={styles.formCompactHero}
-        aria-labelledby="sales-contact-title"
-      >
-        <div className={styles.container}>
-          <h1
-            id="sales-contact-title"
-            className={styles.sectionTitle}
-            style={{ fontSize: "clamp(22px, 2.4vw, 30px)" }}
-          >
-            営業・協業・取材専用フォーム
+    <SiteShell jsonLd={jsonLd}>
+      <Breadcrumbs entries={breadcrumbs} />
+
+      <section className="bg-[var(--color-surface-tint)] py-12 md:py-16">
+        <div className="container-main max-w-3xl">
+          <span className="inline-block rounded-full bg-[#121213] px-3 py-1 text-xs font-bold text-white">
+            パートナー・メディア・法人提案専用窓口
+          </span>
+          <h1 className="mt-4 text-2xl font-bold tracking-tight text-[#121213] md:text-3xl">
+            {spec.pages_meta.contact_sales.h1}
           </h1>
-          <p
-            style={{
-              fontSize: 14,
-              color: "var(--muted)",
-              margin: "6px 0 0",
-              lineHeight: 1.7,
-            }}
-          >
-            お客様のご相談窓口と通知経路を分離しています（プレビュー確認専用／外部送信無効）。
+          <p className="mt-3 text-sm leading-relaxed text-[var(--color-text-muted)]">
+            協業・アライアンス、取材・登壇依頼、貴社サービスのご提案はこちらの専用フォームよりお送りください。サービス導入をご検討中のお客様は
+            <Link href="/contact/" className="inline-text-link mx-1">
+              お客様専用無料相談フォーム
+            </Link>
+            をご利用ください。
           </p>
-        </div>
-      </section>
 
-      <section className={styles.formPageSection}>
-        <div className={styles.container}>
-          <div className={styles.formLayoutGrid}>
-            <div className={styles.formCard}>
-              <SalesContactForm />
-            </div>
-
-            <aside className={styles.formAside} aria-label="営業・協業窓口のご案内">
-              <div className={styles.cardTint}>
-                <h2 style={{ fontSize: 16.5, margin: 0 }}>ご連絡にあたってのお願い</h2>
-                <ul className={styles.bulletList} style={{ fontSize: 13.5 }}>
-                  <li>
-                    当社事業（AI活用支援・営業組織づくり）との具体的な接点を明記してください。
-                  </li>
-                  <li>
-                    一斉送信・テンプレート営業等には返信いたしかねる場合があります。
-                  </li>
-                  <li>
-                    本窓口からのご連絡は「【営業・協業】」件名で担当者へ振り分けられます。
-                  </li>
-                </ul>
-              </div>
-            </aside>
+          <div className="mt-7">
+            <SalesContactForm
+              acceptedTopics={salesCfg.accepted_topics}
+              quizQuestions={salesCfg.quiz_questions}
+            />
           </div>
         </div>
       </section>
-    </BlueprintShell>
+    </SiteShell>
   );
 }

@@ -1,67 +1,61 @@
-import type { Metadata } from "next";
-import { Outfit, Noto_Sans_JP } from "next/font/google";
-import { SITE_DESCRIPTION, SITE_NAME, siteUrl } from "@/lib/constants";
+import type { Metadata, Viewport } from "next";
+import { Noto_Sans_JP, Outfit } from "next/font/google";
 import "./globals.css";
+import { getBrandTokenCssText, getSiteSpec } from "@/lib/site-spec";
+
+const notoSansJp = Noto_Sans_JP({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-noto-sans-jp",
+  display: "swap",
+});
 
 const outfit = Outfit({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-outfit",
-  subsets: ["latin"],
   display: "swap",
 });
 
-const notoSansJP = Noto_Sans_JP({
-  variable: "--font-noto-sans-jp",
-  subsets: ["latin"],
-  weight: ["400", "500", "700", "900"],
-  display: "swap",
-});
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#121213",
+};
 
-export const metadata: Metadata = {
-  title: {
-    default: `${SITE_NAME} | 人が動けば、事業は動く。`,
-    template: `%s | ${SITE_NAME}`,
-  },
-  description: SITE_DESCRIPTION,
-  metadataBase: new URL(siteUrl("/")),
-  robots: {
-    index: false,
-    follow: false,
-    googleBot: {
+export function generateMetadata(): Metadata {
+  const spec = getSiteSpec();
+  return {
+    metadataBase: new URL(spec.seo_aio.canonical_base_url),
+    title: {
+      default: spec.seo_aio.top_seo_meta.title,
+      template: `%s`,
+    },
+    description: spec.seo_aio.top_seo_meta.description,
+    robots: {
       index: false,
       follow: false,
-    },
-  },
-  openGraph: {
-    type: "website",
-    locale: "ja_JP",
-    siteName: SITE_NAME,
-    title: `${SITE_NAME} | 人が動けば、事業は動く。`,
-    description: SITE_DESCRIPTION,
-    url: siteUrl("/"),
-    images: [
-      {
-        url: siteUrl("/images/renewal/possibility-loop.webp"),
-        width: 1536,
-        height: 1024,
-        alt: "WorkAsHobby — AIを、事業の成果へ。",
+      googleBot: {
+        index: false,
+        follow: false,
       },
-    ],
-  },
-};
+    },
+  };
+}
 
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const tokenCss = getBrandTokenCssText();
+
   return (
-    <html
-      lang="ja"
-      className={`${outfit.variable} ${notoSansJP.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col font-[var(--font-noto-sans-jp)]">
-        {children}
-      </body>
+    <html lang="ja" className={`${notoSansJp.variable} ${outfit.variable}`}>
+      <head>
+        <style dangerouslySetInnerHTML={{ __html: tokenCss }} />
+      </head>
+      <body className="antialiased">{children}</body>
     </html>
   );
 }

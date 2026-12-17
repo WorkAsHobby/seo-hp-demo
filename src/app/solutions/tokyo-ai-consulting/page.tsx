@@ -1,15 +1,12 @@
-import { SolutionDetailView } from "@/components/blueprint/solution-detail-view";
-import { getSolutionBySlug } from "@/lib/blueprint/site-data";
-import { renewalMetadata } from "@/lib/renewal-metadata";
+import { SolutionLpView } from "@/components/solution-lp-view";
+import { buildPageMetadata } from "@/lib/metadata";
+import { getAreaLpBySlug } from "@/lib/site-spec";
 
-const solution = getSolutionBySlug("tokyo-ai-consulting");
+export function generateMetadata() {
+  const lp = getAreaLpBySlug("tokyo-ai-consulting");
+  return buildPageMetadata(lp.seo_meta, lp.url_path);
+}
 
-export const metadata = renewalMetadata(
-  solution.metaTitle,
-  solution.metaDescription,
-  solution.href,
-);
-
-export default function TokyoAiConsultingSolutionPage() {
-  return <SolutionDetailView solution={solution} />;
+export default function TokyoAiConsultingPage() {
+  return <SolutionLpView mode="area" lp={getAreaLpBySlug("tokyo-ai-consulting")} />;
 }

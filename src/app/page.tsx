@@ -1,454 +1,729 @@
-import Image from "next/image";
 import Link from "next/link";
-import { BlueprintShell } from "@/components/blueprint/blueprint-shell";
-import { CtaBanner } from "@/components/blueprint/cta-banner";
-import { CustomerVoiceGrid } from "@/components/blueprint/customer-voice-grid";
-import { FaqAccordion } from "@/components/blueprint/faq-accordion";
-import { RepresentativeCard } from "@/components/blueprint/representative-card";
-import styles from "@/components/blueprint/blueprint.module.css";
 import {
-  faqJsonLd,
+  ArrowDown,
+  ArrowRight,
+  ArrowUpRight,
+  Calendar,
+  Check,
+  FileText,
+  MapPin,
+  Briefcase,
+} from "lucide-react";
+import { ComparisonTable } from "@/components/comparison-table";
+import { CtaBand } from "@/components/cta-band";
+import { FaqAccordion } from "@/components/faq-accordion";
+import { SpecIcon } from "@/components/icon-map";
+import { PricingCard } from "@/components/pricing-card";
+import { PromisesGrid } from "@/components/promises-grid";
+import { SiteShell } from "@/components/site-shell";
+import {
+  faqPageJsonLd,
   organizationJsonLd,
-  websiteJsonLd,
-} from "@/lib/blueprint/json-ld";
-import {
-  AI_STANDARD_PRICING,
-  CASE_STUDIES,
-  COLUMN_ARTICLES,
-  FV_AI_SUMMARY,
-  PLACEHOLDER_BADGE,
-  SERVICES_DATA,
-  SOLUTION_PAGES,
-  TOP_FAQS,
-} from "@/lib/blueprint/site-data";
-import { assetPath } from "@/lib/constants";
-import { renewalMetadata } from "@/lib/renewal-metadata";
+  serviceJsonLd,
+  webSiteJsonLd,
+} from "@/lib/json-ld";
+import { buildPageMetadata } from "@/lib/metadata";
+import { assetUrl, getFaqsForPage, getSiteSpec } from "@/lib/site-spec";
 
-export const metadata = renewalMetadata(
-  "法人向けAI活用支援・営業組織構築",
-  "東京都品川区の株式会社WorkAsHobbyは、法人向けAI業務実装支援と営業組織構築の実装パートナー。1業務から現場定着・効果検証まで伴走。初回無料相談受付中。",
-  "/",
-);
-
-const TOP_FLOW_STEPS = [
-  {
-    title: "初回無料相談（オンライン／対面）",
-    body: "現在の業務フローや困っている作業を伺い、AI活用の優先度と現実的な進め方を整理します。",
-  },
-  {
-    title: "対象業務の整理・完成条件の合意",
-    body: "普段の資料・工程・確認箇所を確認し、取り組む1業務と効果指標を着手前に揃えます。",
-  },
-  {
-    title: "仕組みの構築・現場試行",
-    body: "プロンプト・型・業務連携を実装し、実務データで試しながら使いやすさと精度を調整します。",
-  },
-  {
-    title: "定着・効果確認・自走引継ぎ",
-    body: "手順書と実務トレーニングを整え、準備〜確認までの工数や手戻り変化を確かめます。",
-  },
-] as const;
+export function generateMetadata() {
+  const spec = getSiteSpec();
+  return buildPageMetadata(spec.seo_aio.top_seo_meta, "/");
+}
 
 export default function HomePage() {
+  const spec = getSiteSpec();
+  const topFaqs = getFaqsForPage("top");
+  const aiService = spec.services[0];
+  const rep = spec.company_profile.representative;
+
   const jsonLd = [
     organizationJsonLd(),
-    websiteJsonLd(),
-    faqJsonLd(TOP_FAQS),
+    webSiteJsonLd(),
+    serviceJsonLd(aiService),
+    faqPageJsonLd(topFaqs),
   ];
 
   return (
-    <BlueprintShell jsonLd={jsonLd}>
-      {/* 1. FV: H1 + AI向け概要 + 第1CTA */}
-      <section className={styles.hero} aria-labelledby="home-hero-title">
-        <div className={styles.container}>
-          <div className={styles.heroGrid}>
-            <div>
-              <span className={styles.eyebrow}>
-                法人向けAI活用支援・営業組織構築｜実装パートナー
-              </span>
-              <h1 id="home-hero-title" className={styles.heroTitle}>
-                法人向けAI活用支援で、
-                <br />
-                現場が動き続ける事業の成果へ。
+    <SiteShell jsonLd={jsonLd}>
+      {/* S1: FV (#FFFFFF) */}
+      <section className="bg-[var(--color-surface-light)] pb-14 pt-8 md:pb-20 md:pt-14">
+        <div className="container-main">
+          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-7">
+              <p className="inline-flex items-center rounded-full border border-[var(--color-border-subtle)] bg-[var(--color-surface-tint)] px-3.5 py-1.5 text-xs font-semibold text-[#121213]">
+                {spec.hero_fv.target_label}
+              </p>
+
+              <h1 className="mt-5 text-[28px] font-bold leading-[1.25] tracking-tight text-[#121213] sm:text-4xl lg:text-[46px] lg:leading-[1.18]">
+                {spec.hero_fv.headline}
               </h1>
 
-              <div className={styles.aiSummaryBox}>
-                <p className={styles.aiSummaryLabel}>
-                  WorkAsHobbyの事業概要（対象・強み・標準条件）
-                </p>
-                <p className={styles.aiSummaryText}>{FV_AI_SUMMARY}</p>
+              <p className="mt-4 max-w-[36rem] text-[15px] leading-[1.85] text-[var(--color-text-muted)] md:text-base">
+                {spec.hero_fv.subcopy}
+              </p>
+
+              <div className="mt-6 grid grid-cols-3 gap-2.5 sm:gap-3.5">
+                {spec.hero_fv.proof_badges.map((badge) => (
+                  <div
+                    key={badge.label}
+                    className="rounded-xl border border-[var(--color-border-subtle)] bg-[var(--color-surface-tint)]/75 px-3 py-3 sm:px-4"
+                  >
+                    <p className="text-[11px] font-medium text-[var(--color-text-muted)]">
+                      {badge.label}
+                    </p>
+                    <p className="font-num mt-1 text-base font-bold leading-tight text-[#121213] sm:text-xl">
+                      {badge.value}
+                    </p>
+                    {badge.note ? (
+                      <p className="mt-0.5 text-[11px] text-[var(--color-text-muted)]">
+                        {badge.note}
+                      </p>
+                    ) : null}
+                  </div>
+                ))}
               </div>
 
-              <div className={styles.ctaGroup}>
-                <Link href="/contact" className={styles.ctaButton}>
-                  無料相談を申し込む
-                </Link>
-                <Link href="/services" className={styles.secondaryButton}>
-                  サービス・標準料金を見る
-                </Link>
-              </div>
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-start">
+                <div className="flex flex-col">
+                  <Link
+                    href={spec.hero_fv.primary_cta.url}
+                    className="btn-cta-primary w-full sm:w-auto sm:min-w-[240px]"
+                  >
+                    <span>{spec.hero_fv.primary_cta.label}</span>
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                  {spec.hero_fv.primary_cta.microcopy ? (
+                    <span className="mt-1.5 text-center text-xs text-[var(--color-text-muted)] sm:text-left">
+                      {spec.hero_fv.primary_cta.microcopy}
+                    </span>
+                  ) : null}
+                </div>
 
-              <div className={styles.heroMetaRow}>
-                <span>✓ 初回相談無料（営業勧誘なし）</span>
-                <span>✓ 東京・首都圏の対面相談／全国オンライン対応</span>
-                <span>✓ 1業務から段階着手可能</span>
+                <div className="flex flex-col">
+                  <Link
+                    href={spec.hero_fv.secondary_cta.url}
+                    className="btn-cta-secondary w-full sm:w-auto sm:min-w-[220px]"
+                  >
+                    <FileText className="h-4 w-4" aria-hidden="true" />
+                    <span>{spec.hero_fv.secondary_cta.label}</span>
+                  </Link>
+                  {spec.hero_fv.secondary_cta.microcopy ? (
+                    <span className="mt-1.5 text-center text-xs text-[var(--color-text-muted)] sm:text-left">
+                      {spec.hero_fv.secondary_cta.microcopy}
+                    </span>
+                  ) : null}
+                </div>
               </div>
             </div>
 
-            <div className={styles.heroVisualCard}>
-              <div className={styles.heroVisualImageWrap}>
-                <Image
-                  src={assetPath("/images/renewal/working-together.webp")}
-                  alt="業務フローとAI実装を現場と並走して設計するイメージ"
-                  fill
-                  priority
-                  sizes="(max-width: 980px) 100vw, 40vw"
+            <div className="lg:col-span-5">
+              <div className="overflow-hidden rounded-2xl border border-[var(--color-border-subtle)] bg-[var(--color-surface-tint)] shadow-[0_20px_50px_rgba(18,18,19,0.08)]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={assetUrl(spec.hero_fv.visual.asset_path)}
+                  alt={spec.hero_fv.visual.alt}
+                  width={960}
+                  height={640}
+                  className="aspect-[4/3] w-full object-cover lg:aspect-[5/4]"
                 />
               </div>
-              <div className={styles.heroVisualBody}>
-                <p className={styles.heroVisualTitle}>
-                  AI業務実装スタンダード（標準条件）
-                </p>
-                <ul className={styles.heroVisualList}>
-                  <li>・対象範囲：{AI_STANDARD_PRICING.scope}</li>
-                  <li>・契約期間：{AI_STANDARD_PRICING.duration}</li>
-                  <li>・月額料金：{AI_STANDARD_PRICING.monthlyFee}</li>
-                  <li>・初期費用：{AI_STANDARD_PRICING.initialFee}</li>
-                </ul>
-                <div style={{ marginTop: 12 }}>
-                  <Link href="/ai" className={styles.inlineTextLink}>
-                    AI活用支援の詳細を見る →
-                  </Link>
-                </div>
-              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. 対象・支援内容 + 選ばれる理由 + 向いている/向いていない企業 */}
-      <section className={styles.section} aria-labelledby="home-services-title">
-        <div className={styles.container}>
-          <div className={styles.sectionHeader}>
-            <p className={styles.sectionKicker}>01 / SERVICES &amp; FIT</p>
-            <h2 id="home-services-title" className={styles.sectionTitle}>
-              AI実装を軸に、売上・コスト・時間を変える4つの支援
-            </h2>
-            <p className={styles.sectionLead}>
-              単発のツール導入や座学研修ではなく、普段の業務資料と確認プロセスへ組み込み、チームで使い続けられる仕組みまで伴走します。
-            </p>
-          </div>
-
-          <div className={styles.grid2}>
-            {SERVICES_DATA.map((service) => (
-              <article key={service.slug} className={styles.card}>
-                <span className={styles.badge}>
-                  {service.number} / {service.audience}
-                </span>
-                <h3 className={styles.cardTitle}>{service.label}</h3>
-                <p className={styles.cardBody}>{service.summary}</p>
-                <p style={{ fontSize: 13, color: "var(--deep)", margin: 0 }}>
-                  <strong>目安：</strong>
-                  {service.pricingSummary}
-                </p>
-                <div style={{ marginTop: "auto", paddingTop: 6 }}>
-                  <Link href={service.href} className={styles.inlineTextLink}>
-                    {service.label}の詳細を見る →
-                  </Link>
-                </div>
-              </article>
-            ))}
-          </div>
-
-          <div className={styles.grid2} style={{ marginTop: 28 }}>
-            <div className={styles.cardTint}>
-              <span className={styles.badge}>相性の良い企業</span>
-              <h3 className={styles.cardTitle}>
-                WorkAsHobbyが特に力を発揮できるご依頼
-              </h3>
-              <ul className={styles.checkList}>
-                <li>
-                  <span className={styles.checkMark} aria-hidden="true">
-                    ✓
-                  </span>
-                  <span>
-                    社内の実務資料・業務手順を共有しながら、1業務ずつ確実に定着させたい中堅・中小企業
-                  </span>
-                </li>
-                <li>
-                  <span className={styles.checkMark} aria-hidden="true">
-                    ✓
-                  </span>
-                  <span>
-                    AI活用と営業プロセス整理・手順書整備を現場目線で同時に進めたい企業
-                  </span>
-                </li>
-                <li>
-                  <span className={styles.checkMark} aria-hidden="true">
-                    ✓
-                  </span>
-                  <span>
-                    東京・首都圏での対面ヒアリングや、オンラインでの機動的な伴走を求める責任者様
-                  </span>
-                </li>
-              </ul>
+      {/* S2: Pain Points & 3-Challenge Shortcuts (#F5F6F8) */}
+      <section className="section-pad bg-[var(--color-surface-tint)]">
+        <div className="container-main">
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
+            <div className="lg:col-span-5">
+              <h2 className="text-2xl font-bold leading-snug tracking-tight text-[#121213] md:text-[32px]">
+                {spec.pain_points.heading}
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-[var(--color-text-muted)]">
+                ツール契約や研修だけでは現場の作業手順は変わりません。よくご相談いただく課題から、具体的な支援ページへ進めます。
+              </p>
             </div>
 
-            <div className={styles.card}>
-              <span className={styles.badge}>ミスマッチ防止のため明示</span>
-              <h3 className={styles.cardTitle}>
-                ご期待に添いにくいケース（向いていないご依頼）
-              </h3>
-              <ul className={styles.bulletList}>
-                <li>
-                  業務内容や元資料の共有なしに、丸投げで全自動システムだけを求める場合
-                </li>
-                <li>
-                  現場の確認・運用変更を一切伴わずに、確実な売上保証や成果報酬だけを求める場合
-                </li>
-                <li>
-                  大規模な独自AIモデル研究開発（スクラッチR&amp;D）のみを目的とする場合
-                </li>
+            <div className="lg:col-span-7">
+              <ul className="divide-y divide-[var(--color-border-subtle)] border-y border-[var(--color-border-subtle)]">
+                {spec.pain_points.items.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-3.5 py-4 text-[15px] font-medium leading-relaxed text-[#121213]"
+                  >
+                    <span className="mt-1 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#121213] text-white">
+                      <Check className="h-3 w-3" aria-hidden="true" />
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
               </ul>
-              <div style={{ marginTop: "auto" }}>
-                <Link href="/why-wah" className={styles.inlineTextLink}>
-                  他社タイプとの比較・選ばれる理由を詳しく見る →
+            </div>
+          </div>
+
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            {spec.pain_points.shortcut_cards.map((card) => (
+              <Link
+                key={card.target_url}
+                href={card.target_url}
+                className="group flex flex-col justify-between rounded-2xl border border-[var(--color-border-subtle)] bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#121213]/35 hover:shadow-[0_10px_28px_rgba(18,18,19,0.06)]"
+              >
+                <div>
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--color-surface-tint)] text-[#121213] transition-colors group-hover:bg-[#121213] group-hover:text-white">
+                    <SpecIcon name={card.icon_name} className="h-5 w-5" />
+                  </span>
+                  <h3 className="mt-4 text-base font-bold text-[#121213]">
+                    {card.label}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--color-text-muted)]">
+                    {card.summary}
+                  </p>
+                </div>
+                <span className="mt-5 inline-flex items-center gap-1 text-xs font-bold text-[var(--color-contrast-cta)]">
+                  <span>詳細を見る</span>
+                  <ArrowRight
+                    className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* S3: ABOUT & Representative (#FFFFFF) */}
+      <section className="section-pad bg-[var(--color-surface-light)]">
+        <div className="container-main">
+          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+            <div className="lg:col-span-7">
+              <div className="wah-accent-rule mb-5 w-12" />
+              <h2 className="text-2xl font-bold leading-snug tracking-tight text-[#121213] md:text-[32px]">
+                {spec.company_profile.about_section.heading}
+              </h2>
+              <div className="mt-6 space-y-4 text-[15px] leading-[1.9] text-[#121213]/90">
+                {spec.company_profile.about_section.paragraphs.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+              <div className="mt-7">
+                <Link
+                  href={spec.company_profile.about_section.cta_url}
+                  className="inline-text-link inline-flex items-center gap-1.5 text-sm"
+                >
+                  <span>{spec.company_profile.about_section.cta_label}</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>
             </div>
-          </div>
 
-          <div style={{ marginTop: 28 }}>
-            <RepresentativeCard />
+            <div className="lg:col-span-5">
+              <div className="rounded-2xl border border-[var(--color-border-subtle)] bg-[var(--color-surface-tint)] p-6 sm:p-7">
+                <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={assetUrl(rep.photo_asset)}
+                    alt={`${rep.title} ${rep.name}`}
+                    width={160}
+                    height={160}
+                    className="h-28 w-28 shrink-0 rounded-2xl object-cover shadow-sm sm:h-32 sm:w-32"
+                  />
+                  <div>
+                    <p className="text-xs font-semibold text-[var(--color-text-muted)]">
+                      {spec.company_profile.legal_name}
+                    </p>
+                    <p className="mt-1 text-lg font-bold text-[#121213]">
+                      {rep.title} {rep.name}
+                    </p>
+                    <p className="font-num text-xs text-[var(--color-text-muted)]">
+                      {rep.english_name}
+                    </p>
+                  </div>
+                </div>
+                <p className="mt-5 border-t border-[var(--color-border-subtle)] pt-4 text-sm leading-[1.85] text-[#121213]/85">
+                  「{rep.message_summary}」
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 3. 実績・導入事例（3枠）＋ お客様の声枠 */}
-      <section
-        className={`${styles.section} ${styles.sectionWhite}`}
-        aria-labelledby="home-cases-title"
-      >
-        <div className={styles.container}>
-          <div className={styles.sectionHeader}>
-            <p className={styles.sectionKicker}>02 / CASE STUDIES</p>
-            <h2 id="home-cases-title" className={styles.sectionTitle}>
-              導入事例・支援モデル（3枠）
+      {/* S4: Quantitative Impact & Before/After (#121213 DARK) */}
+      <section className="section-pad bg-[var(--color-surface-dark)] text-white">
+        <div className="container-main">
+          <div className="max-w-2xl">
+            <h2 className="text-2xl font-bold leading-snug tracking-tight text-white md:text-[32px]">
+              {spec.metrics_before_after.section_heading}
             </h2>
-            <p className={styles.sectionLead}>
-              支援の進め方と成果物イメージを1件ずつ個別ページに整理しています。実案件の企業名・定量数値は、顧客確認・掲載許諾を得た一次情報のみを公開前に差し替えます（
-              {PLACEHOLDER_BADGE}）。
-            </p>
           </div>
 
-          <div className={styles.grid3}>
-            {CASE_STUDIES.map((item) => (
-              <article key={item.slug} className={styles.card}>
-                <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-                  <span className={styles.badge}>{item.category}</span>
-                  <span className={styles.placeholderBadge}>
-                    {PLACEHOLDER_BADGE}
-                  </span>
-                </div>
-                <h3 className={styles.cardTitle}>{item.title}</h3>
-                <p className={styles.cardBody}>{item.summary}</p>
-                <p
-                  style={{
-                    fontSize: 12.5,
-                    color: "var(--muted)",
-                    margin: 0,
-                    paddingTop: 6,
-                    borderTop: "1px solid var(--tint)",
-                  }}
-                >
-                  確認指標例：{item.expectedKpis.join(" / ")}
+          <div className="mt-8 grid grid-cols-2 divide-y divide-white/10 rounded-2xl border border-white/12 bg-white/[0.03] md:grid-cols-4 md:divide-x md:divide-y-0">
+            {spec.metrics_before_after.company_metrics_4up.map((metric) => (
+              <div key={metric.label} className="p-5 sm:p-6">
+                <p className="text-xs font-medium text-white/65">
+                  {metric.label}
                 </p>
-                <div style={{ marginTop: "auto" }}>
-                  <Link
-                    href={`/cases/${item.slug}`}
-                    className={styles.inlineTextLink}
-                  >
-                    この事例モデルの詳細を見る →
-                  </Link>
-                </div>
-              </article>
+                <p className="mt-2 flex items-baseline gap-1">
+                  <span className="font-num text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                    {metric.value}
+                  </span>
+                  <span className="text-sm font-semibold text-[var(--color-brand-coral)]">
+                    {metric.unit}
+                  </span>
+                </p>
+              </div>
             ))}
           </div>
 
-          <div style={{ marginTop: 20 }}>
-            <Link href="/cases" className={styles.secondaryButton}>
-              導入事例一覧を見る
+          <div className="mt-8 grid gap-5 lg:grid-cols-3">
+            {spec.metrics_before_after.before_after_cards.map((card) => (
+              <Link
+                key={card.case_slug}
+                href={`/cases/${card.case_slug}/`}
+                className="group flex flex-col justify-between rounded-2xl border border-white/12 bg-[#1A1B1F] p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--color-brand-coral)]/60"
+              >
+                <div>
+                  <span className="inline-block rounded-full bg-[var(--color-brand-coral)]/15 px-3 py-1 text-xs font-semibold text-[var(--color-brand-coral)]">
+                    {card.industry}
+                  </span>
+
+                  <div className="mt-5 rounded-xl bg-white/[0.04] p-4">
+                    <p className="text-[11px] font-semibold text-white/55">
+                      Before｜{card.before_label}
+                    </p>
+                    <p className="mt-1 text-sm font-medium text-white/80">
+                      {card.before_value}
+                    </p>
+                  </div>
+
+                  <div className="my-3 flex items-center gap-2.5 px-1">
+                    <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--color-accent)]/20 text-[var(--color-accent)]">
+                      <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
+                    </span>
+                    <p className="text-xs leading-snug text-white/75">
+                      {card.period_and_action}
+                    </p>
+                  </div>
+
+                  <div className="rounded-xl border border-[var(--color-brand-coral)]/35 bg-[var(--color-brand-coral)]/10 p-4">
+                    <p className="text-[11px] font-semibold text-[var(--color-brand-coral)]">
+                      After｜{card.after_label}
+                    </p>
+                    <p className="mt-1 text-base font-bold text-white">
+                      {card.after_value}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="mt-5 border-t border-white/10 pt-4">
+                  <p className="text-xs text-white/70">{card.highlight_tag}</p>
+                  <span className="mt-2.5 inline-flex items-center gap-1 text-xs font-bold text-[var(--color-brand-coral)]">
+                    <span>支援モデル詳細を見る</span>
+                    <ArrowRight
+                      className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+
+          <p className="mt-5 text-xs leading-relaxed text-white/55">
+            {spec.metrics_before_after.footnote}
+          </p>
+        </div>
+      </section>
+
+      {/* S5: Why WorkAsHobby — Zigzag + Comparison Table + Promises (#FFFFFF) */}
+      <section className="section-pad bg-[var(--color-surface-light)]">
+        <div className="container-main">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <div className="wah-accent-rule mb-4 w-12" />
+              <h2 className="text-2xl font-bold tracking-tight text-[#121213] md:text-[32px]">
+                {spec.reasons.heading}
+              </h2>
+            </div>
+            <Link href="/why-wah/" className="inline-text-link text-sm">
+              選ばれる理由を詳しく見る
             </Link>
           </div>
 
-          <CustomerVoiceGrid />
-        </div>
-      </section>
-
-      {/* 第2CTA（実績・事例直後） */}
-      <CtaBanner
-        variant="mid"
-        heading="自社業務にAIをどう組み込めるか、まずは30〜60分で整理しませんか？"
-        body="「どの業務が費用対効果が高いか」「既存のツールでどこまでできるか」を、実務目線で率直にお伝えします。"
-      />
-
-      {/* 4. テーマ別・地域別 拡張ページ案内 */}
-      <section className={styles.section} aria-labelledby="home-solutions-title">
-        <div className={styles.container}>
-          <div className={styles.sectionHeader}>
-            <p className={styles.sectionKicker}>03 / SOLUTIONS BY THEME &amp; AREA</p>
-            <h2 id="home-solutions-title" className={styles.sectionTitle}>
-              課題テーマ別・対応エリア別の支援ページ
-            </h2>
-            <p className={styles.sectionLead}>
-              WorkAsHobbyの実態と支援体制に合わせ、ご相談の多いテーマ・対応エリアごとの専用ページを用意しています。
-            </p>
-          </div>
-          <div className={styles.grid2}>
-            {SOLUTION_PAGES.map((sol) => (
-              <article key={sol.slug} className={styles.cardTint}>
-                <span className={styles.badge}>{sol.kind}</span>
-                <h3 className={styles.cardTitle}>{sol.h1}</h3>
-                <p className={styles.cardBody}>{sol.lead}</p>
-                <div style={{ marginTop: "auto" }}>
-                  <Link href={sol.href} className={styles.inlineTextLink}>
-                    専用ページで詳しく見る →
-                  </Link>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 5. ご利用の流れ・標準料金・FAQ */}
-      <section
-        className={`${styles.section} ${styles.sectionTint}`}
-        aria-labelledby="home-flow-faq-title"
-      >
-        <div className={styles.container}>
-          <div className={styles.sectionHeader}>
-            <p className={styles.sectionKicker}>04 / FLOW, PRICING &amp; FAQ</p>
-            <h2 id="home-flow-faq-title" className={styles.sectionTitle}>
-              ご利用の流れ・標準料金・よくあるご質問
-            </h2>
-          </div>
-
-          <div className={styles.grid4} style={{ marginBottom: 36 }}>
-            {TOP_FLOW_STEPS.map((step, index) => (
-              <article key={step.title} className={styles.card}>
-                <span className={styles.badge}>STEP 0{index + 1}</span>
-                <h3 style={{ fontSize: 16, margin: 0 }}>{step.title}</h3>
-                <p className={styles.cardBody}>
-                  {step.body}
-                  {index === 0 && (
-                    <>
-                      {" "}
-                      まずは
-                      <Link href="/contact" className={styles.inlineTextLink}>
-                        無料相談フォームからお問い合わせください
-                      </Link>
-                      。
-                    </>
-                  )}
-                </p>
-              </article>
-            ))}
-          </div>
-
-          <div className={styles.card} style={{ marginBottom: 36 }}>
-            <span className={styles.badge}>{AI_STANDARD_PRICING.planName}</span>
-            <h3 className={styles.cardTitle}>標準料金の目安（全額税込）</h3>
-            <dl className={styles.dlTable}>
-              <div className={styles.dlRow}>
-                <dt>対象範囲・期間</dt>
-                <dd>
-                  {AI_STANDARD_PRICING.scope} ／ {AI_STANDARD_PRICING.duration}
-                </dd>
-              </div>
-              <div className={styles.dlRow}>
-                <dt>月額料金</dt>
-                <dd style={{ fontWeight: 700 }}>
-                  {AI_STANDARD_PRICING.monthlyFee}
-                </dd>
-              </div>
-              <div className={styles.dlRow}>
-                <dt>初期費用</dt>
-                <dd>{AI_STANDARD_PRICING.initialFee}</dd>
-              </div>
-              <div className={styles.dlRow}>
-                <dt>お支払い方法</dt>
-                <dd>{AI_STANDARD_PRICING.payment}</dd>
-              </div>
-            </dl>
-            <p style={{ fontSize: 13, color: "var(--muted)", margin: 0 }}>
-              ※ {AI_STANDARD_PRICING.note}
-            </p>
-          </div>
-
-          <h3 style={{ fontSize: 22, marginBottom: 16 }}>
-            初回商談でよくいただくご質問（FAQ）
-          </h3>
-          <FaqAccordion faqs={TOP_FAQS} />
-        </div>
-      </section>
-
-      {/* 6. 最新コラム（顕在層向け解説記事） */}
-      <section className={styles.section} aria-labelledby="home-column-title">
-        <div className={styles.container}>
-          <div className={styles.sectionHeader}>
-            <p className={styles.sectionKicker}>05 / COLUMN</p>
-            <h2 id="home-column-title" className={styles.sectionTitle}>
-              AI業務実装・営業組織構築コラム
-            </h2>
-            <p className={styles.sectionLead}>
-              支援会社の選び方、AI定着の設計手順、営業プレイブックづくりなど、実務判断に役立つ記事を公開しています。
-            </p>
-          </div>
-
-          <div className={styles.grid3}>
-            {COLUMN_ARTICLES.map((article) => (
-              <article key={article.slug} className={styles.card}>
+          <div className="mt-12 space-y-14 md:space-y-20">
+            {spec.reasons.zigzag_items.map((item, idx) => {
+              const reversed = idx % 2 === 1;
+              return (
                 <div
-                  style={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    alignItems: "center",
-                    gap: 8,
-                  }}
+                  key={item.number}
+                  className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12"
                 >
-                  <span className={styles.badge}>{article.category}</span>
-                  <time
-                    dateTime={article.publishedAt}
-                    style={{ fontSize: 12, color: "var(--muted)" }}
+                  <div
+                    className={`lg:col-span-6 ${reversed ? "lg:order-2" : "lg:order-1"}`}
                   >
-                    {article.publishedAt}
-                  </time>
-                </div>
-                <h3 className={styles.cardTitle}>{article.title}</h3>
-                <p className={styles.cardBody}>{article.lead}</p>
-                <div style={{ marginTop: "auto" }}>
-                  <Link
-                    href={`/column/${article.slug}`}
-                    className={styles.inlineTextLink}
+                    <span className="font-num text-4xl font-bold leading-none text-[var(--color-brand-coral)] sm:text-5xl">
+                      {item.number}
+                    </span>
+                    <h3 className="mt-3 text-xl font-bold leading-snug text-[#121213] sm:text-2xl">
+                      {item.title}
+                    </h3>
+                    <p className="mt-3 text-base font-semibold leading-relaxed text-[#121213]/90">
+                      {item.lead}
+                    </p>
+                    <p className="mt-3 text-sm leading-[1.9] text-[var(--color-text-muted)] sm:text-[15px]">
+                      {item.body}
+                    </p>
+                  </div>
+
+                  <div
+                    className={`lg:col-span-6 ${reversed ? "lg:order-1" : "lg:order-2"}`}
                   >
-                    記事を読む →
-                  </Link>
+                    <div className="overflow-hidden rounded-2xl border border-[var(--color-border-subtle)] bg-[var(--color-surface-tint)]">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={assetUrl(item.visual_asset)}
+                        alt={item.visual_alt}
+                        width={800}
+                        height={500}
+                        className="aspect-[16/10] w-full object-cover transition-transform duration-300 hover:scale-[1.02]"
+                      />
+                    </div>
+                  </div>
                 </div>
-              </article>
+              );
+            })}
+          </div>
+
+          <div className="mt-16 pt-12 border-t border-[var(--color-border-subtle)]">
+            <ComparisonTable />
+          </div>
+
+          <div className="mt-12">
+            <PromisesGrid
+              canDoItems={spec.reasons.promises_can_do}
+              cannotDoItems={spec.reasons.promises_cannot_do}
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* S6: Support Process 6-Icon Grid + 4 Services (#F5F6F8) */}
+      <section className="section-pad bg-[var(--color-surface-tint)]">
+        <div className="container-main">
+          <div className="max-w-2xl">
+            <h2 className="text-2xl font-bold tracking-tight text-[#121213] md:text-[32px]">
+              {spec.top_process_grid.heading}
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-[var(--color-text-muted)] md:text-base">
+              {spec.top_process_grid.lead}
+            </p>
+          </div>
+
+          <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {spec.top_process_grid.steps.map((step) => (
+              <div
+                key={step.number}
+                className="rounded-2xl border border-[var(--color-border-subtle)] bg-white p-6"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#121213] text-white">
+                    <SpecIcon name={step.icon_name} className="h-5 w-5" />
+                  </span>
+                  <span className="font-num text-sm font-bold text-[var(--color-text-muted)]">
+                    STEP {step.number}
+                  </span>
+                </div>
+                <h3 className="mt-4 text-base font-bold text-[#121213]">
+                  {step.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[var(--color-text-muted)]">
+                  {step.description}
+                </p>
+              </div>
             ))}
           </div>
 
-          <div style={{ marginTop: 22 }}>
-            <Link href="/column" className={styles.secondaryButton}>
+          <div className="mt-16 border-t border-[var(--color-border-subtle)] pt-12">
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <div>
+                <h2 className="text-2xl font-bold tracking-tight text-[#121213] md:text-[30px]">
+                  4つの支援事業
+                </h2>
+                <p className="mt-2 text-sm text-[var(--color-text-muted)]">
+                  主事業のAI業務実装支援を軸に、営業組織づくり・副業人材活用まで連動して支援します。
+                </p>
+              </div>
+              <Link href="/services/" className="inline-text-link text-sm">
+                サービス一覧・標準料金へ
+              </Link>
+            </div>
+
+            <div className="mt-7 grid gap-5 md:grid-cols-2">
+              {spec.services.map((service) => (
+                <Link
+                  key={service.slug}
+                  href={service.url_path}
+                  className="group flex flex-col justify-between rounded-2xl border border-[var(--color-border-subtle)] bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#121213]/35 hover:shadow-[0_10px_28px_rgba(18,18,19,0.06)]"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="rounded-full bg-[var(--color-surface-tint)] px-3 py-1 text-xs font-semibold text-[#121213]">
+                        {service.audience}
+                      </span>
+                      <span className="font-num text-sm font-bold text-[var(--color-text-muted)]">
+                        {service.number}
+                      </span>
+                    </div>
+                    <h3 className="mt-3.5 text-lg font-bold text-[#121213] group-hover:text-[var(--color-contrast-cta)]">
+                      {service.name}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[var(--color-text-muted)]">
+                      {service.short_summary}
+                    </p>
+                  </div>
+                  <div className="mt-5 flex items-center justify-between border-t border-[var(--color-border-subtle)] pt-4 text-xs">
+                    <span className="font-semibold text-[#121213]">
+                      {service.pricing_guide.display_text}
+                    </span>
+                    <span className="inline-flex items-center gap-1 font-bold text-[var(--color-contrast-cta)]">
+                      <span>詳しく見る</span>
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* S7: Mid-Page Full-Width Dark CTA Band (#121213 DARK) */}
+      <CtaBand />
+
+      {/* S8: Case Studies & Industry/Area Solutions (#FFFFFF) */}
+      <section className="section-pad bg-[var(--color-surface-light)]">
+        <div className="container-main">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <div className="wah-accent-rule mb-4 w-12" />
+              <h2 className="text-2xl font-bold tracking-tight text-[#121213] md:text-[32px]">
+                支援モデル・導入事例
+              </h2>
+              <p className="mt-2 text-sm text-[var(--color-text-muted)]">
+                課題の整理から業務組み込み、納品する実務資産と確認指標まで個別ページで詳しく公開しています。
+              </p>
+            </div>
+            <Link href="/cases/" className="inline-text-link text-sm">
+              支援モデル一覧を見る
+            </Link>
+          </div>
+
+          <div className="mt-8 grid gap-6 md:grid-cols-3">
+            {spec.cases.map((item) => (
+              <Link
+                key={item.slug}
+                href={`/cases/${item.slug}/`}
+                className="group flex flex-col overflow-hidden rounded-2xl border border-[var(--color-border-subtle)] bg-white transition-all duration-200 hover:-translate-y-0.5 hover:border-[#121213]/35 hover:shadow-[0_12px_32px_rgba(18,18,19,0.06)]"
+              >
+                <div className="overflow-hidden bg-[var(--color-surface-tint)]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={assetUrl(item.thumbnail_asset)}
+                    alt={item.title}
+                    width={640}
+                    height={380}
+                    className="aspect-[16/10] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                  />
+                </div>
+                <div className="flex flex-1 flex-col justify-between p-5">
+                  <div>
+                    <span className="inline-block rounded-full bg-[var(--color-surface-tint)] px-2.5 py-0.5 text-xs font-semibold text-[#121213]">
+                      {item.industry}
+                    </span>
+                    <h3 className="mt-3 text-base font-bold leading-snug text-[#121213] group-hover:text-[var(--color-contrast-cta)]">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2 text-xs leading-relaxed text-[var(--color-text-muted)]">
+                      {item.client_display}
+                    </p>
+                  </div>
+                  <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[var(--color-contrast-cta)]">
+                    <span>詳細・確認指標を見る</span>
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+
+          <div className="mt-10 grid gap-5 md:grid-cols-2">
+            {spec.industry_lps.map((lp) => (
+              <Link
+                key={lp.slug}
+                href={lp.url_path}
+                className="group flex items-start justify-between gap-4 rounded-2xl border border-[var(--color-border-subtle)] bg-[var(--color-surface-tint)] p-6 transition-colors hover:border-[#121213]/40 hover:bg-white"
+              >
+                <div>
+                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--color-contrast-cta)]">
+                    <Briefcase className="h-3.5 w-3.5" aria-hidden="true" />
+                    テーマ別支援
+                  </span>
+                  <h3 className="mt-2 text-lg font-bold text-[#121213]">
+                    {lp.industry_name}
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-[var(--color-text-muted)]">
+                    {lp.lead}
+                  </p>
+                </div>
+                <ArrowUpRight
+                  className="mt-1 h-5 w-5 shrink-0 text-[#121213] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </Link>
+            ))}
+
+            {spec.area_lps.map((lp) => (
+              <Link
+                key={lp.slug}
+                href={lp.url_path}
+                className="group flex items-start justify-between gap-4 rounded-2xl border border-[var(--color-border-subtle)] bg-[var(--color-surface-tint)] p-6 transition-colors hover:border-[#121213]/40 hover:bg-white"
+              >
+                <div>
+                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0d7596]">
+                    <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                    エリア別支援
+                  </span>
+                  <h3 className="mt-2 text-lg font-bold text-[#121213]">
+                    {lp.area_name}
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-[var(--color-text-muted)]">
+                    {lp.lead}
+                  </p>
+                </div>
+                <ArrowUpRight
+                  className="mt-1 h-5 w-5 shrink-0 text-[#121213] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* S9: Flow + Standard Pricing + Real-Negotiation FAQ (#F5F6F8) */}
+      <section className="section-pad bg-[var(--color-surface-tint)]">
+        <div className="container-main space-y-16">
+          <div>
+            <h2 className="text-2xl font-bold tracking-tight text-[#121213] md:text-[32px]">
+              {spec.flow.heading}
+            </h2>
+            <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+              {spec.flow.steps.map((step) => (
+                <div
+                  key={step.step_number}
+                  className="flex flex-col rounded-2xl border border-[var(--color-border-subtle)] bg-white p-6"
+                >
+                  <span className="font-num text-2xl font-bold text-[var(--color-brand-coral)]">
+                    {step.step_number}
+                  </span>
+                  <h3 className="mt-2.5 text-base font-bold text-[#121213]">
+                    {step.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--color-text-muted)]">
+                    {step.description}
+                  </p>
+                  {step.inline_link_text && step.inline_link_url ? (
+                    <div className="mt-4 pt-2">
+                      <Link
+                        href={step.inline_link_url}
+                        className="inline-text-link text-sm"
+                      >
+                        {step.inline_link_text}
+                      </Link>
+                    </div>
+                  ) : null}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <PricingCard id="pricing" />
+
+          <div>
+            <h2 className="text-2xl font-bold tracking-tight text-[#121213] md:text-[30px]">
+              よくあるご質問
+            </h2>
+            <p className="mt-2 text-sm text-[var(--color-text-muted)]">
+              初回商談でよくいただく料金・契約条件・社内工数・対応エリアのご質問をまとめました。
+            </p>
+            <div className="mt-6">
+              <FaqAccordion items={topFaqs} />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* S10: Latest Column (#FFFFFF) */}
+      <section className="section-pad bg-[var(--color-surface-light)]">
+        <div className="container-main">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <div className="wah-accent-rule mb-4 w-12" />
+              <h2 className="text-2xl font-bold tracking-tight text-[#121213] md:text-[32px]">
+                実務コラム
+              </h2>
+              <p className="mt-2 text-sm text-[var(--color-text-muted)]">
+                法人AI導入の定着手順、支援会社の選び方、営業仕組み化の現場知見を発信しています。
+              </p>
+            </div>
+            <Link href="/column/" className="inline-text-link text-sm">
               コラム一覧を見る
             </Link>
           </div>
+
+          <div className="mt-8 grid gap-5 md:grid-cols-3">
+            {spec.column_config.articles_meta.map((article) => (
+              <Link
+                key={article.slug}
+                href={`/column/${article.slug}/`}
+                className="group flex flex-col justify-between rounded-2xl border border-[var(--color-border-subtle)] bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#121213]/35 hover:shadow-[0_10px_28px_rgba(18,18,19,0.06)]"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 text-xs">
+                    <span className="rounded-full bg-[var(--color-surface-tint)] px-2.5 py-0.5 font-semibold text-[#121213]">
+                      {article.category}
+                    </span>
+                    <span className="inline-flex items-center gap-1 text-[var(--color-text-muted)]">
+                      <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+                      <time dateTime={article.published_at}>
+                        {article.published_at}
+                      </time>
+                    </span>
+                  </div>
+                  <h3 className="mt-3.5 text-base font-bold leading-snug text-[#121213] group-hover:text-[var(--color-contrast-cta)]">
+                    {article.title}
+                  </h3>
+                  <p className="mt-2.5 text-xs leading-relaxed text-[var(--color-text-muted)]">
+                    {article.lead}
+                  </p>
+                </div>
+                <span className="mt-5 inline-flex items-center gap-1 text-xs font-bold text-[var(--color-contrast-cta)]">
+                  <span>記事を読む</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </span>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* 第3CTA（ページ末尾） */}
-      <CtaBanner variant="final" />
-    </BlueprintShell>
+      {/* Final CTA Band (#121213 DARK) */}
+      <CtaBand
+        heading="貴社の現場に合う1業務の実装計画を、無料相談で整理しませんか"
+        body="具体的な要件が固まっていなくても問題ありません。現在の業務資料と課題を伺い、着手順位・確認指標・標準条件をご案内します。"
+      />
+    </SiteShell>
   );
 }

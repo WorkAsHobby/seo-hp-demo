@@ -1,254 +1,112 @@
 import Link from "next/link";
-import { BlueprintShell } from "@/components/blueprint/blueprint-shell";
-import { BreadcrumbNav } from "@/components/blueprint/breadcrumb-nav";
-import { CtaBanner } from "@/components/blueprint/cta-banner";
-import { FaqAccordion } from "@/components/blueprint/faq-accordion";
-import styles from "@/components/blueprint/blueprint.module.css";
+import { ArrowRight } from "lucide-react";
+import { Breadcrumbs } from "@/components/breadcrumbs";
+import { CtaBand } from "@/components/cta-band";
+import { FaqAccordion } from "@/components/faq-accordion";
+import { SpecIcon } from "@/components/icon-map";
+import { PricingCard } from "@/components/pricing-card";
+import { SiteShell } from "@/components/site-shell";
 import {
   breadcrumbJsonLd,
-  faqJsonLd,
+  faqPageJsonLd,
   organizationJsonLd,
   serviceJsonLd,
-} from "@/lib/blueprint/json-ld";
-import {
-  AI_STANDARD_PRICING,
-  CASE_STUDIES,
-  COLUMN_ARTICLES,
-  PLACEHOLDER_BADGE,
-  SERVICES_DATA,
-  SOLUTION_PAGES,
-  TOP_FAQS,
-} from "@/lib/blueprint/site-data";
-import { renewalMetadata } from "@/lib/renewal-metadata";
+} from "@/lib/json-ld";
+import { buildPageMetadata } from "@/lib/metadata";
+import { getFaqsForPage, getSiteSpec } from "@/lib/site-spec";
 
-export const metadata = renewalMetadata(
-  "サービス一覧・標準料金案内",
-  "株式会社WorkAsHobbyの4事業（AI活用支援・営業組織づくり・副業人材マッチング/BPO・副業支援）の提供範囲と標準料金（月額16.5万円税込〜）をご案内します。",
-  "/services",
-);
+export function generateMetadata() {
+  const spec = getSiteSpec();
+  return buildPageMetadata(spec.pages_meta.services, "/services/");
+}
 
-export default function ServicesHubPage() {
+export default function ServicesPage() {
+  const spec = getSiteSpec();
+  const faqs = getFaqsForPage("services");
   const breadcrumbs = [
     { name: "ホーム", path: "/" },
-    { name: "サービス一覧・料金", path: "/services" },
+    { name: "サービス一覧・標準料金", path: "/services/" },
   ] as const;
 
   const jsonLd = [
     organizationJsonLd(),
     breadcrumbJsonLd(breadcrumbs),
-    serviceJsonLd({
-      name: "WorkAsHobby 法人向けAI活用支援・営業組織構築サービス",
-      description:
-        "AI業務実装支援を主軸に、営業組織づくり・研修、副業人材マッチング・BPO、副業支援プログラムを提供。",
-      path: "/services",
-      serviceType: "BtoB AI Implementation & Sales Enablement",
-      priceText: `${AI_STANDARD_PRICING.monthlyFee} / ${AI_STANDARD_PRICING.initialFee}`,
-    }),
-    faqJsonLd(TOP_FAQS),
+    ...spec.services.map((s) => serviceJsonLd(s)),
+    faqPageJsonLd(faqs),
   ];
 
   return (
-    <BlueprintShell jsonLd={jsonLd}>
-      <BreadcrumbNav entries={breadcrumbs} />
+    <SiteShell jsonLd={jsonLd}>
+      <Breadcrumbs entries={breadcrumbs} />
 
-      <section className={styles.hero} aria-labelledby="services-hub-title">
-        <div className={styles.container}>
-          <span className={styles.eyebrow}>SERVICES &amp; PRICING</span>
-          <h1 id="services-hub-title" className={styles.heroTitle}>
-            サービス一覧・標準料金案内
+      <section className="bg-white py-12 md:py-20">
+        <div className="container-main max-w-4xl">
+          <div className="wah-accent-rule mb-5 w-12" />
+          <h1 className="text-3xl font-bold tracking-tight text-[#121213] md:text-4xl">
+            {spec.pages_meta.services.h1}
           </h1>
-          <div className={styles.aiSummaryBox}>
-            <p className={styles.aiSummaryLabel}>提供領域の全体像</p>
-            <p className={styles.aiSummaryText}>
-              株式会社WorkAsHobbyは、主事業の「AI活用支援（業務実装・コンサルティング）」を中心に、「営業組織づくり・研修」「副業人材マッチング・BPO」「副業支援プログラム」の4領域を展開しています。いずれも提案資料だけで終わらせず、現場で使い続けられる仕組みと運用手順を残すことを基本方針としています。
-            </p>
-          </div>
-          <div className={styles.ctaGroup}>
-            <Link href="/contact" className={styles.ctaButton}>
-              自社に合う支援を無料相談する
-            </Link>
-            <Link href="/why-wah" className={styles.secondaryButton}>
-              選ばれる理由を見る
-            </Link>
-          </div>
+          <p className="mt-4 text-[15px] leading-[1.85] text-[var(--color-text-muted)] md:text-base">
+            株式会社WorkAsHobbyは、主事業のAI業務実装支援を軸に、営業組織づくり・研修、副業人材マッチング・BPO、個人向け副業支援プログラムの4事業を展開しています。
+          </p>
         </div>
       </section>
 
-      <section className={styles.section} aria-labelledby="four-services-title">
-        <div className={styles.container}>
-          <div className={styles.sectionHeader}>
-            <p className={styles.sectionKicker}>01 / FOUR BUSINESS FIELDS</p>
-            <h2 id="four-services-title" className={styles.sectionTitle}>
-              4つの事業領域
-            </h2>
-          </div>
-
-          <div className={styles.grid2}>
-            {SERVICES_DATA.map((service) => (
-              <article key={service.slug} className={styles.card}>
-                <span className={styles.badge}>
-                  {service.number} / {service.audience}
-                </span>
-                <h3 className={styles.cardTitle}>{service.label}</h3>
-                <p className={styles.cardBody}>{service.summary}</p>
-                <ul className={styles.bulletList}>
-                  {service.deliverables.map((item) => (
-                    <li key={item.title}>{item.title}</li>
-                  ))}
-                </ul>
-                <p
-                  style={{
-                    fontSize: 13.5,
-                    color: "var(--deep)",
-                    margin: "4px 0 0",
-                    paddingTop: 10,
-                    borderTop: "1px solid var(--tint)",
-                  }}
-                >
-                  <strong>料金目安：</strong>
-                  {service.pricingSummary}
-                </p>
-                <div
-                  style={{
-                    display: "flex",
-                    gap: 16,
-                    flexWrap: "wrap",
-                    marginTop: "auto",
-                    paddingTop: 8,
-                  }}
-                >
-                  <Link href={service.href} className={styles.inlineTextLink}>
-                    詳細ページを見る →
-                  </Link>
-                  <Link
-                    href={`/contact?service=${service.slug}`}
-                    className={styles.inlineTextLink}
-                  >
-                    この事業を相談する
-                  </Link>
+      <section className="section-pad bg-[var(--color-surface-tint)]">
+        <div className="container-main grid gap-6 md:grid-cols-2">
+          {spec.services.map((service) => (
+            <div
+              key={service.slug}
+              className="flex flex-col justify-between rounded-2xl border border-[var(--color-border-subtle)] bg-white p-7"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-3">
+                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#121213] text-white">
+                    <SpecIcon name={service.icon_name} className="h-5 w-5" />
+                  </span>
+                  <span className="rounded-full bg-[var(--color-surface-tint)] px-3 py-1 text-xs font-semibold text-[#121213]">
+                    {service.audience}
+                  </span>
                 </div>
-              </article>
-            ))}
-          </div>
+                <h2 className="mt-4 text-xl font-bold text-[#121213]">
+                  {service.name}
+                </h2>
+                <p className="mt-2.5 text-sm leading-relaxed text-[var(--color-text-muted)]">
+                  {service.short_summary}
+                </p>
+                <p className="mt-4 rounded-xl bg-[var(--color-surface-tint)] px-4 py-3 text-xs font-semibold text-[#121213]">
+                  料金目安：{service.pricing_guide.display_text}
+                </p>
+              </div>
+              <div className="mt-6">
+                <Link
+                  href={service.url_path}
+                  className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--color-contrast-cta)] hover:underline"
+                >
+                  <span>サービス詳細・進め方を見る</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 
-      <section
-        className={`${styles.section} ${styles.sectionWhite}`}
-        aria-labelledby="standard-pricing-title"
-      >
-        <div className={styles.container}>
-          <div className={styles.sectionHeader}>
-            <p className={styles.sectionKicker}>02 / STANDARD PRICING</p>
-            <h2 id="standard-pricing-title" className={styles.sectionTitle}>
-              主事業：AI業務実装支援の標準料金（全額税込）
+      <section className="section-pad bg-white">
+        <div className="container-main space-y-14">
+          <PricingCard id="pricing" />
+
+          <div>
+            <h2 className="text-2xl font-bold tracking-tight text-[#121213]">
+              サービス・料金に関するよくあるご質問
             </h2>
-          </div>
-
-          <div className={styles.cardTint}>
-            <span className={styles.badge}>{AI_STANDARD_PRICING.planName}</span>
-            <dl className={styles.dlTable}>
-              <div className={styles.dlRow}>
-                <dt>対象範囲</dt>
-                <dd>{AI_STANDARD_PRICING.scope}</dd>
-              </div>
-              <div className={styles.dlRow}>
-                <dt>基本期間</dt>
-                <dd>{AI_STANDARD_PRICING.duration}</dd>
-              </div>
-              <div className={styles.dlRow}>
-                <dt>月額料金</dt>
-                <dd style={{ fontWeight: 700, fontSize: 17 }}>
-                  {AI_STANDARD_PRICING.monthlyFee}
-                </dd>
-              </div>
-              <div className={styles.dlRow}>
-                <dt>初期費用</dt>
-                <dd>{AI_STANDARD_PRICING.initialFee}</dd>
-              </div>
-              <div className={styles.dlRow}>
-                <dt>お支払い方法</dt>
-                <dd>{AI_STANDARD_PRICING.payment}</dd>
-              </div>
-            </dl>
-            <p style={{ fontSize: 13, color: "var(--muted)", margin: 0 }}>
-              ※ {AI_STANDARD_PRICING.note}
-            </p>
+            <div className="mt-6">
+              <FaqAccordion items={faqs} />
+            </div>
           </div>
         </div>
       </section>
 
-      <CtaBanner
-        variant="mid"
-        heading="複数事業の組み合わせや、1業務の優先度整理もお気軽にご相談ください"
-        body="AI活用支援と営業組織づくりを同時に進めるご提案など、貴社の体制に合わせた現実的な見積・進行案を作成します。"
-      />
-
-      <section className={styles.section} aria-labelledby="related-hub-title">
-        <div className={styles.container}>
-          <div className={styles.sectionHeader}>
-            <p className={styles.sectionKicker}>03 / SOLUTIONS, CASES &amp; COLUMN</p>
-            <h2 id="related-hub-title" className={styles.sectionTitle}>
-              テーマ別・地域別支援／導入事例／関連コラム
-            </h2>
-          </div>
-
-          <div className={styles.grid3}>
-            <div className={styles.card}>
-              <h3 className={styles.cardTitle}>テーマ別・地域別ページ</h3>
-              <ul className={styles.commonLinksList}>
-                {SOLUTION_PAGES.map((sol) => (
-                  <li key={sol.slug}>
-                    <Link href={sol.href} className={styles.inlineTextLink}>
-                      {sol.h1}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className={styles.card}>
-              <h3 className={styles.cardTitle}>導入事例（3枠）</h3>
-              <ul className={styles.commonLinksList}>
-                {CASE_STUDIES.map((item) => (
-                  <li key={item.slug}>
-                    <Link
-                      href={`/cases/${item.slug}`}
-                      className={styles.inlineTextLink}
-                    >
-                      {item.title}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-              <span className={styles.placeholderBadge}>{PLACEHOLDER_BADGE}</span>
-            </div>
-
-            <div className={styles.card}>
-              <h3 className={styles.cardTitle}>選定・実務コラム</h3>
-              <ul className={styles.commonLinksList}>
-                {COLUMN_ARTICLES.map((col) => (
-                  <li key={col.slug}>
-                    <Link
-                      href={`/column/${col.slug}`}
-                      className={styles.inlineTextLink}
-                    >
-                      {col.title}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          <div style={{ marginTop: 40 }}>
-            <h3 style={{ fontSize: 22, marginBottom: 16 }}>よくあるご質問</h3>
-            <FaqAccordion faqs={TOP_FAQS} />
-          </div>
-        </div>
-      </section>
-
-      <CtaBanner variant="final" />
-    </BlueprintShell>
+      <CtaBand />
+    </SiteShell>
   );
 }

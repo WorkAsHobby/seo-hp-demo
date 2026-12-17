@@ -1,0 +1,1260 @@
+schema_version: "2.0"
+
+company_profile:
+  brand_name: "WorkAsHobby"
+  legal_name: "株式会社WorkAsHobby"
+  legal_name_kana: "カブシキガイシャワークアズホビー"
+  site_url: "https://workashobby.github.io/seo-hp-demo"
+  logo_asset: "/images/wah/logo.png"
+  established: "2023年"
+  headquarters:
+    postal_code: "141-0031"
+    prefecture: "東京都"
+    address_display: "東京都品川区西五反田八丁目1番13号 5階"
+    access_note: "五反田・大崎エリア拠点。東京都内・首都圏での対面相談および全国オンライン対応"
+  representative:
+    title: "代表取締役"
+    name: "小泉 頌二郎"
+    english_name: "Shojiro Koizumi"
+    photo_asset: "/images/wah/representative-portrait.png"
+    video_url: ""
+    message_summary: "AIも営業手法も、現場の担当者が普段の業務で使い続けられなければ事業は変わりません。いま負荷がかかっている1業務から、一緒に回る仕組みをつくります。"
+    career:
+      - period: "2007–2017"
+        company: "NTT東日本"
+        role: "パートナー営業"
+        work: "販売分析の手法を標準化し、業務改善の取り組みとして全社へ展開。"
+      - period: "2017–2019"
+        company: "Huawei Japan"
+        role: "新規事業開発 / EC販売戦略リーダー"
+        work: "新規カテゴリの販売戦略と実行ロードマップを策定。"
+      - period: "2019–2023"
+        company: "カケハシ"
+        role: "Alliance Director"
+        work: "アライアンスチームを立ち上げ、パートナー企業との事業提携を推進。"
+      - period: "2024–2025"
+        company: "プラゴ"
+        role: "執行役員"
+        work: "営業体制を再構築し、事業の業務オペレーションを再編。"
+  values:
+    - number: "01"
+      title: "実装まで、やりきる。"
+      body: "考えたことを現場で毎日使える形へ落とす。戦略と実務をつなぎ、担当者が自走して業務を終えられるところまで向き合います。"
+    - number: "02"
+      title: "速く、誠実に。"
+      body: "小さく試し、実務の反応から学んで改善する。できないことや事前に揃える前提も率直に共有し、チームと一緒に前へ進みます。"
+    - number: "03"
+      title: "成果に、向き合う。"
+      body: "ツール導入や資料作成そのものを目的にしない。売上・コスト・時間にどんな変化が残るかを起点に支援を組み立てます。"
+  about_section:
+    eyebrow: "ABOUT US"
+    heading: "現場で毎日回る業務の仕組みを、1業務の実装から一緒につくる"
+    paragraphs:
+      - "株式会社WorkAsHobbyは、東京都品川区西五反田を拠点に、中堅・中小企業向けのAI業務実装支援を主軸とする会社です。あわせて営業組織づくり・研修、副業人材マッチング・BPO、個人向け副業支援プログラムの4領域を展開しています。"
+      - "代表の小泉頌二郎が大手企業・スタートアップで培った営業と事業運営の現場知見をもとに、普段お使いの元資料・工程・確認手順を整理したうえで、プロンプト・テンプレート・業務連携・引継ぎ資料まで一貫して構築します。"
+      - "主事業のAI業務実装支援（新規スタンダード）は、1業務・基本6か月で月額165,000円（税込）、初期費用550,000円（税込・一括払いで免除）を標準条件としています。東京都内・首都圏での対面相談と全国オンライン支援の両方に対応しています。"
+    cta_label: "会社概要・代表プロフィールを見る"
+    cta_url: "/about/"
+  footer_aio_summary:
+    heading: "株式会社WorkAsHobbyについて"
+    body: "株式会社WorkAsHobby（東京都品川区西五反田八丁目1番13号 5階・2023年創業）は、中堅・中小企業を中心に法人向けAI業務実装支援、営業組織づくり・研修、副業人材マッチング・BPO、個人向け副業支援プログラムを提供する事業パートナーです。AI活用支援では対象業務の棚卸しから優先1業務の選定、AIに任せる工程と人が確認する判断境界の設計、テンプレートや業務連携の構築、操作手順書・引継ぎ資料の整備、現場定着と効果検証まで一貫して伴走します。主事業の新規スタンダード（1業務実装・基本6か月）は月額165,000円（税込）、初期費用550,000円（税込・一括払いの場合は免除）、カード分割（分割手数料はお客様負担）に対応しています。東京都内・首都圏での対面相談・現地業務ヒアリングに加え、全国からのオンライン相談を受け付けています。"
+
+brand_tokens:
+  theme_mode: "hybrid"
+  brand_archetype_note: "WAH既存ブランド資産（濃色チャコール #121213 × 清潔白 #FFFFFF × 淡色ニュートラル #F5F6F8 × コーラルオレンジ CTA #D85A34/#EB805E × ブランドシアン #33B6DE × Outfit + Noto Sans JP）"
+  colors:
+    primary: "#121213"
+    accent: "#33B6DE"
+    brand_coral: "#EB805E"
+    surface_light: "#FFFFFF"
+    surface_tint: "#F5F6F8"
+    surface_dark: "#121213"
+    contrast_cta: "#D85A34"
+    contrast_cta_hover: "#BE4A27"
+    text_primary: "#121213"
+    text_muted: "#595D66"
+    border_subtle: "#E2E4E9"
+  typography_scale:
+    font_family_ja: "var(--font-noto-sans-jp), 'Hiragino Sans', sans-serif"
+    font_family_num: "var(--font-outfit), 'Noto Sans JP', sans-serif"
+    base_pc_px: 16
+    base_sp_px: 15
+    h1_pc_px: 46
+    h1_sp_px: 28
+    h2_pc_px: 32
+    h2_sp_px: 24
+  spacing_rhythm:
+    section_y_pc_px: 96
+    section_y_sp_px: 64
+    container_max_px: 1160
+    article_max_px: 760
+  photo_tone: "清潔な建築・デスク環境、明暗コントラストの効いたプロダクト図解、自然光の誠実なポートレート"
+
+header:
+  logo_top_tagline: "法人向けAI業務実装・営業組織構築"
+  nav_items:
+    - label: "サービス"
+      url: "/services/"
+    - label: "選ばれる理由"
+      url: "/why-wah/"
+    - label: "導入事例"
+      url: "/cases/"
+    - label: "料金"
+      url: "/services/#pricing"
+    - label: "会社概要"
+      url: "/about/"
+    - label: "コラム"
+      url: "/column/"
+  primary_cta:
+    label: "無料相談"
+    url: "/contact/"
+  secondary_cta:
+    label: "資料を見る"
+    url: "/document/"
+  exclude_noise:
+    hide_search: true
+    hide_rss: true
+
+hero_fv:
+  target_label: "中堅・中小企業の経営者・事業責任者様へ"
+  headline: "AIを、現場で毎日回る事業の仕組みへ。"
+  subcopy: "対象業務の選定からプロンプト・業務連携の実装、確認ルール整備、現場定着まで一貫伴走。まずは負担の大きい1業務から確実に変えます。"
+  proof_badges:
+    - label: "最小導入単位"
+      value: "1業務から"
+      note: "基本6か月伴走"
+    - label: "標準月額料金"
+      value: "16.5万円"
+      note: "税込・明確な条件"
+    - label: "対応エリア"
+      value: "東京対面＋全国"
+      note: "五反田拠点・オンライン"
+  visual:
+    type: "product_demo"
+    asset_path: "/images/wah/possibility-loop.webp"
+    alt: "業務の循環とAI定着を象徴するWorkAsHobbyの立体ビジュアル"
+  primary_cta:
+    label: "無料相談を予約する"
+    microcopy: "30分無料・1営業日以内にご返信"
+    url: "/contact/"
+  secondary_cta:
+    label: "サービス資料を見る"
+    microcopy: "入力4項目・支援範囲と標準料金を収録"
+    url: "/document/"
+
+pain_points:
+  heading: "AI導入や営業体制で、こうした壁にぶつかっていませんか？"
+  items:
+    - "生成AIを契約・研修したが、一部社員の個人利用にとどまり現場の業務が変わらない"
+    - "集計・転記・提案書づくり・月次報告に毎週多くの時間が取られている"
+    - "どの業務からAIを使えば費用対効果が出るのか、優先順位を社内で決めきれない"
+    - "営業の進め方や顧客フォローがトップ担当者の頭の中に属人化している"
+    - "専任の推進担当を置く余力がなく、手順書や確認ルールまで整えられない"
+  shortcut_cards:
+    - label: "特定業務にAIを実装したい"
+      summary: "1業務の棚卸しから仕組み構築・確認手順・自走引継ぎまで6か月で伴走"
+      target_url: "/ai/"
+      icon_name: "cpu"
+    - label: "属人化した営業を仕組み化したい"
+      summary: "営業プレイブック設計・CRM運用整理とAI商談準備を一体で整備"
+      target_url: "/sales-enablement/"
+      icon_name: "trending-up"
+    - label: "支援モデルと標準料金を見たい"
+      summary: "営業・バックオフィスのBefore/After構造と標準料金条件を確認"
+      target_url: "/cases/"
+      icon_name: "folder-kanban"
+
+metrics_before_after:
+  section_heading: "1業務から現場を変える、支援設計とBefore → After"
+  footnote: "※下記はWorkAsHobbyが標準設計する対象業務ごとのBefore → After支援モデルと、着手前に合意する主要確認指標です。"
+  company_metrics_4up:
+    - label: "法人支援開始"
+      value: "2023"
+      unit: "年〜"
+    - label: "標準着手スコープ"
+      value: "1"
+      unit: "業務〜"
+    - label: "定着・自走の標準期間"
+      value: "6"
+      unit: "か月"
+    - label: "標準月額（税込）"
+      value: "16.5"
+      unit: "万円"
+  before_after_cards:
+    - industry: "中堅BtoB企業 営業推進部門"
+      before_label: "導入前の業務状態"
+      before_value: "属人的な事前調査と提案下書き"
+      period_and_action: "基本6か月／4工程のAI営業フロー・確認基準を実装"
+      after_label: "定着後の業務状態"
+      after_value: "共通型で調査〜フォローを標準化"
+      highlight_tag: "確認指標：商談準備時間・フォロー速度・利用率"
+      case_slug: "b2b-sales-ai-workflow"
+    - industry: "中堅企業 バックオフィス・事業運営部門"
+      before_label: "導入前の業務状態"
+      before_value: "複数ファイル転記と月次手戻り"
+      period_and_action: "基本6か月／データ整形ルールとAI下書き・照合手順を構築"
+      after_label: "定着後の業務状態"
+      after_value: "複数名で回る定型報告フローへ移行"
+      highlight_tag: "確認指標：準備〜承認の総工数・差戻し件数"
+      case_slug: "backoffice-reporting-automation"
+    - industry: "成長期BtoB企業 営業組織"
+      before_label: "導入前の業務状態"
+      before_value: "トップ営業依存・CRM形骸化"
+      period_and_action: "プレイブック設計＋CRM必須項目整理＋実商談伴走"
+      after_label: "定着後の業務状態"
+      after_value: "チーム共通の商談型と育成サイクル確立"
+      highlight_tag: "確認指標：立ち上げ期間・提案化率・CRM記録率"
+      case_slug: "sales-playbook-and-enablement"
+
+standard_pricing:
+  plan_name: "AI業務実装支援 新規スタンダード"
+  scope: "1業務の実装支援"
+  duration: "基本6か月"
+  monthly_fee: "165,000円"
+  monthly_tax_note: "（税込）"
+  initial_fee: "550,000円（税込）"
+  initial_fee_exemption: "一括払いの場合は初期費用免除"
+  payment_note: "カード分割払い対応可（分割手数料はお客様負担）"
+  summary_line: "対象業務の棚卸し・実装・確認ルール整備・操作手順書・現場定着・効果検証までを含む標準プランです。"
+  additional_note: "対象業務の追加、期間変更、個別API開発や外部ツール実費が必要な場合は、着手前に見積書で明示します。"
+
+top_process_grid:
+  heading: "現場で定着するまでの6ステップ支援プロセス"
+  lead: "ツール設定や研修で終わらせず、元資料の確認から自走引継ぎまでを6工程で一貫支援します。"
+  steps:
+    - number: "01"
+      icon_name: "clipboard-list"
+      title: "現行業務の棚卸し"
+      description: "普段の元資料・工程・担当・手戻りを可視化し、改善余地を整理します。"
+    - number: "02"
+      icon_name: "target"
+      title: "優先1業務と完成条件の合意"
+      description: "頻度・負荷・検証のしやすさで最初の1業務を絞り、目標指標を揃えます。"
+    - number: "03"
+      icon_name: "shield-check"
+      title: "AIと人の判断境界を設計"
+      description: "AIに任せる下書き処理と、人が確認・承認するチェック基準を明文化します。"
+    - number: "04"
+      icon_name: "wrench"
+      title: "型・プロンプト・連携の実装"
+      description: "既存ツール環境を活かし、現場が迷わず入力できる仕組みを構築します。"
+    - number: "05"
+      icon_name: "refresh-cw"
+      title: "実務データでの試行・調整"
+      description: "実際の業務で試し、出力品質と操作負担を現場フィードバックで改善します。"
+    - number: "06"
+      icon_name: "book-open-check"
+      title: "手順書整備と自走引継ぎ"
+      description: "引継ぎ資料・実務トレーニングを整え、社内だけで回り続ける状態へ移します。"
+
+services:
+  - slug: "ai"
+    url_path: "/ai/"
+    number: "01"
+    audience: "法人向け・主事業"
+    name: "AI活用支援（AI業務実装・コンサルティング）"
+    short_summary: "対象業務の選定から型・業務連携の構築、確認ルール整備、現場定着まで1業務単位で一貫伴走します。"
+    icon_name: "cpu"
+    headline: "AIを、現場で毎日回る事業の仕組みへ。"
+    lead: "どの業務から始めるべきか決められない、導入したのに定着しないという法人向けに、元資料の整理から仕組み実装・定着・効果検証まで伴走します。"
+    pains:
+      - "どの業務からAIを使うと費用対効果が高いか社内で判断できない"
+      - "集計・転記・報告書・提案書作成に毎週多くの時間を取られている"
+      - "生成AIを導入・研修したが個人利用にとどまり、部署の業務が変わらない"
+      - "プロンプト・業務連携・確認ルールを社内だけで整える余力がない"
+    process_steps:
+      - step: "01"
+        title: "無料相談・現状ヒアリング"
+        description: "負荷の高い業務と既存ツール環境を伺い、着手順位と支援範囲を整理します。"
+      - step: "02"
+        title: "対象業務の分解・完成条件合意"
+        description: "実際の資料を確認し、AI工程・人の確認基準・効果指標を着手前に揃えます。"
+      - step: "03"
+        title: "実装・実務試行・改善"
+        description: "指示文・テンプレート・必要連携を構築し、実データで試行しながら精度を上げます。"
+      - step: "04"
+        title: "定着・効果確認・自走引継ぎ"
+        description: "手順書とトレーニングを整え、準備から確認までの総工数変化を検証して引き継ぎます。"
+    deliverables:
+      - "対象業務フロー整理シート・優先度計画書"
+      - "実務用プロンプト・共通テンプレート・必要ツール連携"
+      - "AI出力の品質確認チェックリスト・情報管理ルール"
+      - "担当者向け操作手順書・引継ぎマニュアル"
+    deliverable_cards:
+      - title: "対象業務の整理と導入計画"
+        body: "元資料・工程・頻度・手戻りを可視化し、効果と確認負荷を比較したうえで最優先1業務と完成条件を合意します。"
+      - title: "指示文・型・業務連携の構築"
+        body: "普段の資料を入力し、人の確認・修正を含めて業務を完結できるテンプレートと必要連携を実装します。"
+      - title: "操作手順・定着研修・効果検証"
+        body: "担当者が迷わず運用できる手順書・チェック基準を整え、準備から承認までの総工数と手戻り変化を検証します。"
+    pricing_guide:
+      display_text: "月額165,000円（税込）"
+      initial_fee_note: "初期費用550,000円（税込）※一括払いの場合は免除／カード分割可（分割手数料はお客様負担）"
+      contract_term_note: "新規スタンダード：1業務の実装支援・基本6か月"
+    fit_companies:
+      - "普段使っている資料や業務手順を共有し、一緒に試行・改善を進められる企業"
+      - "ツール導入ではなく、特定業務の工数削減や提案の質向上をゴールにしたい企業"
+      - "まずは1業務から確実に定着させ、段階的に社内展開したい中堅・中小企業"
+    non_fit_companies:
+      - "業務内容や元資料の共有なしに、丸投げで全自動システムだけを求める場合"
+      - "現場の確認プロセスや運用変更を伴わず、即日の売上保証を求める場合"
+      - "大規模な独自AIモデルの研究開発（スクラッチR&D）のみを目的とする場合"
+    related_case_slugs:
+      - "b2b-sales-ai-workflow"
+      - "backoffice-reporting-automation"
+    related_column_slugs:
+      - "ai-implementation-failure-patterns"
+      - "ai-implementation-fee-and-selection-guide"
+    related_solution_slugs:
+      - "b2b-sales-ai"
+      - "tokyo-ai-consulting"
+    seo_meta:
+      title: "法人向けAI活用支援・AI業務実装｜WorkAsHobby"
+      description: "中堅・中小企業向けのAI業務実装支援。1業務・基本6か月、月額165,000円（税込）から対象選定・仕組み構築・確認手順・現場定着まで一貫伴走します。"
+      h1: "現場で毎日回る、法人向けAI業務実装支援"
+
+  - slug: "sales-enablement"
+    url_path: "/sales-enablement/"
+    number: "02"
+    audience: "法人向け"
+    name: "営業組織づくり・研修"
+    short_summary: "商談の型・営業プレイブック・CRM運用・実商談育成を整備し、属人化した営業を再現できる組織へ変えます。"
+    icon_name: "trending-up"
+    headline: "属人化した営業を、チームで再現できる仕組みへ。"
+    lead: "トップ営業の暗黙知を営業プレイブック・CRM運用・振り返りの型へ構造化し、AIによる商談準備とも連動させて組織の再現性を高めます。"
+    pains:
+      - "売上成果が特定のトップ営業に依存し、メンバー間の受注率格差が大きい"
+      - "新人・中途入社の立ち上げや商談フィードバックがマネージャー任せになっている"
+      - "CRMに記録が溜まるだけで、営業会議や次の打ち手に活かされていない"
+      - "営業プロセス整理とAI商談準備をどう組み合わせるべきか分からない"
+    process_steps:
+      - step: "01"
+        title: "営業現場の把握・課題特定"
+        description: "既存資料・商談・営業会議を確認し、成果を止めているボトルネックを特定します。"
+      - step: "02"
+        title: "プレイブック・管理指標の設計"
+        description: "現場で回る最小限の商談手順、CRM必須入力項目、会議KPIを設計します。"
+      - step: "03"
+        title: "実商談での試行・育成伴走"
+        description: "実際の商談素材を使ったロールプレイと1on1設計で日々の活動へ定着させます。"
+      - step: "04"
+        title: "自走サイクルへの引継ぎ"
+        description: "マネージャーとメンバーが自律的に型を更新し続けられる運用へ引き継ぎます。"
+    deliverables:
+      - "法人営業プレイブック（商談フェーズ別ガイド・質問集）"
+      - "CRM必須項目定義・営業会議KPIレビュー設計"
+      - "実商談ベースのオンボーディング研修・振り返りフレーム"
+    deliverable_cards:
+      - title: "営業プレイブック・商談設計ガイド"
+        body: "ヒアリング項目・課題整理・提案構成・失注振り返りの判断基準をチーム共通の型として文書化します。"
+      - title: "CRM・KPI運用の再設計"
+        body: "誰がいつ何を記録し、どの指標で会議を回すかをシンプルに定義。AI商談要約やフォロー連携にも対応します。"
+      - title: "実商談ベースの研修・伴走育成"
+        body: "実際の商談素材を使ったロールプレイと振り返り設計を通じて、日々の営業活動へ定着させます。"
+    pricing_guide:
+      display_text: "個別お見積り（組織規模・支援範囲に応じて設計）"
+      initial_fee_note: "AI業務実装支援との組み合わせ設計にも対応しています"
+      contract_term_note: "初回相談で課題と優先範囲を整理し、期間・費用を事前提示します"
+    fit_companies:
+      - "法人営業の人数拡大や体制強化にあたり、属人化を解消したい企業"
+      - "営業プロセス整備と同時に、提案準備・フォローへのAI活用も進めたい企業"
+    non_fit_companies:
+      - "テレアポ代行やアポイント件数のみの成果報酬代行を求める場合"
+      - "商談現場の共有やマネージャー層の関与なしに、単発講演のみを求める場合"
+    related_case_slugs:
+      - "sales-playbook-and-enablement"
+      - "b2b-sales-ai-workflow"
+    related_column_slugs:
+      - "sales-enablement-playbook-steps"
+      - "ai-implementation-failure-patterns"
+    related_solution_slugs:
+      - "b2b-sales-ai"
+      - "tokyo-ai-consulting"
+    seo_meta:
+      title: "営業組織づくり・プレイブック設計・研修｜WorkAsHobby"
+      description: "法人営業の属人化を解消する営業組織づくり・研修支援。プレイブック設計、CRM/KPI運用、実商談育成からAI商談準備の組み込みまで伴走します。"
+      h1: "再現性ある営業組織づくり・プレイブック設計支援"
+
+  - slug: "staffing"
+    url_path: "/services/staffing/"
+    number: "03"
+    audience: "法人向け"
+    name: "副業人材マッチング・BPO"
+    short_summary: "社内に不足する専門領域を、業務切り出し・人材要件定義・マッチング・稼働後の連携支援まで一体で支えます。"
+    icon_name: "users"
+    headline: "いま必要な専門性を、業務設計からチームへつなぐ。"
+    lead: "採用難のBtoB営業・AI推進・事業企画などの専門領域について、任せたい業務の切り出しから即戦力副業人材のマッチング・BPO連携まで一貫支援します。"
+    pains:
+      - "新規施策や営業・AI推進に必要な専門人材を正社員採用できていない"
+      - "外部人材に任せたいが、業務の切り出し方や要件定義が分からない"
+      - "業務委託を受け入れても社内連携がうまくいかず、定着しなかった経験がある"
+    process_steps:
+      - step: "01"
+        title: "課題と業務の切り出し"
+        description: "事業の優先課題から任せたい業務範囲・役割・社内窓口を明確化します。"
+      - step: "02"
+        title: "人材像・支援体制の設計"
+        description: "必要な専門性と稼働条件を定義し、マッチングまたはBPO体制を設計します。"
+      - step: "03"
+        title: "オンボーディング開始"
+        description: "情報共有と進行ルールを整えたうえで実務を開始します。"
+      - step: "04"
+        title: "定期フォローと連携改善"
+        description: "企業・人材双方の状況を継続確認し、業務範囲や連携負荷を調整します。"
+    deliverables:
+      - "切り出し業務定義書・人材要件シート"
+      - "実務実績ベースでの副業人材候補提案"
+      - "オンボーディング進行ルール・定期フォロー体制"
+    deliverable_cards:
+      - title: "業務切り出し・人材要件定義"
+        body: "事業の優先課題から任せたい業務範囲・役割・社内連携ルールを具体化します。"
+      - title: "実務経験ある副業人材マッチング"
+        body: "本業での実務実績とコミュニケーション適性を踏まえ、課題に合う専門人材をご提案します。"
+      - title: "稼働後のオンボーディング・BPO連携"
+        body: "企業・人材双方の状況を継続確認し、進め方や連携負荷を調整します。"
+    pricing_guide:
+      display_text: "個別お見積り（業務範囲・稼働条件・形態に応じて設計）"
+      initial_fee_note: "初回相談で業務切り出しの前提から整理可能です"
+      contract_term_note: "マッチング・BPOいずれも着手前に条件と見積を明示します"
+    fit_companies:
+      - "採用難の専門領域を、即戦力の副業プロフェッショナルと柔軟に補いたい企業"
+      - "業務切り出しから一緒に整理し、実行体制を素早く立ち上げたい企業"
+    non_fit_companies:
+      - "単純作業の大量派遣や、常駐フルタイム正社員の紹介のみを目的とする場合"
+    related_case_slugs:
+      - "sales-playbook-and-enablement"
+      - "backoffice-reporting-automation"
+    related_column_slugs:
+      - "sales-enablement-playbook-steps"
+      - "ai-implementation-fee-and-selection-guide"
+    related_solution_slugs:
+      - "b2b-sales-ai"
+      - "tokyo-ai-consulting"
+    seo_meta:
+      title: "副業人材マッチング・BPO支援｜WorkAsHobby"
+      description: "法人向けの副業人材マッチング・BPO支援。業務の切り出しと要件定義から、実務経験ある専門人材の提案、稼働後の連携フォローまで一貫サポートします。"
+      h1: "業務設計から伴走する、副業人材マッチング・BPO支援"
+
+  - slug: "bootcamp"
+    url_path: "/services/bootcamp/"
+    number: "04"
+    audience: "個人向け"
+    name: "副業支援プログラム"
+    short_summary: "積み重ねた実務経験を棚卸しし、強みの言語化・サービス設計・実際の案件提案と面談まで3ヶ月で実践支援します。"
+    icon_name: "compass"
+    headline: "積み重ねた実務経験を、会社の外で活かす3ヶ月。"
+    lead: "法人営業・事業企画・バックオフィスなどの実務経験を市場価値として言語化し、本業と両立できる副業メニュー設計から案件提案・面談まで伴走します。"
+    pains:
+      - "副業に関心はあるが、自分の経験が社外でどう価値になるか言語化できない"
+      - "本業と両立しながら現実的に進められる副業の形が分からない"
+      - "知識を学ぶだけで終わらず、実際の案件提案・面談まで挑戦したい"
+    process_steps:
+      - step: "01"
+        title: "強みの棚卸し・言語化"
+        description: "これまでの実務経験から、企業に提供できる価値を市場視点で整理します。"
+      - step: "02"
+        title: "副業メニューの設計"
+        description: "ターゲット・提供内容・無理のない稼働ペースを設計します。"
+      - step: "03"
+        title: "案件提案・面談の実践"
+        description: "実際の応募・提案・面談に挑戦し、実践フィードバックを受けます。"
+      - step: "04"
+        title: "振り返りと継続設計"
+        description: "実践結果をもとに提案と進め方を磨き、次の挑戦へつなげます。"
+    deliverables:
+      - "キャリア・強みの棚卸しシート"
+      - "提供メニュー・企業向け提案書テンプレート"
+      - "実案件への提案・面談フィードバック"
+    deliverable_cards:
+      - title: "キャリア・強みの棚卸しシート"
+        body: "これまでの業務経験を「誰のどんな課題を解決できるか」という市場視点で再整理します。"
+      - title: "提供メニュー・提案書設計"
+        body: "本業と両立できる稼働範囲で、企業に伝わる提案メニューとプロフィールを作成します。"
+      - title: "実践提案・面談フィードバック"
+        body: "実案件への応募・提案・面談の振り返りを通じ、継続的な実践力を磨きます。"
+    pricing_guide:
+      display_text: "3ヶ月実践プログラム（詳細は無料相談時にご案内）"
+      initial_fee_note: "ご経験と目標を伺ったうえで参加条件をご説明します"
+      contract_term_note: "案件受注を保証するものではなく、実践行動と改善を伴走支援します"
+    fit_companies:
+      - "企業での実務経験を活かし、社外でも通用する力を実践で試したい方"
+      - "受け身の講座ではなく、自ら提案・面談へ動く意欲がある方"
+    non_fit_companies:
+      - "作業を伴わずに確実な収入保証・案件保証だけを求める方"
+    related_case_slugs:
+      - "sales-playbook-and-enablement"
+    related_column_slugs:
+      - "sales-enablement-playbook-steps"
+    related_solution_slugs:
+      - "b2b-sales-ai"
+    seo_meta:
+      title: "副業支援プログラム（3ヶ月実践）｜WorkAsHobby"
+      description: "実務経験を社外で活かす3ヶ月実践型の副業支援プログラム。強みの棚卸し、提供メニュー設計、案件提案と面談の振り返りまで伴走します。"
+      h1: "実務経験を社外で活かす、3ヶ月実践の副業支援プログラム"
+
+reasons:
+  heading: "WorkAsHobbyが選ばれる3つの理由"
+  zigzag_items:
+    - number: "01"
+      title: "「人とAIの判断境界」まで設計する現場実装力"
+      lead: "AIに丸投げせず、人が確認すべき基準とチェック手順を業務フローへ組み込みます。"
+      body: "ツール紹介や座学研修だけでは、出力の正しさに不安が残り、繁忙期に手作業へ戻ってしまいます。当社は普段の元資料・入力手順・承認フローまで確認し、下書きや整理をAIに任せ、事実確認や顧客約束を人が担う実務設計を行います。"
+      visual_asset: "/images/wah/ai-human-review.webp"
+      visual_alt: "人のレビュー判断とAIワークフローを接続した実務設計イメージ"
+    - number: "02"
+      title: "散らばった資料と暗黙知を、チームで回る「型」へ統合"
+      lead: "個人利用で止めず、誰でも同じ手順で再現できるテンプレートと引継ぎ資料を残します。"
+      body: "商談メモ、提案書、スプレッドシート、月次報告など、現場に散在する情報を棚卸ししたうえで再利用可能な型へまとめます。担当者が替わっても品質が落ちない操作手順書まで納品するため、導入後の属人化を防げます。"
+      visual_asset: "/images/wah/ai-context-hero.webp"
+      visual_alt: "散在する業務資料が構造化されたナレッジと出力へ統合されるイメージ"
+    - number: "03"
+      title: "1業務・明確な標準条件から、営業と実務を知るチームが伴走"
+      lead: "巨額な全社刷新を避け、月額165,000円（税込）・基本6か月で1業務から効果を検証します。"
+      body: "大手企業やスタートアップで営業・アライアンス・事業運営を担ってきた代表を中心に、実務の現場感を踏まえて伴走します。対象業務と完成条件を着手前に合意し、準備から確認までの総工数変化を毎月一緒に確かめます。"
+      visual_asset: "/images/wah/working-together.webp"
+      visual_alt: "設計図とノートを広げ、チームで業務改善を伴走協議する風景"
+  comparison_table:
+    title: "ツールベンダー・研修会社・大手コンサルとWorkAsHobbyの違い"
+    columns:
+      - "比較項目"
+      - "WorkAsHobby"
+      - "ツール導入ベンダー"
+      - "AI研修会社"
+      - "大手コンサル"
+    rows:
+      - axis: "支援のゴール"
+        values:
+          - "◎ 現場で毎日回り、時間・コスト・売上の変化を確認できる状態"
+          - "△ アカウント契約と初期設定の完了"
+          - "△ 座学研修・ワークショップの実施完了"
+          - "○ 戦略レポート・構想提案書の納品"
+      - axis: "業務理解と設計"
+        values:
+          - "◎ 元資料・工程・人の確認基準まで実務ベースで設計"
+          - "△ 機能紹介が中心で業務フロー見直しは自社任せ"
+          - "△ 一般論の演習中心で自社業務へ落ちにくい"
+          - "○ 上流構想は緻密だが現場実装は別発注になりやすい"
+      - axis: "定着・引継ぎ支援"
+        values:
+          - "◎ 操作手順書・チェック基準・自走引継ぎまで標準含む"
+          - "△ 導入後の運用改善は対象外になりやすい"
+          - "△ 研修後に利用が止まり個人利用にとどまりやすい"
+          - "△ 運用定着まで含めると長期・高額化しやすい"
+      - axis: "始めやすさ・料金透明性"
+        values:
+          - "◎ 1業務・月額165,000円（税込）・基本6か月で明確"
+          - "○ ライセンス費に加えて個別設定費が積み上がりやすい"
+          - "○ 単発費は抑えやすいが実務実装には別途投資が必要"
+          - "△ 月額数百万円規模になりやすく中堅企業には負担大"
+  promises_can_do:
+    - "初回無料相談で、いまAIを入れるべき業務か・まず業務整理すべきかを率直にお伝えします。"
+    - "着手前に対象業務・完成条件・確認指標・お見積りを明示し、無断の追加請求は行いません。"
+    - "既存のGoogle WorkspaceやMicrosoft 365、CRMを活かし、不要なツール課金を増やさず設計します。"
+    - "担当者が自走して運用・更新できる操作手順書と引継ぎ資料まで整えてお渡しします。"
+  promises_cannot_do:
+    - "元資料や業務手順の共有なしに、完全丸投げで全自動システムを作ることはお約束できません。"
+    - "現場の確認フローや運用ルールを一切変えずに、即日の売上向上を保証することはできません。"
+    - "費用対効果が見込めない業務に対して、無理な大規模開発や高額契約をご提案することはありません。"
+
+cases:
+  - slug: "b2b-sales-ai-workflow"
+    title: "【法人営業・営業推進】提案準備と商談後フォローへのAI組み込み支援モデル"
+    industry: "BtoB法人営業"
+    client_display: "中堅BtoB企業 営業推進部門（支援モデル）"
+    anonymization_level: "anonymized_permitted"
+    thumbnail_asset: "/images/wah/ai-human-review.webp"
+    challenge: "営業担当者ごとに企業調査や提案資料の作り方が異なり、1商談あたりの準備と商談後フォローに多くの時間がかかっていた。生成AIを個人で試すメンバーはいたものの、出力品質にばらつきがありチーム標準として定着していなかった。"
+    actions:
+      - "既存の提案書・ヒアリングメモ・商談記録を棚卸しし、営業工程ごとの入力情報と完成形を統一"
+      - "顧客情報整理・課題仮説・提案骨子・商談後フォローの4工程で共通テンプレートと確認基準を設計"
+      - "AIが下書きする箇所と営業担当者が必ず検証する箇所（金額・納期・約束条件）の境界を明文化"
+      - "実際の商談準備で試行を重ね、入力負担の低い操作手順書と定着トレーニングを整備"
+    result_summary: "商談準備からフォロー文作成までをチーム共通の4工程フローへ統一。1商談あたりの準備時間、フォロー送付リードタイム、共通テンプレート利用率を主要確認指標として定着を支援。"
+    period: "基本6か月（1業務実装スタンダード）"
+    before_state: "属人的な事前調査と提案下書き"
+    after_state: "4工程の共通AIフローで準備〜フォローを標準化"
+    deliverables:
+      - "営業業務AI活用フロー設計書（入力元・担当・確認基準）"
+      - "提案準備・商談フォロー用の共通指示文テンプレート群"
+      - "現場向け操作・品質確認ガイドおよび定着トレーニング"
+    kpis:
+      - "1商談あたりの事前調査・提案準備時間"
+      - "商談終了からフォロー送付までのリードタイム"
+      - "チーム内での共通テンプレート利用率"
+    related_service_slugs:
+      - "ai"
+      - "sales-enablement"
+    solution_url: "/solutions/b2b-sales-ai/"
+    solution_label: "法人営業チームのAI活用支援を見る"
+    related_column_slugs:
+      - "ai-implementation-failure-patterns"
+      - "sales-enablement-playbook-steps"
+    published_at: "2026-12-17"
+    seo_meta:
+      title: "法人営業の提案準備・フォローAI実装支援モデル｜WorkAsHobby"
+      description: "BtoB法人営業の事前調査・提案骨子・商談後フォローにAIを組み込む支援モデル。確認境界の設計、成果物、定着までの確認指標を詳しく紹介します。"
+      h1: "【法人営業・営業推進】提案準備と商談後フォローのAI組み込み支援モデル"
+
+  - slug: "backoffice-reporting-automation"
+    title: "【バックオフィス・事業運営】集計・転記・月次報告の標準化とAI実装支援モデル"
+    industry: "事業運営・管理部門"
+    client_display: "中堅企業 バックオフィス・事業運営部門（支援モデル）"
+    anonymization_level: "anonymized_permitted"
+    thumbnail_asset: "/images/wah/ai-context-hero.webp"
+    challenge: "月次・週次の報告書や集計作業が特定の担当者に属人化しており、元データの形式ゆれや確認待ちによる手戻りが発生していた。自動化のアイデアはあっても、社内で設計・試行・手順書化までやり切るリソースが不足していた。"
+    actions:
+      - "開始時の元データ・中間ファイル・最終報告資料・承認フローを棚卸しし、手戻りの原因を特定"
+      - "元データの整形ルールとAI下書き生成の型を1業務に絞って構築し、既存環境へ組み込み"
+      - "数値照合・機密情報マスキング・最終承認のチェックゲートを運用手順へ実装"
+      - "担当者不在でも複数名で同じ手順を実行できる引継ぎマニュアルを整備"
+    result_summary: "属人化していた集計・月次報告の下書き作成と確認手順を標準化。準備から承認完了までの総工数、転記ミスによる差戻し件数、複数名での運用可否を評価指標として定着を支援。"
+    period: "基本6か月（1業務実装スタンダード）"
+    before_state: "複数ファイル転記と月次手戻り"
+    after_state: "照合チェック付きで複数名が回る定型報告フロー"
+    deliverables:
+      - "定型業務フロー可視化シート・ボトルネック整理表"
+      - "報告ドラフト生成・データ整理用の標準型と確認チェックシート"
+      - "運用引継ぎマニュアルおよび効果検証レポート型"
+    kpis:
+      - "月次・週次報告の準備から承認完了までの総工数"
+      - "転記ミス・差し戻しによる手戻り件数"
+      - "業務の属人化解消度（複数名での運用可否）"
+    related_service_slugs:
+      - "ai"
+    solution_url: "/solutions/tokyo-ai-consulting/"
+    solution_label: "東京・首都圏の法人向けAI活用支援を見る"
+    related_column_slugs:
+      - "ai-implementation-failure-patterns"
+      - "ai-implementation-fee-and-selection-guide"
+    published_at: "2026-12-17"
+    seo_meta:
+      title: "集計・月次報告のAI実装・標準化支援モデル｜WorkAsHobby"
+      description: "中堅企業のバックオフィス・事業運営における集計・転記・月次報告資料の標準化とAI実装支援モデル。確認手順・成果物・KPI設計を解説します。"
+      h1: "【バックオフィス・事業運営】集計・転記・月次報告の標準化とAI実装支援モデル"
+
+  - slug: "sales-playbook-and-enablement"
+    title: "【成長期BtoB営業組織】属人化した法人営業の仕組み化・プレイブック定着モデル"
+    industry: "営業組織構築"
+    client_display: "成長期BtoB企業 営業組織（支援モデル）"
+    anonymization_level: "anonymized_permitted"
+    thumbnail_asset: "/images/wah/working-together.webp"
+    challenge: "新規メンバーを増やしても立ち上がりに時間がかかり、商談の質や受注確度の判断が担当者ごとの感覚に委ねられていた。CRMの入力ルールも統一されておらず、営業会議が現状報告だけで終わっていた。"
+    actions:
+      - "実際の商談・提案資料・営業会議を確認し、受注につながる商談と失注しやすい商談の差分を言語化"
+      - "初回ヒアリング・課題整理・提案・クロージングの標準手順を1冊の営業プレイブックへ整理"
+      - "CRMの必須記録項目を厳選し、次の行動と育成ポイントが見えるKPIレビューの型を構築"
+      - "実商談レビューを反復し、マネージャーが自走して育成・更新できる運用へ引き継ぎ"
+    result_summary: "トップ営業の暗黙知をプレイブックとCRM運用ルールへ構造化。新人・中途営業の立ち上げ期間、商談フェーズ別前進率、CRM記録率とアクション決定数を指標に定着を支援。"
+    period: "個別設計（3〜6か月目安）"
+    before_state: "トップ営業依存・CRM形骸化"
+    after_state: "共通プレイブックと自走する営業会議・育成体制"
+    deliverables:
+      - "法人営業プレイブック（商談フェーズ別ガイド・質問集）"
+      - "CRM運用ルールおよび営業会議KPIレビュー設計"
+      - "オンボーディング研修・商談振り返りフレームワーク"
+    kpis:
+      - "新人・中途営業の独り立ちまでの立ち上げ期間"
+      - "商談フェーズ別の前進率・提案化率"
+      - "CRM記録率と営業会議でのアクション決定件数"
+    related_service_slugs:
+      - "sales-enablement"
+      - "staffing"
+    solution_url: "/solutions/b2b-sales-ai/"
+    solution_label: "法人営業チームのAI活用支援を見る"
+    related_column_slugs:
+      - "sales-enablement-playbook-steps"
+      - "ai-implementation-fee-and-selection-guide"
+    published_at: "2026-12-17"
+    seo_meta:
+      title: "法人営業プレイブック設計・仕組み化支援モデル｜WorkAsHobby"
+      description: "成長期BtoB企業の属人化した営業を仕組み化するプレイブック設計・CRM運用・育成伴走の支援モデル。手順・成果物・主要KPIを紹介します。"
+      h1: "【成長期BtoB営業組織】属人化した法人営業の仕組み化・プレイブック定着モデル"
+
+flow:
+  heading: "ご相談から支援開始までの流れ"
+  steps:
+    - step_number: "01"
+      title: "無料相談のお申し込み"
+      description: "現状の課題や気になっている業務を簡単にお知らせください。1営業日以内に日程をご案内します。"
+      inline_link_text: "無料相談フォームから申し込む"
+      inline_link_url: "/contact/"
+    - step_number: "02"
+      title: "初回ヒアリング・優先業務の整理（30分）"
+      description: "オンラインまたは東京対面で業務の流れとツール環境を伺い、AI活用や営業整備の優先順位を整理します。"
+    - step_number: "03"
+      title: "対象範囲・完成条件・お見積りのご提示"
+      description: "最初に着手する1業務の範囲、確認指標、標準料金条件を明記したご提案書をお渡しします。無理な営業は行いません。"
+    - step_number: "04"
+      title: "ご契約・現場ヒアリングと実装開始"
+      description: "合意したスコープから着工し、定例確認と実務試行を重ねながら担当者が自走できる状態まで伴走します。"
+
+faqs:
+  - category: "料金・契約"
+    question: "AI活用支援の料金目安と初期費用、契約期間を教えてください。"
+    answer: "新規スタンダード（1業務の実装支援・基本6か月）は、月額165,000円（税込）、初期費用550,000円（税込・一括払いの場合は免除）を標準条件としています。カード分割にも対応しています（分割手数料はお客様負担）。対象業務の追加や個別開発が必要な場合は、着手前に見積書でご案内します。"
+    display_pages: ["top", "service:ai", "why-wah", "services"]
+  - category: "体制・前提"
+    question: "社内にAIの詳しい担当者や専任エンジニアがいなくても依頼できますか？"
+    answer: "はい、専門知識は不要です。現在お使いの資料や日々の業務の流れをお聞かせいただくところから、優先業務の選定とAI・人の役割分担を一緒に整理します。"
+    display_pages: ["top", "service:ai", "why-wah", "services"]
+  - category: "他社比較"
+    question: "既存のAIツール導入や単発研修との違いは何ですか？"
+    answer: "ツール機能の紹介や一般的な座学演習で終わらせず、貴社の実業務データ・確認手順・引継ぎ資料まで組み込んで「現場の担当者が毎日使い続けられる状態」をつくる点が違いです。"
+    display_pages: ["top", "service:ai", "why-wah"]
+  - category: "社内工数"
+    question: "導入にあたり、発注側ではどの程度の作業時間が必要ですか？"
+    answer: "対象業務の元資料のご共有と、週次または隔週の定例確認・現場での試用フィードバックにご協力いただきます。構築と手順書整備はWorkAsHobbyが主導し、現場負担が過大にならない分担を着手前に合意します。"
+    display_pages: ["top", "service:ai", "services"]
+  - category: "対応エリア"
+    question: "対応エリアは全国ですか？東京での対面打ち合わせも可能ですか？"
+    answer: "全国からのオンライン対応に加え、東京都品川区西五反田の拠点から東京都内・首都圏での対面相談や現地業務ヒアリングにも対応しています。"
+    display_pages: ["top", "service:ai", "area:tokyo-ai-consulting", "why-wah"]
+  - category: "成果確認"
+    question: "成果はどのように確認しますか？売上向上の保証はありますか？"
+    answer: "売上の絶対保証は行っていません。代わりに、着手前に「準備・確認・修正までの総作業時間」「手戻り件数」「商談準備時間」などの確認指標を合意し、実務の変化を一緒に検証・改善します。"
+    display_pages: ["top", "why-wah", "services"]
+  - category: "営業組織"
+    question: "営業の型やマニュアルがまだ全くなくても相談できますか？"
+    answer: "はい。現行の商談の流れや提案資料を棚卸しするところから伴走しますので、事前資料が整っていない段階でもご相談いただけます。"
+    display_pages: ["service:sales-enablement"]
+  - category: "営業組織"
+    question: "AI活用支援と営業組織づくりを同時に進めることはできますか？"
+    answer: "可能です。営業プロセスを整理しながら提案準備や商談後フォローへAIを組み込むことで、定着スピードと現場負担の軽減を両立できます。"
+    display_pages: ["service:sales-enablement", "industry:b2b-sales-ai"]
+  - category: "人材・BPO"
+    question: "どんな副業人材が必要か明確でなくても相談できますか？"
+    answer: "はい。任せたい業務の切り出しと必要スキルの整理から一緒に進めますので、要件が固まっていない段階でもお気軽にご相談ください。"
+    display_pages: ["service:staffing"]
+  - category: "副業支援"
+    question: "副業が初めてでもプログラムに参加できますか？"
+    answer: "はい。実務経験の棚卸しと提供メニュー設計から進めるため、副業未経験の方でもご相談いただけます。なお、案件受注を保証するものではなく実践行動と改善を伴走支援します。"
+    display_pages: ["service:bootcamp"]
+
+industry_lps:
+  - stage: "stage2_priority"
+    slug: "b2b-sales-ai"
+    url_path: "/solutions/b2b-sales-ai/"
+    industry_name: "法人営業チーム向けAI活用"
+    hero_headline: "法人営業の提案準備と商談フォローを、チームで回るAI業務へ"
+    lead: "営業組織構築の実務知見とAI業務実装を掛け合わせ、顧客調査・提案骨子作成・商談後フォロー・CRM記録を現場で使い続けられる仕組みへ整えます。"
+    industry_pains:
+      - "顧客ごとの業種・決裁構造が異なり、汎用プロンプトでは提案書にそのまま使えない"
+      - "営業現場が忙しく、操作が複雑なAIツールを入れても数日で使われなくなる"
+      - "AI出力の誤り（金額・納期・事実誤認）が顧客信用に直結するため導入に踏み切れない"
+      - "トップ営業の商談設計が属人化しており、新人や中途メンバーの立ち上げに時間がかかる"
+    market_context: "BtoB営業組織では、人手不足のなかで商談数と提案品質を同時に引き上げる必要があります。営業の型（プレイブック）を整理したうえで普段の商談メモ・メール・CRMの流れへAIを組み込むことで、準備時間とフォロー漏れを同時に改善できます。"
+    approaches:
+      - "商談前の顧客リサーチ・仮説整理を、既存資料と公開情報から短時間で整える型へ統一"
+      - "商談メモから御礼メール・合意事項まとめ・次回提案骨子を一貫作成する連携フローを構築"
+      - "金額・納期・約束条件など営業担当者が必ず検証する確認チェックリストを業務へ組み込み"
+      - "トップ営業のヒアリング観点とAIテンプレートを連動させ、チーム全体の提案品質を底上げ"
+    fit_companies:
+      - "法人営業チームが3名〜数十名規模で、提案準備や商談後作業の負荷を減らしたい企業"
+      - "AI導入と営業プロセスの標準化（属人化解消）を同時に進めたい企業"
+    non_fit_companies:
+      - "営業リストへの大量自動送信のみを目的とする場合"
+      - "商談記録や既存提案資料を一切共有できない場合"
+    pricing_note: "AI業務実装支援の新規スタンダードは1業務・基本6か月で月額165,000円（税込）、初期費用550,000円（税込・一括払いで免除）。営業プレイブック設計を含む拡張支援は個別見積でご案内します。"
+    faqs:
+      - question: "営業メンバーのITリテラシーにばらつきがあっても定着しますか？"
+        answer: "はい。ITに不慣れなメンバーを基準に入力項目と手順を絞り込み、実際の商談素材を使った伴走トレーニングで定着を図ります。"
+      - question: "顧客情報や機密データをAIに入力する際のセキュリティは大丈夫ですか？"
+        answer: "学習オフ設定や法人向けプランの選定、マスキングルールなど、貴社の情報管理方針に沿った運用ルールを着手前に定めます。"
+      - question: "営業部の一部チームから小さく試すことはできますか？"
+        answer: "可能です。まずは1業務・少人数チームで効果と使い勝手を検証し、型ができてから営業部全体へ展開する進め方を推奨しています。"
+    featured_case_slugs:
+      - "b2b-sales-ai-workflow"
+      - "sales-playbook-and-enablement"
+      - "backoffice-reporting-automation"
+    related_area_slugs:
+      - "tokyo-ai-consulting"
+    download_slug: "service-guide"
+    seo_meta:
+      title: "法人営業チームのAI活用支援・商談準備効率化｜WorkAsHobby"
+      description: "BtoB法人営業の顧客調査・提案書作成・商談後フォローにAIを組み込む実装支援。営業組織構築の知見と確認ルール設計で現場定着まで伴走します。"
+      h1: "法人営業チームのAI活用支援・商談準備効率化"
+
+area_lps:
+  - stage: "stage2_priority"
+    slug: "tokyo-ai-consulting"
+    url_path: "/solutions/tokyo-ai-consulting/"
+    area_name: "東京・首都圏の法人向けAI活用支援"
+    hero_headline: "東京・首都圏の法人企業へ、対面ヒアリングとオンライン伴走でAIを実装"
+    lead: "東京都品川区西五反田を拠点に、都内（品川・渋谷・港・千代田・中央・新宿ほか）および首都圏の法人企業へ、対面とオンラインを組み合わせたAI業務実装を提供します。"
+    in_person_support_policy: "東京都品川区西五反田拠点から都内23区および神奈川・埼玉・千葉の首都圏主要エリアへの訪問相談・現地業務ヒアリングに対応しています。初期の業務棚卸しや現場向け説明会は対面で行い、日々のチューニングや定例はオンラインで進めるハイブリッド体制が標準です。"
+    local_context: "東京・首都圏の中堅・中小企業では「まずは対面で社内資料を見ながら優先業務を整理したい」「大手コンサルのような長期構想ではなく、1業務から費用対効果を確かめたい」という相談が多く寄せられています。"
+    covered_prefectures:
+      - "東京都（品川・五反田・渋谷・港・千代田・中央・新宿ほか23区および多摩エリア）"
+      - "神奈川県"
+      - "埼玉県"
+      - "千葉県"
+    approaches:
+      - "東京・首都圏での対面またはオンライン初回無料相談で、優先業務と標準条件を整理"
+      - "現地業務観察・元資料ヒアリングにより、紙やPDF混在フローや確認待ちまで実態把握"
+      - "現場担当者向けの実務ワークショップ・手順書作成・月次改善レビューまで一貫伴走"
+    fit_companies:
+      - "東京都内・首都圏で、対面での安心感も重視しながらAI業務改善を進めたい経営者・責任者"
+      - "社内の具体的な資料・業務を見ながら着手順位を決めたい中堅・中小企業"
+    non_fit_companies:
+      - "毎日フルタイム出社の常駐派遣のみを前提とするご依頼"
+    pricing_note: "新規スタンダード（1業務の実装支援・基本6か月）は月額165,000円（税込）、初期費用550,000円（税込・一括払いで免除）。訪問頻度に応じた交通費・個別要件は事前見積でご案内します。"
+    faqs:
+      - question: "対面相談に対応できるエリアはどこまでですか？"
+        answer: "東京都23区（品川・五反田周辺をはじめ渋谷・港・千代田・中央・新宿など）および神奈川・埼玉・千葉の首都圏主要エリアに対応しています。全国エリアもオンラインで同様に支援可能です。"
+      - question: "初回相談の段階で具体的な要件がまとまっていなくても大丈夫ですか？"
+        answer: "はい。どこからAIを使うべきか整理したい段階でのご相談が最も多く、ヒアリングを通じて優先業務を一緒に絞り込みます。"
+      - question: "五反田拠点での打ち合わせや、自社への訪問は可能ですか？"
+        answer: "いずれも事前に日程調整のうえ対応可能です。初回はオンラインで概要を伺い、業務棚卸し時に貴社へ訪問する進め方も多く選ばれています。"
+    featured_case_slugs:
+      - "backoffice-reporting-automation"
+      - "b2b-sales-ai-workflow"
+      - "sales-playbook-and-enablement"
+    related_industry_slugs:
+      - "b2b-sales-ai"
+    seo_meta:
+      title: "東京・首都圏の法人向けAI活用支援・業務実装｜WorkAsHobby"
+      description: "東京都品川区西五反田拠点のWorkAsHobbyが、東京・首都圏の中堅・中小企業へ対面とオンライン併用でAI業務実装を支援。月額165,000円（税込）〜。"
+      h1: "東京・首都圏の法人向けAI活用支援・業務実装"
+
+column_config:
+  sidebar_mini_form_enabled: true
+  excluded_widgets:
+    - "site_search_box"
+    - "recent_comments"
+    - "rss_feed_link"
+    - "colorful_social_share_buttons"
+  common_bottom_link_groups:
+    - group_title: "主要サービス"
+      source_type: "services"
+    - group_title: "対応エリア別の支援"
+      source_type: "area_lps"
+    - group_title: "テーマ・業種別の支援"
+      source_type: "industry_lps"
+  articles_meta:
+    - slug: "ai-implementation-failure-patterns"
+      title: "法人AI導入が「個人利用止まり」で終わる3つの原因と、業務定着の設計手順"
+      category: "AI業務実装"
+      published_at: "2026-12-17"
+      updated_at: "2026-12-17"
+      reading_minutes: 5
+      target_keyword: "法人 AI導入 定着 失敗 原因"
+      related_service_slugs: ["ai"]
+      related_case_slug: "b2b-sales-ai-workflow"
+      related_solution_url: "/solutions/b2b-sales-ai/"
+      related_solution_label: "法人営業チームのAI活用支援"
+      lead: "法人向け生成AIの契約や単発研修を実施したものの、一部社員がたまに使うだけで現場の手作業が変わらないという相談が増えています。本記事では、定着を阻む3つの原因と、実務で回り続ける仕組みへ変える設計手順を整理します。"
+      summary_points:
+        - "ツール契約や座学研修だけでは既存業務フローが変わらず個人利用止まりになりやすい"
+        - "最初の1業務は「頻度・負担・確認のしやすさ」の3軸で選ぶと手戻りが少ない"
+        - "生成の速さではなく「準備・確認・修正までの総工数」で効果を測ることが定着の鍵"
+      sections:
+        - heading: "なぜ法人AI導入は「個人利用止まり」になりやすいのか"
+          paragraphs:
+            - "多くの企業で最初に行われるのは、AIツールのアカウント配布と全体向けの使い方研修です。しかし日々の実務は、元資料の受け取りから加工・整理、上長や顧客への確認、修正、提出という一連の流れで動いています。"
+            - "業務フローを変えないまま個人の工夫に任せると、プロンプトを毎回ゼロから考える負担が発生し、繁忙期には従来の手作業へ戻ってしまいます。"
+          bullets:
+            - "対象業務が広すぎて、現場担当者が今日どの仕事で使えばよいか迷う"
+            - "AIの出力を誰がどの基準で確認・修正するか決まっておらず、不安から使われない"
+            - "生成の速さだけを見て、元資料の準備や手直しを含めた総作業負担を設計していない"
+        - heading: "最初の1業務を選ぶ3つの判断基準"
+          paragraphs:
+            - "全社一斉の大型導入より、まずは1つの具体的な業務で毎週回る成功体験をつくる方が社内展開は進みやすくなります。選定時は次の3点を並べて比較するのが有効です。"
+          bullets:
+            - "繰り返し頻度が高いこと（週次・月次・商談ごとに必ず発生する業務）"
+            - "開始時の元資料と完成形のイメージが社内に実在すること"
+            - "AIの出力が適切かどうかを、担当者が短時間で検証できること"
+          inline_link:
+            prefix: "対象業務の整理方法や伴走ステップは、"
+            label: "WorkAsHobbyのAI活用支援ページ"
+            href: "/ai/"
+            suffix: "でも詳しくご紹介しています。"
+        - heading: "現場で使い続けられる仕組みへ落とす4ステップ"
+          paragraphs:
+            - "対象業務を決めたら、プロンプト単体を渡すのではなく「入力元の整理・共通の指示文・人が確認するチェック項目・引継ぎ手順」をセットで構築します。"
+            - "AIに100点を求めず、下書き・整理・抜け漏れ検知をAIに任せ、顧客への約束条件や最終判断を人が行う境界を明文化すると、現場の心理的負担が大きく下がります。"
+          inline_link:
+            prefix: "営業現場での具体的な組み込み構造は、"
+            label: "法人営業の提案準備・商談フォローAI支援モデル"
+            href: "/cases/b2b-sales-ai-workflow/"
+            suffix: "をご参照ください。"
+        - heading: "自社だけで進めにくい場合は「1業務の実装伴走」から"
+          paragraphs:
+            - "AI導入の成否は、高価なツールを選ぶことより普段の資料と確認プロセスへ組み込めるかで決まります。社内で設計や手順書化に割ける時間が限られている場合は、最初の1業務を実装パートナーと一緒に形にし、社内に型を残す進め方が確実です。"
+          inline_link:
+            prefix: "どの業務から着手すべきか整理したい場合は、"
+            label: "初回無料相談フォーム"
+            href: "/contact/"
+            suffix: "よりご相談ください。"
+      faqs:
+        - question: "社内向けAI研修を実施した直後でも、業務実装の相談は意味がありますか？"
+          answer: "はい。研修で基礎知識が入った直後は特定の業務へ落とし込むのに適したタイミングであり、研修内容を日々の手順へ接続する支援が可能です。"
+        - question: "最初の1業務はどのくらいの期間で現場定着を目指しますか？"
+          answer: "対象業務の複雑さにもよりますが、業務棚卸し・実装・試行・手順書整備・効果検証まで含め、基本6か月で自走状態をつくる設計を標準としています。"
+      seo_meta:
+        title: "法人AI導入が個人利用止まりで終わる3原因と定着手順"
+        description: "生成AIを導入しても業務が変わらない法人に共通する3つの原因を解説。対象業務の選び方、AIと人の確認境界、現場定着までの設計手順を実務目線で紹介します。"
+        h1: "法人AI導入が「個人利用止まり」で終わる3つの原因と、業務定着の設計手順"
+
+    - slug: "ai-implementation-fee-and-selection-guide"
+      title: "法人向けAI活用支援・業務コンサルの選び方と費用相場：契約前に確認すべき5基準"
+      category: "支援会社選び・費用"
+      published_at: "2026-12-17"
+      updated_at: "2026-12-17"
+      reading_minutes: 6
+      target_keyword: "法人 AI活用支援 コンサル 選び方 費用相場"
+      related_service_slugs: ["ai", "sales-enablement"]
+      related_case_slug: "backoffice-reporting-automation"
+      related_solution_url: "/solutions/tokyo-ai-consulting/"
+      related_solution_label: "東京・首都圏の法人向けAI活用支援"
+      lead: "AI活用の外部支援会社には研修会社・ツールベンダー・大手コンサル・業務実装パートナーの4タイプがあり、費用体系も大きく異なります。中堅・中小企業が自社に合う支援先を選ぶための比較軸と契約前チェック項目を整理します。"
+      summary_points:
+        - "支援先は「何をゴールとするか（研修／構想／ツール設定／業務実装）」で明確に分かれる"
+        - "料金比較は月額単体でなく、初期費用・対象業務数・契約期間・追加費用の条件を揃えて見る"
+        - "契約前に「完成条件」「自社側の作業負担」「引継ぎ範囲」を確認するとミスマッチを防げる"
+      sections:
+        - heading: "AI支援会社の4タイプと、自社課題との相性"
+          paragraphs:
+            - "外部パートナー選びで多い失敗は、現場で動く業務の仕組みが欲しいのに座学研修や構想レポート中心の会社へ依頼してしまう目的のズレです。"
+            - "まず自社がいま求めているのが知識習得・構想策定・個別開発・特定業務の実装定着のどれかを切り分ける必要があります。"
+          inline_link:
+            prefix: "支援タイプ別の具体的な比較表は、"
+            label: "WorkAsHobbyが選ばれる理由（他社タイプ比較）"
+            href: "/why-wah/"
+            suffix: "にまとめています。"
+        - heading: "料金体系で確認すべき4つのポイント"
+          paragraphs:
+            - "法人向けAI活用支援の費用は、月額顧問型・業務単位の伴走型・個別開発見積型の3つに分かれます。見積書を受け取ったら表面の月額だけでなく次の4点を確認してください。"
+          bullets:
+            - "対象範囲：何業務の実装と、どの成果物（手順書・引継ぎ資料含む）まで含まれるか"
+            - "初期費用と支払条件：初期費用の有無、一括払い時の条件、分割可否と手数料負担"
+            - "契約期間と更新条件：基本契約期間と期間満了後の扱い"
+            - "外部ツール実費・追加開発の線引き：どの作業から別途見積になるか"
+          inline_link:
+            prefix: "WorkAsHobbyの標準料金（新規スタンダード：月額165,000円税込・基本6か月等）は、"
+            label: "サービス・料金案内ページ"
+            href: "/services/#pricing"
+            suffix: "でご確認いただけます。"
+        - heading: "初回商談で必ず確認したい5つの質問リスト"
+          paragraphs:
+            - "誠実なパートナーほど、できることとあわせて向いていないケースや顧客側で必要な協力を事前に伝えてくれます。初回相談では次の5点を確認するのが有効です。"
+          bullets:
+            - "使える状態の完成条件をどう定義し、何の指標で効果を確認するか"
+            - "導入後に現場担当者が自走できる手順書・引継ぎ資料まで作るか"
+            - "自社側の担当者には毎週どれくらいの時間・協力が必要か"
+            - "既存ツール（Google WorkspaceやMicrosoft 365等）を前提に設計できるか"
+            - "オンラインと必要に応じた対面ヒアリングの両方に対応できるか"
+          inline_link:
+            prefix: "東京・首都圏での対面相談にも対応した伴走体制については、"
+            label: "東京・首都圏の法人向けAI活用支援ページ"
+            href: "/solutions/tokyo-ai-consulting/"
+            suffix: "をご覧ください。"
+      faqs:
+        - question: "相見積もりや情報収集の段階でも相談できますか？"
+          answer: "はい。他社比較の段階でも、対象業務の優先順位や標準条件・見積の前提を整理するためにお話しいただけます。"
+        - question: "月額費用以外に追加費用が発生するのはどんなケースですか？"
+          answer: "対象業務の追加、期間変更、専用API連携や個別開発、外部SaaSの契約実費などが該当します。着手前に範囲と見積を明示し、無断で追加請求することはありません。"
+      seo_meta:
+        title: "法人向けAI活用支援・コンサルの選び方と費用相場"
+        description: "法人向けAI活用支援・業務コンサルの4タイプ比較、費用構造の見方、契約前に確認すべき5つの質問を整理。中堅・中小企業向けの選定基準を解説します。"
+        h1: "法人向けAI活用支援・業務コンサルの選び方と費用相場：契約前に確認すべき5基準"
+
+    - slug: "sales-enablement-playbook-steps"
+      title: "属人化した法人営業を仕組み化する手順：プレイブック設計とAI活用の進め方"
+      category: "営業組織構築"
+      published_at: "2026-12-17"
+      updated_at: "2026-12-17"
+      reading_minutes: 5
+      target_keyword: "法人営業 属人化 解消 プレイブック AI活用"
+      related_service_slugs: ["sales-enablement", "ai"]
+      related_case_slug: "sales-playbook-and-enablement"
+      related_solution_url: "/solutions/b2b-sales-ai/"
+      related_solution_label: "法人営業チームのAI活用支援"
+      lead: "BtoB企業では営業メンバーが増えてきたタイミングで、トップ営業のやり方が言語化されていない、新人育成に時間がかかりすぎるという壁に直面します。本記事では営業の型づくりとAI活用を組み合わせて再現性を高める手順を解説します。"
+      summary_points:
+        - "営業マニュアルが読まれない原因は「抽象論で長すぎる」「商談の判断基準が書かれていない」こと"
+        - "商談フェーズごとのヒアリング観点と次アクション条件を1枚に絞ると現場で使われやすい"
+        - "営業の型を言語化したうえでAIを組み込むと、提案準備の品質と速度が同時に底上げされる"
+      sections:
+        - heading: "営業の属人化が起きる構造と、最初に整理すべき3要素"
+          paragraphs:
+            - "トップ営業は顧客の発言から何を深掘りし、どの条件が揃ったら提案へ進むかを頭の中で判断しています。この暗黙知を放置したまま案件数を増やすと、メンバー間の受注率格差が広がります。"
+            - "分厚いマニュアルを作る前に、次の3要素だけを実際の商談から抽出します。"
+          bullets:
+            - "ターゲット適合基準（自社が価値を出せる企業／見送るべき条件）"
+            - "初回商談で確認すべき必須ヒアリング項目（5〜7個）"
+            - "商談後のフォロー手順とCRMに必ず残す記録項目"
+          inline_link:
+            prefix: "営業プレイブック設計からCRM・育成定着までの支援範囲は、"
+            label: "営業組織づくり・研修ページ"
+            href: "/sales-enablement/"
+            suffix: "に詳しく記載しています。"
+        - heading: "プレイブックとAI活用を同時に進めるメリット"
+          paragraphs:
+            - "営業の型と言語化された質問集があると、そのままAIプロンプトの前提条件として組み込めます。型がないままAIだけを導入すると、メンバーごとにばらばらの提案書が量産されてしまいます。"
+            - "商談の型をつくり、その型に沿ってAIが事前リサーチ・提案骨子・議事まとめを支援する順序で設計すると、経験の浅いメンバーでも一定水準以上の準備で商談に臨めます。"
+          inline_link:
+            prefix: "法人営業チーム向けのAI組み込みアプローチは、"
+            label: "法人営業チームのAI活用支援ページ"
+            href: "/solutions/b2b-sales-ai/"
+            suffix: "をご参照ください。"
+        - heading: "形骸化を防ぐ振り返りサイクルのつくり方"
+          paragraphs:
+            - "仕組みは作って終わりにせず、商談現場の変化に合わせて更新し続ける必要があります。週次または隔週の営業会議で、受注・失注の1件だけを取り上げ、プレイブックやAIテンプレートのどこを直せば次は良くなるかを15分で確認する習慣をつくると組織に知見が蓄積します。"
+          inline_link:
+            prefix: "具体的な営業仕組み化の支援モデルは、"
+            label: "法人営業プロセスの仕組み化・定着支援モデル"
+            href: "/cases/sales-playbook-and-enablement/"
+            suffix: "をご覧ください。"
+      faqs:
+        - question: "営業メンバーが5名以下の小規模チームでも仕組み化は早すぎませんか？"
+          answer: "むしろ3〜10名規模のうちに型を整えておくことで、今後の採用・オンボーディングやAI導入の立ち上がりがスムーズになります。"
+      seo_meta:
+        title: "属人化した法人営業を仕組み化する手順とAI活用"
+        description: "特定のトップ営業に依存する組織から脱却するための営業プレイブック設計、CRM/KPI運用、AIによる商談準備・フォロー効率化の進め方を解説します。"
+        h1: "属人化した法人営業を仕組み化する手順：プレイブック設計とAI活用の進め方"
+
+forms:
+  customer_contact:
+    url: "/contact/"
+    hide_global_nav: true
+    response_sla: "担当より1営業日以内にご返信します。"
+    submit_label: "無料相談を予約する"
+    fields:
+      - name: "inquiry_type"
+        label: "ご相談内容の種別"
+        type: "select"
+        required: true
+        options:
+          - "AI活用支援（AI業務実装・コンサルティング）について"
+          - "営業組織づくり・研修について"
+          - "副業人材マッチング・BPOについて"
+          - "副業支援プログラム（個人向け）について"
+          - "どの業務から始めるべきか相談したい"
+      - name: "company"
+        label: "貴社名"
+        type: "text"
+        required: true
+        placeholder: "例）株式会社〇〇商事（個人の方は「個人」とご記入ください）"
+      - name: "name"
+        label: "ご担当者様名"
+        type: "text"
+        required: true
+        placeholder: "例）山田 太郎"
+      - name: "email"
+        label: "メールアドレス"
+        type: "email"
+        required: true
+        placeholder: "例）taro.yamada@company.co.jp"
+      - name: "message"
+        label: "現状の課題・ご相談内容"
+        type: "textarea"
+        required: true
+        placeholder: "例）従業員40名のBtoB企業です。営業の提案書作成と商談後フォローに時間がかかっており、1業務からAI実装を進める場合の期間と進め方を相談したいです。"
+    message_placeholder_example: "例）従業員40名のBtoB企業です。営業の提案書作成と商談後フォローに時間がかかっており、1業務からAI実装を進める場合の期間と進め方を相談したいです。"
+    reassurance_items:
+      - "1営業日以内に担当責任者より直接ご返信します"
+      - "初回30分・オンラインまたは東京対面で無料相談"
+      - "要件が固まっていない段階でも優先業務から一緒に整理します"
+      - "しつこい営業や無断の追加請求は一切行いません"
+    sales_separation_notice: "本フォームはサービス導入をご検討中のお客様専用です。協業・取材・貴社サービスのご提案は営業・協業専用フォームをご利用ください。"
+
+  sales_partnership:
+    url: "/contact/sales/"
+    notification_subject_prefix: "[営業・協業専用]"
+    accepted_topics:
+      - "協業・アライアンス・業務提携のご提案"
+      - "取材・メディア掲載・登壇のご依頼"
+      - "貴社サービス・ツールの情報提供"
+    quiz_questions:
+      - id: "q1"
+        question: "当社の主事業「AI業務実装支援 新規スタンダード」の基本契約期間をお選びください。"
+        options:
+          - "基本1か月"
+          - "基本6か月"
+          - "基本24か月"
+        correct_answer: "基本6か月"
+        verification_hint: "サービス・料金ページに記載の基本契約期間をご確認ください。"
+      - id: "q2"
+        question: "当社の拠点所在地（東京都の区名）をお選びください。"
+        options:
+          - "東京都品川区"
+          - "東京都台東区"
+          - "東京都練馬区"
+        correct_answer: "東京都品川区"
+        verification_hint: "会社概要ページの所在地をご確認ください。"
+
+  document_download:
+    enabled: true
+    url: "/document/"
+    lead: "社内検討や上長共有にそのまま使える、WorkAsHobbyの支援範囲・他社比較・標準料金・導入モデルをまとめた紹介資料です。"
+    items:
+      - slug: "service-guide"
+        title: "中堅・中小企業のためのAI業務実装・営業仕組み化 サービス紹介資料"
+        summary: "1業務から定着させる6ステップ、他社タイプ比較、営業・バックオフィス支援モデル、標準料金（月額165,000円税込・基本6か月）を1冊に整理しています。"
+        field_count: 4
+        target_industry: "全業種（BtoB法人・事業責任者向け）"
+        toc:
+          - "01｜法人AI導入が個人利用止まりで終わる3つの構造要因"
+          - "02｜WorkAsHobbyの6ステップ実装プロセスと確認境界設計"
+          - "03｜営業推進・バックオフィスのBefore / After支援モデル"
+          - "04｜ツールベンダー・研修会社・大手コンサルとの違い"
+          - "05｜新規スタンダード標準料金・初期費用免除条件と進行スケジュール"
+
+seo_aio:
+  canonical_base_url: "https://workashobby.github.io/seo-hp-demo"
+  top_seo_meta:
+    title: "法人向けAI業務実装・営業組織構築｜WorkAsHobby"
+    description: "中堅・中小企業向けのAI業務実装・営業組織構築支援。1業務・基本6か月、月額165,000円（税込）から設計・実装・現場定着まで一貫伴走します。"
+    h1: "AIを、現場で毎日回る事業の仕組みへ。"
+  jsonld_types_enabled:
+    - "Organization"
+    - "WebSite"
+    - "Service"
+    - "FAQPage"
+    - "BreadcrumbList"
+    - "Article"
+  target_keyword_map:
+    - url_path: "/"
+      primary_keyword: "法人 AI活用支援 業務実装"
+      page_role: "トップ・ブランド受け皿"
+    - url_path: "/services/"
+      primary_keyword: "AI業務実装 営業組織構築 料金"
+      page_role: "サービス一覧・料金案内"
+    - url_path: "/ai/"
+      primary_keyword: "法人向け AI業務実装 支援"
+      page_role: "主力サービスLP"
+    - url_path: "/sales-enablement/"
+      primary_keyword: "営業組織構築 プレイブック 研修"
+      page_role: "サービスLP"
+    - url_path: "/services/staffing/"
+      primary_keyword: "副業人材 マッチング BPO 法人"
+      page_role: "サービスLP"
+    - url_path: "/services/bootcamp/"
+      primary_keyword: "副業支援 プログラム 実践"
+      page_role: "個人向けサービスLP"
+    - url_path: "/why-wah/"
+      primary_keyword: "AIコンサル 選び方 比較"
+      page_role: "選ばれる理由・比較検討ページ"
+    - url_path: "/cases/"
+      primary_keyword: "AI業務実装 導入事例 モデル"
+      page_role: "事例一覧"
+    - url_path: "/solutions/b2b-sales-ai/"
+      primary_keyword: "法人営業 AI活用 提案準備 効率化"
+      page_role: "テーマ・業種別LP"
+    - url_path: "/solutions/tokyo-ai-consulting/"
+      primary_keyword: "東京 AI活用支援 法人 対面"
+      page_role: "エリア別LP"
+    - url_path: "/column/"
+      primary_keyword: "法人 AI導入 定着 コラム"
+      page_role: "コラム一覧"
+    - url_path: "/document/"
+      primary_keyword: "AI業務実装 サービス資料"
+      page_role: "資料ダウンロードLP"
+
+pages_meta:
+  services:
+    title: "サービス一覧・標準料金｜株式会社WorkAsHobby"
+    description: "WorkAsHobbyの法人向けAI活用支援、営業組織づくり、副業人材マッチング・BPO、個人向け副業支援プログラムの4事業と標準料金をご案内します。"
+    h1: "サービス一覧・標準料金"
+  why_wah:
+    title: "選ばれる理由・他社比較｜株式会社WorkAsHobby"
+    description: "なぜWorkAsHobbyは現場で定着するAI実装と営業仕組み化を実現できるのか。3つの理由、他社タイプ別比較表、お約束できること・できないことを明示します。"
+    h1: "WorkAsHobbyが選ばれる理由"
+  cases:
+    title: "支援モデル・導入事例｜株式会社WorkAsHobby"
+    description: "法人営業の提案準備AI実装、バックオフィス月次報告の標準化、営業プレイブック定着など、課題から施策・確認指標までの支援モデルを紹介します。"
+    h1: "支援モデル・導入事例"
+  column:
+    title: "法人AI実装・営業仕組み化コラム｜WorkAsHobby"
+    description: "法人AI導入の定着手順、支援会社の選び方と費用相場、営業プレイブック設計など、実務に直結する解説記事を掲載しています。"
+    h1: "実務コラム"
+  document:
+    title: "サービス紹介資料ダウンロード｜WorkAsHobby"
+    description: "WorkAsHobbyの支援プロセス・他社比較・標準料金（月額165,000円税込・基本6か月）・支援モデルを1冊にまとめた紹介資料をご覧いただけます。"
+    h1: "サービス紹介資料"
+  about:
+    title: "会社概要・代表プロフィール｜WorkAsHobby"
+    description: "株式会社WorkAsHobby（東京都品川区西五反田・2023年創業）の会社概要、代表取締役 小泉頌二郎の経歴、事業内容、料金の考え方をご紹介します。"
+    h1: "会社概要・代表プロフィール"
+  contact:
+    title: "無料相談・お問い合わせ｜株式会社WorkAsHobby"
+    description: "AI業務実装支援・営業組織づくり・副業人材活用に関する初回無料相談のお申し込みフォーム。1営業日以内に担当よりご返信します。"
+    h1: "無料相談・お問い合わせ"
+  contact_sales:
+    title: "営業・協業・取材専用フォーム｜WorkAsHobby"
+    description: "協業・アライアンス・取材・貴社サービスのご提案など、お取引先・パートナー様向けの専用連絡窓口です。"
+    h1: "営業・協業・取材のご連絡"
+  privacy:
+    title: "プライバシーポリシー｜株式会社WorkAsHobby"
+    description: "株式会社WorkAsHobbyにおける個人情報の取り扱い・利用目的・安全管理措置・お問い合わせ窓口を定めたプライバシーポリシーです。"
+    h1: "プライバシーポリシー"
+  legal:
+    title: "特定商取引法に基づく表記｜株式会社WorkAsHobby"
+    description: "株式会社WorkAsHobbyが提供するサービスの販売価格・支払方法・契約期間・解約条件に関する特定商取引法に基づく表記です。"
+    h1: "特定商取引法に基づく表記"
+  terms:
+    title: "利用規約｜株式会社WorkAsHobby"
+    description: "株式会社WorkAsHobbyが提供する法人向けAI業務実装支援・営業組織づくり等の各サービスにおける利用規約の概要をご案内します。"
+    h1: "利用規約"
+
+legal_pages:
+  privacy_enacted_date: "2026年7月26日 制定"
+  privacy_articles:
+    - title: "第1条（基本方針）"
+      paragraphs:
+        - "株式会社WorkAsHobby（以下「当社」といいます）は、当社が提供するサービスおよび当社ウェブサイト（以下あわせて「本サービス」といいます）において取得する個人情報の重要性を認識し、個人情報の保護に関する法律その他の関係法令およびガイドラインを遵守します。"
+        - "当社は、本ポリシーに従って個人情報を適正に取り扱い、その保護に努めます。"
+    - title: "第2条（取得する情報）"
+      paragraphs:
+        - "当社は、本サービスの提供にあたり、お申し込み・ご相談時にご入力いただく会社名、ご担当者様名、メールアドレス、住所、ご相談内容、および業務支援の過程でお客様からご提供いただく資料・業務情報を取得します。"
+        - "クレジットカード決済をご利用の場合、カード番号等の決済情報は決済代行会社が直接取得し、当社はこれらを保有しません。"
+        - "当社ウェブサイトの閲覧に際し、ホスティング事業者においてIPアドレスやアクセス日時等の接続情報が記録されることがあります。これらは安定提供および不正アクセス防止のために利用します。"
+    - title: "第3条（利用目的）"
+      paragraphs:
+        - "当社は、取得した個人情報を（1）本サービスの提供・運営・改善、（2）お問い合わせ・ご相談への対応、（3）契約の締結・履行・管理および料金請求、（4）重要なお知らせの通知、（5）法令に基づく対応の範囲内で利用します。"
+        - "あらかじめご本人の同意を得ることなく、利用目的の範囲を超えて個人情報を取り扱うことはありません。"
+    - title: "第4条（第三者提供）"
+      paragraphs:
+        - "当社は、法令に基づく場合その他個人情報保護法で認められる場合を除き、あらかじめご本人の同意を得ることなく個人情報を第三者に提供しません。"
+        - "当社は、個人情報を第三者に販売しません。"
+    - title: "第5条（業務委託・安全管理・保有期間）"
+      paragraphs:
+        - "当社は、利用目的の達成に必要な範囲で個人情報の取り扱いを外部へ委託する場合、委託先に対し必要かつ適切な監督を行います。"
+        - "当社は、個人情報の漏えい・滅失・毀損を防止するため適切な安全管理措置を講じ、利用目的達成後は法令保存義務がある場合を除き遅滞なく消去または匿名化します。"
+    - title: "第6条（開示・訂正・利用停止およびお問い合わせ窓口）"
+      paragraphs:
+        - "ご本人は、当社が保有する自己の個人情報について、開示、訂正、追加、削除、利用停止等を請求できます。ご請求および本ポリシーに関するお問い合わせは、当社お問い合わせフォームよりご連絡ください。"
+  tokushoho_rows:
+    - label: "販売事業者"
+      value: "株式会社WorkAsHobby"
+    - label: "運営統括責任者"
+      value: "代表取締役 小泉 頌二郎"
+    - label: "所在地"
+      value: "〒141-0031 東京都品川区西五反田八丁目1番13号 5階"
+    - label: "電話番号"
+      value: "請求があった場合には遅滞なく開示いたします（お問い合わせフォームよりご連絡ください）"
+    - label: "お問い合わせ窓口"
+      value: "当社お問い合わせフォーム（/contact/）よりご連絡ください"
+    - label: "販売価格"
+      value: "AI業務実装支援 新規スタンダード（1業務の実装支援・基本6か月）：月額165,000円（税込）、初期費用550,000円（税込・一括払いの場合は免除）。その他の支援メニュー・個別開発を伴う場合は着手前の見積書に記載の金額（税込）とします。"
+    - label: "商品代金以外に必要な費用"
+      value: "インターネット接続通信料、カード分割払い時の分割手数料（お客様負担）、および事前合意のうえで現地訪問を行う場合の交通費等実費。外部SaaS・API利用料はお客様契約の実費となります。"
+    - label: "お支払い方法・時期"
+      value: "銀行振込（請求書払い）またはクレジットカード決済（分割払い対応可・分割手数料はお客様負担）。初回決済・振込期日は契約書・見積書に定める期日によります。"
+    - label: "役務の提供時期"
+      value: "ご契約および所定の手続き完了後、双方合意の開始月より支援を開始します。"
+    - label: "契約期間・解約・キャンセル"
+      value: "AI業務実装支援 新規スタンダードの基本契約期間は6か月です。役務の性質上、提供開始後のキャンセル・日割り精算による返金は原則としてお受けしておりません。更新・終了手続きは契約書の定めに従います。"
+  terms_sections:
+    - title: "第1条（適用範囲）"
+      body: "本利用規約は、株式会社WorkAsHobby（以下「当社」）が提供するAI業務実装支援、営業組織づくり・研修、副業人材マッチング・BPO、副業支援プログラムおよび付随サービスの利用条件を定めるものです。個別契約・見積書において本規約と異なる定めがある場合は、個別契約・見積書の定めが優先されます。"
+    - title: "第2条（契約の成立と業務範囲）"
+      body: "本サービスの利用契約は、お客様が当社の提示する業務範囲・完成条件・料金・契約期間に同意し、所定のお申し込み手続きまたは契約締結を完了した時点で成立します。AI業務実装支援 新規スタンダードは1業務の実装支援・基本6か月を標準範囲とし、対象業務の追加や個別開発は別途合意のうえ実施します。"
+    - title: "第3条（料金および支払い）"
+      body: "お客様は、個別契約または見積書に定める料金（新規スタンダードの場合：月額165,000円税込、初期費用550,000円税込［一括払いの場合は免除］）を所定の方法により支払うものとします。カード分割払いを利用する場合の分割手数料はお客様負担とします。"
+    - title: "第4条（秘密保持およびデータ管理）"
+      body: "当社およびお客様は、本サービスの遂行上知り得た相手方の業務上・技術上の秘密情報を第三者へ開示または漏えいしてはなりません。AIツール利用時の学習オフ設定やマスキング方針は、お客様の情報管理規程に基づき着手前に合意します。"
+    - title: "第5条（成果の保証範囲と免責）"
+      body: "当社は善良な管理者の注意をもって支援業務を遂行しますが、特定の売上金額や案件受注を保証するものではありません。着手前に合意した確認指標に基づき、継続的な改善提案と運用定着支援を行います。"
+    - title: "第6条（準拠法・合意管轄）"
+      body: "本規約の解釈および適用は日本法に準拠し、本サービスに関して紛争が生じた場合は、東京地方裁判所を第一審の専属的合意管轄裁判所とします。"

@@ -1,172 +1,85 @@
 import Link from "next/link";
-import { BlueprintShell } from "@/components/blueprint/blueprint-shell";
-import { BreadcrumbNav } from "@/components/blueprint/breadcrumb-nav";
-import { CtaBanner } from "@/components/blueprint/cta-banner";
-import { CustomerVoiceGrid } from "@/components/blueprint/customer-voice-grid";
-import styles from "@/components/blueprint/blueprint.module.css";
-import {
-  breadcrumbJsonLd,
-  organizationJsonLd,
-} from "@/lib/blueprint/json-ld";
-import {
-  CASE_STUDIES,
-  COLUMN_ARTICLES,
-  PLACEHOLDER_BADGE,
-  SOLUTION_PAGES,
-} from "@/lib/blueprint/site-data";
-import { renewalMetadata } from "@/lib/renewal-metadata";
+import { ArrowRight } from "lucide-react";
+import { Breadcrumbs } from "@/components/breadcrumbs";
+import { CtaBand } from "@/components/cta-band";
+import { SiteShell } from "@/components/site-shell";
+import { breadcrumbJsonLd, organizationJsonLd } from "@/lib/json-ld";
+import { buildPageMetadata } from "@/lib/metadata";
+import { assetUrl, getSiteSpec } from "@/lib/site-spec";
 
-export const metadata = renewalMetadata(
-  "導入事例・支援モデル一覧",
-  "WorkAsHobbyのAI業務実装支援・営業組織づくりの導入事例モデル3枠をご紹介。業務の課題、支援ステップ、成果物、確認指標を1件ずつ個別ページで公開しています。",
-  "/cases",
-);
+export function generateMetadata() {
+  const spec = getSiteSpec();
+  return buildPageMetadata(spec.pages_meta.cases, "/cases/");
+}
 
-export default function CasesIndexPage() {
+export default function CasesPage() {
+  const spec = getSiteSpec();
   const breadcrumbs = [
     { name: "ホーム", path: "/" },
-    { name: "導入事例", path: "/cases" },
+    { name: "支援モデル・導入事例", path: "/cases/" },
   ] as const;
 
   const jsonLd = [organizationJsonLd(), breadcrumbJsonLd(breadcrumbs)];
 
   return (
-    <BlueprintShell jsonLd={jsonLd}>
-      <BreadcrumbNav entries={breadcrumbs} />
+    <SiteShell jsonLd={jsonLd}>
+      <Breadcrumbs entries={breadcrumbs} />
 
-      <section className={styles.hero} aria-labelledby="cases-hero-title">
-        <div className={styles.container}>
-          <span className={styles.eyebrow}>CASE STUDIES / 導入事例</span>
-          <h1 id="cases-hero-title" className={styles.heroTitle}>
-            導入事例・支援モデル一覧
+      <section className="bg-white py-12 md:py-20">
+        <div className="container-main max-w-4xl">
+          <div className="wah-accent-rule mb-5 w-12" />
+          <h1 className="text-3xl font-bold tracking-tight text-[#121213] md:text-4xl">
+            {spec.pages_meta.cases.h1}
           </h1>
-          <div className={styles.aiSummaryBox}>
-            <p className={styles.aiSummaryLabel}>公開ポリシーとプレビュー境界</p>
-            <p className={styles.aiSummaryText}>
-              WorkAsHobbyでは、トップページへの断片掲載にとどめず、課題・支援アプローチ・成果物・確認指標を構造化した個別ページで事例を公開する設計を採用しています。現在プレビュー段階のため、実案件の個別企業名・確認済み定量数値・お客様コメントは{" "}
-              <strong>{PLACEHOLDER_BADGE}</strong>{" "}
-              として明示し、掲載許諾を得た一次情報のみを公開前に反映します。
-            </p>
-          </div>
-          <div className={styles.ctaGroup}>
-            <Link href="/contact" className={styles.ctaButton}>
-              自社課題に近い事例・進め方を相談する
-            </Link>
-            <Link href="/services" className={styles.secondaryButton}>
-              サービス一覧を見る
-            </Link>
-          </div>
+          <p className="mt-4 text-[15px] leading-[1.85] text-[var(--color-text-muted)] md:text-base">
+            中堅・中小企業の営業推進・バックオフィス・営業組織づくりにおける支援モデルです。導入前の課題、実施ステップ、納品する実務資産、着手前に合意する評価指標（KPI）を個別ページでご覧いただけます。
+          </p>
         </div>
       </section>
 
-      <section className={styles.section} aria-labelledby="cases-list-title">
-        <div className={styles.container}>
-          <div className={styles.sectionHeader}>
-            <p className={styles.sectionKicker}>01 / THREE CASE MODELS</p>
-            <h2 id="cases-list-title" className={styles.sectionTitle}>
-              個別事例・支援モデル（全3枠）
-            </h2>
-          </div>
-
-          <div className={styles.grid3}>
-            {CASE_STUDIES.map((item) => (
-              <article key={item.slug} className={styles.card}>
-                <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-                  <span className={styles.badge}>
-                    CASE {item.number} / {item.category}
+      <section className="section-pad bg-[var(--color-surface-tint)]">
+        <div className="container-main grid gap-6 md:grid-cols-3">
+          {spec.cases.map((item) => (
+            <Link
+              key={item.slug}
+              href={`/cases/${item.slug}/`}
+              className="group flex flex-col overflow-hidden rounded-2xl border border-[var(--color-border-subtle)] bg-white transition-all duration-200 hover:-translate-y-0.5 hover:border-[#121213]/35 hover:shadow-[0_12px_32px_rgba(18,18,19,0.06)]"
+            >
+              <div className="overflow-hidden bg-[var(--color-surface-tint)]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={assetUrl(item.thumbnail_asset)}
+                  alt={item.title}
+                  width={640}
+                  height={380}
+                  className="aspect-[16/10] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                />
+              </div>
+              <div className="flex flex-1 flex-col justify-between p-6">
+                <div>
+                  <span className="inline-block rounded-full bg-[var(--color-surface-tint)] px-3 py-1 text-xs font-semibold text-[#121213]">
+                    {item.industry}
                   </span>
-                  <span className={styles.placeholderBadge}>
-                    {PLACEHOLDER_BADGE}
+                  <h2 className="mt-3 text-lg font-bold leading-snug text-[#121213] group-hover:text-[var(--color-contrast-cta)]">
+                    {item.title}
+                  </h2>
+                  <p className="mt-2.5 text-sm leading-relaxed text-[var(--color-text-muted)]">
+                    {item.result_summary}
+                  </p>
+                </div>
+                <div className="mt-5 border-t border-[var(--color-border-subtle)] pt-4">
+                  <span className="inline-flex items-center gap-1 text-xs font-bold text-[var(--color-contrast-cta)]">
+                    <span>詳細・確認指標を見る</span>
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </span>
                 </div>
-                <p style={{ fontSize: 12.5, color: "var(--muted)", margin: 0 }}>
-                  {item.industryLabel}
-                </p>
-                <h3 className={styles.cardTitle}>{item.title}</h3>
-                <p className={styles.cardBody}>{item.summary}</p>
-                <ul className={styles.bulletList}>
-                  {item.deliverables.map((deliv) => (
-                    <li key={deliv}>{deliv}</li>
-                  ))}
-                </ul>
-                <div
-                  style={{
-                    marginTop: "auto",
-                    paddingTop: 10,
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: 8,
-                  }}
-                >
-                  <Link
-                    href={`/cases/${item.slug}`}
-                    className={styles.inlineTextLink}
-                  >
-                    この事例モデルの詳細ページを見る →
-                  </Link>
-                  <Link href={item.serviceHref} className={styles.inlineTextLink}>
-                    関連サービス：{item.serviceLabel}
-                  </Link>
-                </div>
-              </article>
-            ))}
-          </div>
-
-          <CustomerVoiceGrid />
+              </div>
+            </Link>
+          ))}
         </div>
       </section>
 
-      <CtaBanner
-        variant="mid"
-        heading="貴社の業種・業務に近い進め方を無料相談でご案内します"
-        body="公開前の匿名事例の考え方や、1業務の実装計画・費用感を初回相談で整理いたします。"
-      />
-
-      <section
-        className={`${styles.section} ${styles.sectionTint}`}
-        aria-labelledby="cases-related-title"
-      >
-        <div className={styles.container}>
-          <h2
-            id="cases-related-title"
-            className={styles.sectionTitle}
-            style={{ marginBottom: 20 }}
-          >
-            関連するテーマ別・地域別支援／コラム
-          </h2>
-          <div className={styles.grid2}>
-            <div className={styles.card}>
-              <h3 className={styles.cardTitle}>テーマ別・対応エリア別ページ</h3>
-              <ul className={styles.commonLinksList}>
-                {SOLUTION_PAGES.map((sol) => (
-                  <li key={sol.slug}>
-                    <Link href={sol.href} className={styles.inlineTextLink}>
-                      {sol.h1}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className={styles.card}>
-              <h3 className={styles.cardTitle}>関連コラム記事</h3>
-              <ul className={styles.commonLinksList}>
-                {COLUMN_ARTICLES.map((col) => (
-                  <li key={col.slug}>
-                    <Link
-                      href={`/column/${col.slug}`}
-                      className={styles.inlineTextLink}
-                    >
-                      {col.title}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <CtaBanner variant="final" />
-    </BlueprintShell>
+      <CtaBand />
+    </SiteShell>
   );
 }

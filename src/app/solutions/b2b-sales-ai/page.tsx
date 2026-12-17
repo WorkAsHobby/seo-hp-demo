@@ -1,15 +1,12 @@
-import { SolutionDetailView } from "@/components/blueprint/solution-detail-view";
-import { getSolutionBySlug } from "@/lib/blueprint/site-data";
-import { renewalMetadata } from "@/lib/renewal-metadata";
+import { SolutionLpView } from "@/components/solution-lp-view";
+import { buildPageMetadata } from "@/lib/metadata";
+import { getIndustryLpBySlug } from "@/lib/site-spec";
 
-const solution = getSolutionBySlug("b2b-sales-ai");
+export function generateMetadata() {
+  const lp = getIndustryLpBySlug("b2b-sales-ai");
+  return buildPageMetadata(lp.seo_meta, lp.url_path);
+}
 
-export const metadata = renewalMetadata(
-  solution.metaTitle,
-  solution.metaDescription,
-  solution.href,
-);
-
-export default function B2bSalesAiSolutionPage() {
-  return <SolutionDetailView solution={solution} />;
+export default function B2bSalesAiPage() {
+  return <SolutionLpView mode="industry" lp={getIndustryLpBySlug("b2b-sales-ai")} />;
 }

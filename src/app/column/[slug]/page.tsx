@@ -1,307 +1,240 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BlueprintShell } from "@/components/blueprint/blueprint-shell";
-import { BreadcrumbNav } from "@/components/blueprint/breadcrumb-nav";
-import { ColumnCommonLinks } from "@/components/blueprint/column-common-links";
-import { CtaBanner } from "@/components/blueprint/cta-banner";
-import { FaqAccordion } from "@/components/blueprint/faq-accordion";
-import { RepresentativeCard } from "@/components/blueprint/representative-card";
-import styles from "@/components/blueprint/blueprint.module.css";
+import { ArrowRight, Calendar, Check, Clock } from "lucide-react";
+import { Breadcrumbs } from "@/components/breadcrumbs";
+import { ColumnBottomLinks } from "@/components/column-bottom-links";
+import { ColumnSidebarForm } from "@/components/column-sidebar-form";
+import { CtaBand } from "@/components/cta-band";
+import { FaqAccordion } from "@/components/faq-accordion";
+import { SiteShell } from "@/components/site-shell";
 import {
   articleJsonLd,
   breadcrumbJsonLd,
-  faqJsonLd,
+  faqPageJsonLd,
   organizationJsonLd,
-} from "@/lib/blueprint/json-ld";
+} from "@/lib/json-ld";
+import { buildPageMetadata } from "@/lib/metadata";
 import {
-  AI_STANDARD_PRICING,
-  COLUMN_ARTICLES,
-  getCaseStudyBySlug,
-  getColumnBySlug,
-} from "@/lib/blueprint/site-data";
-import { renewalMetadata } from "@/lib/renewal-metadata";
+  getArticleBySlug,
+  getCaseBySlug,
+  getServiceBySlug,
+  getSiteSpec,
+} from "@/lib/site-spec";
 
 export function generateStaticParams() {
-  return COLUMN_ARTICLES.map((article) => ({ slug: article.slug }));
+  return getSiteSpec().column_config.articles_meta.map((article) => ({
+    slug: article.slug,
+  }));
 }
 
 export async function generateMetadata({
   params,
 }: {
-  readonly params: Promise<{ readonly slug: string }>;
-}): Promise<Metadata> {
+  params: Promise<{ slug: string }>;
+}) {
   const { slug } = await params;
-  const article = getColumnBySlug(slug);
-  if (!article) {
-    return renewalMetadata("コラム", "実務解説記事です。", "/column");
-  }
-  return renewalMetadata(
-    article.metaTitle,
-    article.metaDescription,
-    `/column/${article.slug}`,
-  );
+  const article = getArticleBySlug(slug);
+  if (!article) return {};
+  return buildPageMetadata(article.seo_meta, `/column/${article.slug}/`);
 }
 
 export default async function ColumnArticlePage({
   params,
 }: {
-  readonly params: Promise<{ readonly slug: string }>;
+  params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const article = getColumnBySlug(slug);
-  if (!article) notFound();
+  const article = getArticleBySlug(slug);
+  if (!article) {
+    notFound();
+  }
+
+  const spec = getSiteSpec();
+  const relatedCase = getCaseBySlug(article.related_case_slug);
+  const primaryService = getServiceBySlug(
+    (article.related_service_slugs[0] ?? "ai") as
+      | "ai"
+      | "sales-enablement"
+      | "staffing"
+      | "bootcamp",
+  );
 
   const breadcrumbs = [
     { name: "ホーム", path: "/" },
-    { name: "コラム", path: "/column" },
-    { name: article.title, path: `/column/${article.slug}` },
+    { name: "実務コラム", path: "/column/" },
+    { name: article.title, path: `/column/${article.slug}/` },
   ] as const;
-
-  const relatedCase = getCaseStudyBySlug(article.relatedCaseSlug);
-  const otherArticles = COLUMN_ARTICLES.filter(
-    (entry) => entry.slug !== article.slug,
-  );
 
   const jsonLd = [
     organizationJsonLd(),
+    articleJsonLd(article),
     breadcrumbJsonLd(breadcrumbs),
-    articleJsonLd({
-      headline: article.title,
-      description: article.metaDescription,
-      path: `/column/${article.slug}`,
-      datePublished: article.publishedAt,
-      dateModified: article.updatedAt,
-      type: "BlogPosting",
-    }),
-    ...(article.faqs.length > 0 ? [faqJsonLd(article.faqs)] : []),
+    ...(article.faqs.length > 0 ? [faqPageJsonLd(article.faqs)] : []),
   ];
 
   return (
-    <BlueprintShell jsonLd={jsonLd}>
-      <BreadcrumbNav entries={breadcrumbs} />
+    <SiteShell jsonLd={jsonLd}>
+      <Breadcrumbs entries={breadcrumbs} />
 
-      <section className={styles.hero} aria-labelledby="article-h1">
-        <div className={styles.container}>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginBottom: 14 }}>
-            <span className={styles.badge}>{article.category}</span>
-            <time
-              dateTime={article.publishedAt}
-              style={{ fontSize: 13, color: "var(--muted)" }}
-            >
-              公開日：{article.publishedAt}
-            </time>
-            <time
-              dateTime={article.updatedAt}
-              style={{ fontSize: 13, color: "var(--muted)" }}
-            >
-              更新日：{article.updatedAt}
-            </time>
-            <span style={{ fontSize: 13, color: "var(--muted)" }}>
-              読了目安：約{article.readingMinutes}分
-            </span>
-          </div>
-          <h1 id="article-h1" className={styles.heroTitle}>
-            {article.title}
-          </h1>
-          <p className={styles.sectionLead} style={{ color: "var(--ink)" }}>
-            {article.lead}
-          </p>
-        </div>
-      </section>
+      <div className="bg-white py-10 md:py-16">
+        <div className="container-main">
+          <div className="grid items-start gap-10 lg:grid-cols-12">
+            <article className="lg:col-span-8">
+              <div className="flex flex-wrap items-center gap-3 text-xs text-[var(--color-text-muted)]">
+                <span className="rounded-full bg-[var(--color-surface-tint)] px-3 py-1 font-bold text-[#121213]">
+                  {article.category}
+                </span>
+                <span className="inline-flex items-center gap-1">
+                  <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+                  公開：<time dateTime={article.published_at}>{article.published_at}</time>
+                </span>
+                <span className="inline-flex items-center gap-1">
+                  <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                  読了目安 約{article.reading_minutes}分
+                </span>
+              </div>
 
-      <section className={styles.section}>
-        <div className={styles.container}>
-          <div className={styles.columnLayout}>
-            <article className={styles.articleBody}>
-              <div className={styles.cardTint} style={{ marginBottom: 24 }}>
-                <h2 style={{ fontSize: 16.5, margin: 0 }}>この記事の要点</h2>
-                <ul className={styles.checkList}>
-                  {article.summaryPoints.map((point) => (
-                    <li key={point}>
-                      <span className={styles.checkMark} aria-hidden="true">
-                        ✓
-                      </span>
+              <h1 className="mt-4 text-2xl font-bold leading-snug tracking-tight text-[#121213] sm:text-3xl md:text-[34px]">
+                {article.seo_meta.h1}
+              </h1>
+
+              <p className="mt-5 text-[15px] leading-[1.9] text-[#121213]/85 md:text-base">
+                {article.lead}
+              </p>
+
+              <div className="mt-7 rounded-2xl border border-[var(--color-border-subtle)] bg-[var(--color-surface-tint)] p-6">
+                <h2 className="text-sm font-bold text-[#121213]">この記事の要点</h2>
+                <ul className="mt-3 space-y-2.5">
+                  {article.summary_points.map((point) => (
+                    <li
+                      key={point}
+                      className="flex items-start gap-2.5 text-sm leading-relaxed text-[#121213]"
+                    >
+                      <Check
+                        className="mt-1 h-4 w-4 shrink-0 text-[var(--color-contrast-cta)]"
+                        aria-hidden="true"
+                      />
                       <span>{point}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              {article.sections.map((section, index) => (
-                <div key={section.heading}>
-                  <h2 className={styles.articleH2}>{section.heading}</h2>
-                  {section.paragraphs.map((text) => (
-                    <p key={text} className={styles.articleParagraph}>
-                      {text}
-                    </p>
-                  ))}
-                  {section.bullets && (
-                    <ul
-                      className={styles.bulletList}
-                      style={{ marginBottom: 18 }}
-                    >
-                      {section.bullets.map((bullet) => (
-                        <li key={bullet}>{bullet}</li>
+              <div className="mt-10 space-y-10">
+                {article.sections.map((section, idx) => (
+                  <section key={section.heading}>
+                    <h2 className="border-l-4 border-[var(--color-brand-coral)] pl-3.5 text-xl font-bold leading-snug text-[#121213] sm:text-2xl">
+                      {section.heading}
+                    </h2>
+                    <div className="mt-4 space-y-4 text-[15px] leading-[1.9] text-[#121213]/90">
+                      {section.paragraphs.map((p) => (
+                        <p key={p}>{p}</p>
                       ))}
-                    </ul>
-                  )}
-                  {section.inlineLink && (
-                    <p className={styles.articleParagraph}>
-                      {section.inlineLink.prefix}
-                      <Link
-                        href={section.inlineLink.href}
-                        className={styles.inlineTextLink}
-                      >
-                        {section.inlineLink.label}
-                      </Link>
-                      {section.inlineLink.suffix}
-                    </p>
-                  )}
+                    </div>
 
-                  {index === 1 && (
-                    <div
-                      className={styles.cardTint}
-                      style={{ marginBlock: 24 }}
-                    >
-                      <p
-                        style={{
-                          fontSize: 13,
-                          fontWeight: 700,
-                          color: "var(--deep)",
-                          margin: 0,
-                        }}
-                      >
-                        自社業務への当てはめでお悩みの方へ
-                      </p>
-                      <p className={styles.cardBody}>
-                        現在の業務フロー・元資料を伺い、最初の1業務の選び方と標準料金の目安を初回無料で整理します。
-                      </p>
-                      <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+                    {section.bullets && section.bullets.length > 0 ? (
+                      <ul className="mt-4 space-y-2.5 rounded-xl bg-[var(--color-surface-tint)]/70 p-5">
+                        {section.bullets.map((bullet) => (
+                          <li
+                            key={bullet}
+                            className="flex items-start gap-2.5 text-sm leading-relaxed text-[#121213]"
+                          >
+                            <Check
+                              className="mt-1 h-4 w-4 shrink-0 text-[var(--color-contrast-cta)]"
+                              aria-hidden="true"
+                            />
+                            <span>{bullet}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
+
+                    {section.inline_link ? (
+                      <p className="mt-4 text-sm leading-relaxed text-[var(--color-text-muted)]">
+                        {section.inline_link.prefix}
                         <Link
-                          href="/contact"
-                          className={styles.ctaButton}
-                          style={{ minHeight: 44, padding: "10px 20px" }}
+                          href={section.inline_link.href}
+                          className="inline-text-link"
                         >
-                          無料相談を申し込む
+                          {section.inline_link.label}
                         </Link>
+                        {section.inline_link.suffix}
+                      </p>
+                    ) : null}
+
+                    {idx === 1 ? (
+                      <div className="mt-7 rounded-2xl bg-[#121213] p-6 text-white lg:hidden">
+                        <p className="text-xs font-bold text-[var(--color-brand-coral)]">
+                          初回30分無料相談
+                        </p>
+                        <p className="mt-1 text-base font-bold">
+                          貴社の優先1業務を一緒に整理しませんか
+                        </p>
                         <Link
-                          href={article.relatedServiceHref}
-                          className={styles.secondaryButton}
-                          style={{ minHeight: 44, padding: "10px 18px" }}
+                          href="/contact/"
+                          className="btn-cta-primary mt-4 w-full text-sm"
                         >
-                          {article.relatedServiceLabel}を見る
+                          <span>無料相談を予約する</span>
+                          <ArrowRight className="h-4 w-4" aria-hidden="true" />
                         </Link>
                       </div>
-                    </div>
-                  )}
-                </div>
-              ))}
-
-              {article.faqs.length > 0 && (
-                <div style={{ marginTop: 32 }}>
-                  <h2 className={styles.articleH2}>この記事に関連するよくある質問</h2>
-                  <FaqAccordion faqs={article.faqs} />
-                </div>
-              )}
-
-              <div style={{ marginTop: 32 }}>
-                <RepresentativeCard compact />
+                    ) : null}
+                  </section>
+                ))}
               </div>
 
-              <div className={styles.cardTint} style={{ marginTop: 28 }}>
-                <h2 style={{ fontSize: 17, margin: 0 }}>
-                  この記事と合わせて確認したい関連ページ
-                </h2>
-                <ul className={styles.commonLinksList}>
-                  <li>
-                    関連サービス：
-                    <Link
-                      href={article.relatedServiceHref}
-                      className={styles.inlineTextLink}
-                    >
-                      {article.relatedServiceLabel}
-                    </Link>
-                  </li>
-                  {relatedCase && (
-                    <li>
-                      関連導入事例：
-                      <Link
-                        href={`/cases/${relatedCase.slug}`}
-                        className={styles.inlineTextLink}
-                      >
-                        {relatedCase.title}
-                      </Link>
-                    </li>
-                  )}
-                  <li>
-                    関連テーマ・地域ページ：
-                    <Link
-                      href={article.relatedSolutionHref}
-                      className={styles.inlineTextLink}
-                    >
-                      {article.relatedSolutionLabel}
-                    </Link>
-                  </li>
-                </ul>
+              {article.faqs.length > 0 ? (
+                <div className="mt-12">
+                  <h2 className="text-xl font-bold text-[#121213]">
+                    この記事に関するよくあるご質問
+                  </h2>
+                  <div className="mt-4">
+                    <FaqAccordion items={article.faqs} />
+                  </div>
+                </div>
+              ) : null}
+
+              <div className="mt-10 grid gap-4 sm:grid-cols-2">
+                <Link
+                  href={primaryService.url_path}
+                  className="rounded-xl border border-[var(--color-border-subtle)] bg-white p-5 transition-colors hover:border-[#121213]/40"
+                >
+                  <p className="text-xs font-bold text-[var(--color-contrast-cta)]">
+                    関連サービス
+                  </p>
+                  <p className="mt-1 text-sm font-bold text-[#121213]">
+                    {primaryService.name}
+                  </p>
+                </Link>
+                {relatedCase ? (
+                  <Link
+                    href={`/cases/${relatedCase.slug}/`}
+                    className="rounded-xl border border-[var(--color-border-subtle)] bg-white p-5 transition-colors hover:border-[#121213]/40"
+                  >
+                    <p className="text-xs font-bold text-[#0d7596]">関連支援モデル</p>
+                    <p className="mt-1 text-sm font-bold text-[#121213]">
+                      {relatedCase.title}
+                    </p>
+                  </Link>
+                ) : null}
               </div>
 
-              {/* 全記事共通の最下部内部リンクテンプレート */}
-              <ColumnCommonLinks />
+              {/* Common Bottom Internal Links Block (Services / Area / Industry) */}
+              <ColumnBottomLinks />
             </article>
 
-            {/* サイドバー：相談CTA特化（検索窓・コメント・RSS・過剰シェアボタン一切なし） */}
-            <aside className={styles.sidebarSticky} aria-label="サイドバー相談導線">
-              <div className={styles.sidebarCtaCard}>
-                <span className={styles.badge}>初回相談無料・営業勧誘なし</span>
-                <h2 style={{ fontSize: 18, margin: 0, lineHeight: 1.5 }}>
-                  自社業務へのAI実装・営業仕組み化をご相談ください
-                </h2>
-                <p className={styles.cardBody}>
-                  「どの業務から始めるべきか」「標準6か月・月額16.5万円（税込）でどこまで実装できるか」を率直にご案内します。
-                </p>
-                <p style={{ fontSize: 12.5, color: "var(--muted)", margin: 0 }}>
-                  {AI_STANDARD_PRICING.scope}：{AI_STANDARD_PRICING.monthlyFee}
-                </p>
-                <Link
-                  href="/contact"
-                  className={styles.ctaButton}
-                  style={{ width: "100%", minHeight: 46, padding: "10px 18px" }}
-                >
-                  無料相談フォームへ進む
-                </Link>
-                <p style={{ fontSize: 12.5, margin: 0 }}>
-                  または{" "}
-                  <Link href="/contact" className={styles.inlineTextLink}>
-                    1分で入力できる相談フォーム
-                  </Link>{" "}
-                  からどうぞ。
-                </p>
-              </div>
-
-              <div className={styles.card}>
-                <h3 style={{ fontSize: 15, fontWeight: 700, margin: 0 }}>
-                  関連するコラム記事
-                </h3>
-                <ul className={styles.commonLinksList}>
-                  {otherArticles.map((other) => (
-                    <li key={other.slug}>
-                      <Link
-                        href={`/column/${other.slug}`}
-                        className={styles.inlineTextLink}
-                      >
-                        {other.title}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+            {/* Right Sidebar: Sticky Mini Contact Form (NO search, NO comments, NO RSS, NO share buttons) */}
+            <aside className="lg:col-span-4">
+              <ColumnSidebarForm
+                articleTitle={article.title}
+                documentUrl={spec.forms.document_download.url}
+              />
             </aside>
           </div>
         </div>
-      </section>
+      </div>
 
-      <CtaBanner variant="final" />
-    </BlueprintShell>
+      <CtaBand />
+    </SiteShell>
   );
 }
