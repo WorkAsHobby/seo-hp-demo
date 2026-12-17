@@ -101,7 +101,7 @@ export interface BrandTokens {
 }
 
 export interface ServiceSpec {
-  readonly slug: "ai" | "sales-enablement" | "staffing" | "bootcamp";
+  readonly slug: "ai" | "ai-agent" | "ai-enablement";
   readonly url_path: string;
   readonly number: string;
   readonly audience: string;

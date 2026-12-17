@@ -19,6 +19,7 @@ import {
   getCaseBySlug,
   getServiceBySlug,
   getSiteSpec,
+  type ServiceSpec,
 } from "@/lib/site-spec";
 
 export function generateStaticParams() {
@@ -52,11 +53,7 @@ export default async function ColumnArticlePage({
   const spec = getSiteSpec();
   const relatedCase = getCaseBySlug(article.related_case_slug);
   const primaryService = getServiceBySlug(
-    (article.related_service_slugs[0] ?? "ai") as
-      | "ai"
-      | "sales-enablement"
-      | "staffing"
-      | "bootcamp",
+    (article.related_service_slugs[0] ?? "ai") as ServiceSpec["slug"],
   );
 
   const breadcrumbs = [

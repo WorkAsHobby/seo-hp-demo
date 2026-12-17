@@ -1,15 +1,18 @@
 import {
   BookOpenCheck,
+  Bot,
   ClipboardList,
   Compass,
   Cpu,
   FolderKanban,
+  GraduationCap,
   Layers,
   RefreshCw,
   ShieldCheck,
   Target,
   TrendingUp,
   Users,
+  Workflow,
   Wrench,
 } from "lucide-react";
 
@@ -22,6 +25,12 @@ export function SpecIcon({ name, className = "h-5 w-5" }: IconMapProps) {
   switch (name) {
     case "cpu":
       return <Cpu className={className} aria-hidden="true" />;
+    case "bot":
+      return <Bot className={className} aria-hidden="true" />;
+    case "workflow":
+      return <Workflow className={className} aria-hidden="true" />;
+    case "graduation-cap":
+      return <GraduationCap className={className} aria-hidden="true" />;
     case "trending-up":
       return <TrendingUp className={className} aria-hidden="true" />;
     case "folder-kanban":

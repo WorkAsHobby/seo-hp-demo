@@ -33,7 +33,7 @@ export default function ColumnIndexPage() {
             {spec.pages_meta.column.h1}
           </h1>
           <p className="mt-4 text-[15px] leading-[1.85] text-[var(--color-text-muted)] md:text-base">
-            中堅・中小企業の経営者・事業責任者様に向けて、法人AI導入の定着手順、支援会社の選び方と費用相場、営業組織の仕組み化を実務目線で解説しています。
+            中堅・中小企業の経営者・事業責任者様に向けて、法人AI導入の定着手順、支援会社の選び方と費用相場、AIエージェントの判断境界設計を実務目線で解説しています。
           </p>
         </div>
       </section>

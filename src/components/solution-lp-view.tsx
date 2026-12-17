@@ -264,9 +264,9 @@ export function SolutionLpView(props: SolutionLpViewProps) {
                 className="group flex items-start justify-between gap-4 rounded-2xl border border-[var(--color-border-subtle)] bg-[var(--color-surface-tint)] p-6 transition-colors hover:border-[#121213]/40 hover:bg-white"
               >
                 <div>
-                  <span className="text-xs font-bold text-[#0d7596]">主力サービス</span>
+                  <span className="text-xs font-bold text-[#0d7596]">主軸サービス</span>
                   <h3 className="mt-1.5 text-base font-bold text-[#121213]">
-                    AI活用支援（AI業務実装・コンサルティング）
+                    AI業務実装支援（AIコンサルティング・伴走）
                   </h3>
                   <p className="mt-1.5 text-sm text-[var(--color-text-muted)]">
                     1業務・基本6か月の新規スタンダード支援範囲と標準料金をご確認いただけます。

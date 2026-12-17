@@ -46,13 +46,13 @@ export default function ServicesPage() {
             {spec.pages_meta.services.h1}
           </h1>
           <p className="mt-4 text-[15px] leading-[1.85] text-[var(--color-text-muted)] md:text-base">
-            株式会社WorkAsHobbyは、主事業のAI業務実装支援を軸に、営業組織づくり・研修、副業人材マッチング・BPO、個人向け副業支援プログラムの4事業を展開しています。
+            株式会社WorkAsHobbyは、中堅・中小企業向けの法人AI業務実装支援を主軸に、AIエージェント・業務自動化システム構築、AI社内定着・実務スキル内製化支援の3つのAI専門サービスを展開しています。
           </p>
         </div>
       </section>
 
       <section className="section-pad bg-[var(--color-surface-tint)]">
-        <div className="container-main grid gap-6 md:grid-cols-2">
+        <div className="container-main grid gap-6 lg:grid-cols-3">
           {spec.services.map((service) => (
             <div
               key={service.slug}

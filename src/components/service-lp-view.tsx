@@ -51,11 +51,9 @@ export function ServiceLpView({ service }: ServiceLpViewProps) {
   const heroImage =
     service.slug === "ai"
       ? "/images/wah/ai-human-review.webp"
-      : service.slug === "sales-enablement"
-        ? "/images/wah/working-together.webp"
-        : service.slug === "staffing"
-          ? "/images/diagrams/service-staffing-flow.svg"
-          : "/images/diagrams/service-bootcamp-roadmap.svg";
+      : service.slug === "ai-agent"
+        ? "/images/wah/ai-context-hero.webp"
+        : "/images/wah/working-together.webp";
 
   return (
     <SiteShell jsonLd={jsonLd}>

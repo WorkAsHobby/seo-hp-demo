@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="マーケティング広告レポート取得と会議記録ナレッジ化のAIエージェント運用モデル図">
+  <defs>
+    <linearGradient id="wahRule3" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#33B6DE"/>
+      <stop offset="100%" stop-color="#EB805E"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="#121213"/>
+  <rect x="24" y="24" width="592" height="352" rx="16" fill="#1B1C20" stroke="#2D3038" stroke-width="1.5"/>
+  <rect x="24" y="24" width="592" height="4" rx="2" fill="url(#wahRule3)"/>
+
+  <rect x="46" y="48" width="184" height="26" rx="13" fill="#33B6DE"/>
+  <text x="138" y="65" text-anchor="middle" font-family="'Hiragino Sans','Noto Sans JP',sans-serif" font-size="11" font-weight="700" fill="#121213">マーケティング・ナレッジモデル</text>
+
+  <text x="46" y="108" font-family="'Hiragino Sans','Noto Sans JP',sans-serif" font-size="19" font-weight="700" fill="#FFFFFF">広告レポート取得・会議ナレッジ化 AIエージェント</text>
+  <text x="46" y="132" font-family="'Hiragino Sans','Noto Sans JP',sans-serif" font-size="12" fill="#A1A6B2">データ定期収集と要点整理を自動実行し、確認ゲート後に社内共有・通知まで完結</text>
+
+  <!-- 3 Equal-Width Agent Workflow Nodes (170px each, 19px gap, 46..594) -->
+  <rect x="46" y="160" width="170" height="108" rx="12" fill="#121213" stroke="#343844"/>
+  <text x="60" y="184" font-family="'Outfit',sans-serif" font-size="11" font-weight="700" fill="#33B6DE">AGENT 01</text>
+  <text x="60" y="208" font-family="'Hiragino Sans','Noto Sans JP',sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">定期取得・要点抽出</text>
+  <text x="60" y="232" font-family="'Hiragino Sans','Noto Sans JP',sans-serif" font-size="11" fill="#A1A6B2">広告数値・会議記録を</text>
+  <text x="60" y="248" font-family="'Hiragino Sans','Noto Sans JP',sans-serif" font-size="11" fill="#A1A6B2">定時ジョブで自動収集</text>
+
+  <path d="M220 214 L231 214" stroke="#33B6DE" stroke-width="2" stroke-linecap="round"/>
+
+  <rect x="235" y="160" width="170" height="108" rx="12" fill="#121213" stroke="#EB805E" stroke-width="1.5"/>
+  <text x="249" y="184" font-family="'Outfit',sans-serif" font-size="11" font-weight="700" fill="#EB805E">HUMAN GATE</text>
+  <text x="249" y="208" font-family="'Hiragino Sans','Noto Sans JP',sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">異常値・公開確認</text>
+  <text x="249" y="232" font-family="'Hiragino Sans','Noto Sans JP',sans-serif" font-size="11" fill="#E2E4E9">数値異常や機密範囲を</text>
+  <text x="249" y="248" font-family="'Hiragino Sans','Noto Sans JP',sans-serif" font-size="11" fill="#E2E4E9">担当者が基準に沿って検証</text>
+
+  <path d="M409 214 L420 214" stroke="#EB805E" stroke-width="2" stroke-linecap="round"/>
+
+  <rect x="424" y="160" width="170" height="108" rx="12" fill="#FFFFFF"/>
+  <text x="438" y="184" font-family="'Outfit',sans-serif" font-size="11" font-weight="700" fill="#D85A34">AGENT 02</text>
+  <text x="438" y="208" font-family="'Hiragino Sans','Noto Sans JP',sans-serif" font-size="14" font-weight="700" fill="#121213">ナレッジ化・自動通知</text>
+  <text x="438" y="232" font-family="'Hiragino Sans','Noto Sans JP',sans-serif" font-size="11" fill="#595D66">社内Wiki保存とチャット</text>
+  <text x="438" y="248" font-family="'Hiragino Sans','Noto Sans JP',sans-serif" font-size="11" fill="#595D66">定例レポート配信を完了</text>
+
+  <!-- Bottom KPI Bar -->
+  <rect x="46" y="294" width="548" height="56" rx="10" fill="#121213" stroke="#2D3038"/>
+  <text x="64" y="317" font-family="'Hiragino Sans','Noto Sans JP',sans-serif" font-size="11" font-weight="700" fill="#33B6DE">着手前に合意する確認指標（KPI）</text>
+  <text x="64" y="337" font-family="'Hiragino Sans','Noto Sans JP',sans-serif" font-size="12" fill="#E2E4E9">レポート・議事整理の総工数 ／ 共有リードタイム ／ 社内ナレッジ参照率</text>
+</svg>

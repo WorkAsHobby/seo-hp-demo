@@ -290,7 +290,7 @@ export function CustomerContactForm({
 
         <div className="rounded-2xl border border-[var(--color-border-subtle)] bg-[var(--color-surface-tint)] p-5">
           <p className="text-xs font-bold text-[#121213]">
-            主事業 標準条件の目安
+            主軸サービス 標準条件の目安
           </p>
           <p className="mt-1.5 text-xs leading-relaxed text-[var(--color-text-muted)]">
             AI業務実装支援 新規スタンダード（1業務・基本6か月）：月額165,000円（税込）、初期費用550,000円（税込・一括払いで免除）。

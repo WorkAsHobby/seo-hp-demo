@@ -420,16 +420,16 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* S6: 4 Services Overview (#F5F6F8) */}
+      {/* S6: 3 Pure-AI Services Overview (#F5F6F8) */}
       <section className="section-pad bg-[var(--color-surface-tint)]">
         <div className="container-main">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <h2 className="text-2xl font-bold tracking-tight text-[#121213] md:text-[32px]">
-                4つの支援事業
+                3つのAI支援サービス
               </h2>
               <p className="mt-2 text-sm text-[var(--color-text-muted)]">
-                主事業のAI業務実装支援を軸に、営業組織づくり・副業人材活用まで連動して支援します。
+                法人向けAI業務実装を軸に、AIエージェント構築から社内定着・実務スキル内製化まで一貫して支援します。
               </p>
             </div>
             <Link
@@ -440,7 +440,7 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="mt-8 grid gap-5 md:grid-cols-2">
+          <div className="mt-8 grid gap-5 lg:grid-cols-3">
             {spec.services.map((service) => (
               <Link
                 key={service.slug}
@@ -657,7 +657,7 @@ export default function HomePage() {
                 実務コラム
               </h2>
               <p className="mt-2 text-sm text-[var(--color-text-muted)]">
-                法人AI導入の定着手順、支援会社の選び方、営業仕組み化の現場知見を発信しています。
+                法人AI導入の定着手順、支援会社の選び方、AIエージェント設計の現場知見を発信しています。
               </p>
             </div>
             <Link

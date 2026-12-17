@@ -32,7 +32,7 @@ export default function CasesPage() {
             {spec.pages_meta.cases.h1}
           </h1>
           <p className="mt-4 text-[15px] leading-[1.85] text-[var(--color-text-muted)] md:text-base">
-            中堅・中小企業の営業推進・バックオフィス・営業組織づくりにおける支援モデルです。導入前の課題、実施ステップ、納品する実務資産、着手前に合意する評価指標（KPI）を個別ページでご覧いただけます。
+            中堅・中小企業の法人営業・バックオフィス・マーケティング部門におけるAI業務実装およびAIエージェント運用の支援モデルです。導入前の課題、実施ステップ、納品する実務資産、着手前に合意する評価指標（KPI）を個別ページでご覧いただけます。
           </p>
         </div>
       </section>
