@@ -31,7 +31,10 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build static site
+      - name: Build static site (demo preview mode)
+        env:
+          SITE_MODE: demo
+          NEXT_PUBLIC_BASE_PATH: /seo-hp-demo
         run: npm run build
 
       - name: Configure Pages

@@ -1,19 +1,17 @@
 import type { JsonLdNode } from "@/lib/json-ld";
 
-interface JsonLdProps {
+interface JsonLdScriptsProps {
   readonly items: readonly JsonLdNode[];
 }
 
-export function JsonLdScripts({ items }: JsonLdProps) {
+export function JsonLdScripts({ items }: JsonLdScriptsProps) {
   return (
     <>
-      {items.map((node, index) => (
+      {items.map((item, idx) => (
         <script
-          key={index}
+          key={`${String(item["@type"] ?? "schema")}-${idx}`}
           type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(node).replace(/</g, "\\u003c"),
-          }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(item) }}
         />
       ))}
     </>

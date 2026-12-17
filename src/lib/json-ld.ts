@@ -27,7 +27,7 @@ export function organizationJsonLd(): JsonLdNode {
     alternateName: cp.brand_name,
     url: canonicalUrl("/"),
     logo: canonicalUrl(cp.logo_asset),
-    foundingDate: "2023",
+    ...(cp.founding_year ? { foundingDate: cp.founding_year } : {}),
     founder: {
       "@type": "Person",
       name: cp.representative.name,

@@ -17,10 +17,10 @@ export function ColumnBottomLinks() {
 
   return (
     <section
-      aria-label="関連サービス・対応エリア・テーマ別支援"
+      aria-label="関連サービス・対応エリア・業種別支援"
       className="mt-12 rounded-2xl border border-[var(--color-border-subtle)] bg-[var(--color-surface-tint)] p-6 sm:p-8"
     >
-      <h2 className="text-lg font-bold text-[#121213]">
+      <h2 className="text-lg font-bold text-[var(--color-primary)]">
         関連する支援メニュー・対応エリア
       </h2>
       <div className="mt-5 grid gap-6 md:grid-cols-3">
@@ -36,7 +36,7 @@ export function ColumnBottomLinks() {
                   <li key={item.url}>
                     <Link
                       href={item.url}
-                      className="group inline-flex items-start gap-1.5 text-sm font-medium text-[#121213] transition-colors hover:text-[var(--color-contrast-cta)]"
+                      className="group inline-flex items-start gap-1.5 text-sm font-medium text-[var(--color-text-primary)] transition-colors hover:text-[var(--color-contrast-cta)]"
                     >
                       <ArrowUpRight
                         className="mt-1 h-3.5 w-3.5 shrink-0 text-[var(--color-text-muted)] transition-colors group-hover:text-[var(--color-contrast-cta)]"

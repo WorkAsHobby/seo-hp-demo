@@ -14,6 +14,7 @@ export default function ContactPage() {
   const spec = getSiteSpec();
   const formCfg = spec.forms.customer_contact;
   const rep = spec.company_profile.representative;
+  const pricing = spec.standard_pricing;
 
   const breadcrumbs = [
     { name: "ホーム", path: "/" },
@@ -22,28 +23,34 @@ export default function ContactPage() {
 
   const jsonLd = [organizationJsonLd(), breadcrumbJsonLd(breadcrumbs)];
 
+  const pricingSummary = `${pricing.plan_name}（${pricing.scope}／${pricing.duration}）：月額${pricing.monthly_fee}${pricing.monthly_tax_note}、初期費${pricing.initial_fee}。`;
+
   return (
     <SiteShell jsonLd={jsonLd} minimalChrome={formCfg.hide_global_nav}>
       <section className="bg-[var(--color-surface-tint)] py-6 md:py-9">
         <div className="container-main">
-          <div className="mb-5 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-            <div>
-              <h1 className="text-2xl font-bold tracking-tight text-[#121213] md:text-3xl">
-                {spec.pages_meta.contact.h1}
-              </h1>
-              <p className="mt-1 text-sm text-[var(--color-text-muted)]">
-                {formCfg.response_sla} 入力項目は5つ・約1分で完了します。
-              </p>
-            </div>
+          <div className="mb-5">
+            <h1 className="text-2xl font-bold tracking-tight text-[var(--color-primary)] md:text-3xl">
+              {spec.pages_meta.contact.h1}
+            </h1>
+            <p className="mt-1 text-sm text-[var(--color-text-muted)]">
+              {formCfg.response_sla} 必須項目をご入力のうえお送りください。
+            </p>
           </div>
 
           <CustomerContactForm
+            legalName={spec.company_profile.legal_name}
+            pricingSummary={pricingSummary}
             fields={formCfg.fields}
             submitLabel={formCfg.submit_label}
             salesSeparationNotice={formCfg.sales_separation_notice}
             salesUrl={spec.forms.sales_partnership.url}
             reassuranceItems={formCfg.reassurance_items}
-            repPhotoSrc={assetUrl(rep.photo_asset)}
+            repPhotoSrc={
+              rep.photo_asset && rep.photo_asset.trim()
+                ? assetUrl(rep.photo_asset)
+                : undefined
+            }
             repTitle={rep.title}
             repName={rep.name}
             responseSla={formCfg.response_sla}

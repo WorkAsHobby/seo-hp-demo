@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { SiteShell } from "@/components/site-shell";
 import { breadcrumbJsonLd, organizationJsonLd } from "@/lib/json-ld";
@@ -10,11 +9,10 @@ export function generateMetadata() {
   return buildPageMetadata(spec.pages_meta.terms, "/legal/terms/");
 }
 
-export default function LegalTermsPage() {
+export default function TermsPage() {
   const spec = getSiteSpec();
   const breadcrumbs = [
     { name: "ホーム", path: "/" },
-    { name: "特定商取引法に基づく表記", path: "/legal/" },
     { name: "利用規約", path: "/legal/terms/" },
   ] as const;
 
@@ -23,40 +21,23 @@ export default function LegalTermsPage() {
   return (
     <SiteShell jsonLd={jsonLd}>
       <Breadcrumbs entries={breadcrumbs} />
-
-      <section className="bg-[var(--color-surface-tint)] py-12 md:py-20">
-        <div className="container-main max-w-4xl">
-          <div className="wah-accent-rule mb-5 w-12" />
-          <h1 className="text-3xl font-bold tracking-tight text-[#121213]">
+      <section className="section-pad bg-[var(--color-surface-light)]">
+        <div className="container-main max-w-3xl">
+          <h1 className="text-2xl font-bold tracking-tight text-[var(--color-primary)] sm:text-3xl">
             {spec.pages_meta.terms.h1}
           </h1>
-          <p className="mt-3 text-sm text-[var(--color-text-muted)]">
-            {spec.company_profile.legal_name}が提供する各サービスの利用条件の概要です。
-          </p>
 
-          <div className="mt-8 space-y-7 rounded-2xl border border-[var(--color-border-subtle)] bg-white p-6 sm:p-10">
+          <div className="mt-8 space-y-8">
             {spec.legal_pages.terms_sections.map((sec) => (
-              <article key={sec.title}>
-                <h2 className="text-base font-bold text-[#121213] sm:text-lg">
+              <section key={sec.title}>
+                <h2 className="text-lg font-bold text-[var(--color-primary)]">
                   {sec.title}
                 </h2>
                 <p className="mt-2.5 text-sm leading-[1.9] text-[var(--color-text-muted)]">
                   {sec.body}
                 </p>
-              </article>
+              </section>
             ))}
-          </div>
-
-          <div className="mt-6 flex flex-wrap gap-6 text-sm">
-            <Link href="/legal/" className="inline-text-link">
-              特定商取引法に基づく表記へ
-            </Link>
-            <Link href="/privacy/" className="inline-text-link">
-              プライバシーポリシーへ
-            </Link>
-            <Link href="/contact/" className="inline-text-link">
-              お問い合わせフォームへ
-            </Link>
           </div>
         </div>
       </section>

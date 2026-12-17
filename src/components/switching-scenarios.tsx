@@ -13,17 +13,22 @@ export function SwitchingScenarios({
 }: SwitchingScenariosProps) {
   const spec = getSiteSpec();
   const data = spec.switching_scenarios;
+  const brandName = spec.company_profile.brand_name;
+
+  if (!data.items || data.items.length === 0) {
+    return null;
+  }
 
   const content = (
     <>
       <div className="max-w-3xl">
-        <div className="wah-accent-rule mb-4 w-12" />
+        <div className="brand-accent-rule mb-4 w-12" />
         {data.eyebrow ? (
           <p className="text-xs font-bold tracking-wide text-[var(--color-contrast-cta)]">
             {data.eyebrow}
           </p>
         ) : null}
-        <h2 className="mt-1.5 text-2xl font-bold leading-snug tracking-tight text-[#121213] md:text-[30px]">
+        <h2 className="mt-1.5 text-2xl font-bold leading-snug tracking-tight text-[var(--color-primary)] md:text-[30px]">
           {data.heading}
         </h2>
         <p className="mt-2.5 text-sm leading-relaxed text-[var(--color-text-muted)] md:text-[15px]">
@@ -35,14 +40,14 @@ export function SwitchingScenarios({
         {data.items.map((item) => (
           <article
             key={item.number}
-            className="flex flex-col justify-between overflow-hidden rounded-2xl border border-[var(--color-border-subtle)] bg-white shadow-[0_4px_18px_rgba(18,18,19,0.04)]"
+            className="flex flex-col justify-between overflow-hidden rounded-2xl border border-[var(--color-border-subtle)] bg-white shadow-[0_4px_18px_rgba(19,41,75,0.04)]"
           >
             <div className="border-b border-[var(--color-border-subtle)] bg-[var(--color-surface-tint)]/80 px-5 py-4 sm:px-6">
               <div className="flex items-start gap-3">
-                <span className="font-num mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#121213] text-xs font-bold text-white">
+                <span className="font-num mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[var(--color-primary)] text-xs font-bold text-white">
                   {item.number}
                 </span>
-                <h3 className="text-base font-bold leading-snug text-[#121213]">
+                <h3 className="text-base font-bold leading-snug text-[var(--color-primary)]">
                   {item.trigger_title}
                 </h3>
               </div>
@@ -54,9 +59,9 @@ export function SwitchingScenarios({
             <div className="flex flex-1 flex-col justify-between px-5 py-4 sm:px-6 sm:py-5">
               <div className="border-l-2 border-[var(--color-contrast-cta)] pl-3.5">
                 <p className="text-xs font-bold text-[var(--color-contrast-cta)]">
-                  WorkAsHobbyでの解決アプローチ
+                  {brandName}の進め方
                 </p>
-                <p className="mt-1.5 text-sm leading-relaxed text-[#121213]">
+                <p className="mt-1.5 text-sm leading-relaxed text-[var(--color-text-primary)]">
                   {item.our_solution}
                 </p>
               </div>
@@ -65,9 +70,9 @@ export function SwitchingScenarios({
                 <div className="mt-4 pt-1">
                   <Link
                     href={item.related_url}
-                    className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-xs font-bold text-[#0d7596] transition-colors hover:text-[#121213]"
+                    className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-xs font-bold text-[var(--color-accent)] transition-colors hover:text-[var(--color-primary)]"
                   >
-                    <span>関連するAI支援を見る</span>
+                    <span>関連する支援内容を見る</span>
                     <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   </Link>
                 </div>

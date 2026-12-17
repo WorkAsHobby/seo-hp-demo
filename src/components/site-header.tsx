@@ -32,21 +32,21 @@ export function SiteHeader({
 
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--color-border-subtle)] bg-white/95 backdrop-blur-md">
-      <div className="container-main flex min-h-[72px] items-center justify-between gap-2.5 py-2.5 sm:gap-4">
+      <div className="container-main flex min-h-[72px] items-center justify-between gap-4 py-2.5">
         <Link
           href="/"
-          className="group flex min-w-0 flex-col items-start gap-0.5 focus-visible:outline-2"
+          className="group flex flex-col items-start gap-0.5 focus-visible:outline-2"
           aria-label={`${brandName} トップページへ`}
         >
-          <span className="truncate max-w-full text-[10px] font-medium leading-tight tracking-tight text-[var(--color-text-muted)] sm:text-[11px] sm:leading-none sm:tracking-wide">
+          <span className="text-[11px] font-medium leading-none tracking-wide text-[var(--color-text-muted)]">
             {tagline}
           </span>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={logoSrc}
             alt={brandName}
-            width={148}
-            height={36}
+            width={176}
+            height={32}
             className="h-7 w-auto object-contain sm:h-8"
           />
         </Link>
@@ -54,7 +54,7 @@ export function SiteHeader({
         {minimal ? (
           <Link
             href="/"
-            className="inline-flex min-h-[44px] items-center text-sm font-medium text-[var(--color-text-muted)] transition-colors hover:text-[var(--color-text-primary)]"
+            className="inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap text-sm font-medium text-[var(--color-text-muted)] transition-colors hover:text-[var(--color-text-primary)]"
           >
             トップページへ戻る
           </Link>
@@ -68,7 +68,7 @@ export function SiteHeader({
                 <Link
                   key={item.url}
                   href={item.url}
-                  className="text-sm font-medium text-[var(--color-text-primary)] transition-colors hover:text-[var(--color-contrast-cta)]"
+                  className="shrink-0 whitespace-nowrap text-sm font-medium text-[var(--color-text-primary)] transition-colors hover:text-[var(--color-contrast-cta)]"
                 >
                   {item.label}
                 </Link>
@@ -79,23 +79,23 @@ export function SiteHeader({
               {secondaryCta ? (
                 <Link
                   href={secondaryCta.url}
-                  className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-[#121213]/25 px-4 text-sm font-semibold text-[#121213] transition-colors hover:border-[#121213] hover:bg-[#121213]/5"
+                  className="inline-flex min-h-[44px] shrink-0 items-center justify-center whitespace-nowrap rounded-full border border-[var(--color-primary)]/30 px-4 text-sm font-semibold text-[var(--color-primary)] transition-colors hover:border-[var(--color-primary)] hover:bg-[var(--color-primary)]/5"
                 >
                   {secondaryCta.label}
                 </Link>
               ) : null}
               <Link
                 href={primaryCta.url}
-                className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-[var(--color-contrast-cta)] px-5 text-sm font-bold text-white transition-colors hover:bg-[var(--color-contrast-cta-hover)]"
+                className="inline-flex min-h-[44px] shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-[var(--color-contrast-cta)] px-5 text-sm font-bold text-white transition-colors hover:bg-[var(--color-contrast-cta-hover)]"
               >
                 {primaryCta.label}
               </Link>
             </div>
 
-            <div className="flex shrink-0 items-center gap-2 lg:hidden">
+            <div className="flex items-center gap-2 lg:hidden">
               <Link
                 href={primaryCta.url}
-                className="inline-flex min-h-[44px] shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-[var(--color-contrast-cta)] px-3.5 text-xs font-bold text-white"
+                className="inline-flex min-h-[44px] shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-[var(--color-contrast-cta)] px-4 text-xs font-bold text-white"
               >
                 {primaryCta.label}
               </Link>
@@ -105,7 +105,7 @@ export function SiteHeader({
                 aria-expanded={menuOpen}
                 aria-controls="mobile-nav-drawer"
                 onClick={() => setMenuOpen((prev) => !prev)}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[var(--color-border-subtle)] text-[#121213]"
+                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[var(--color-border-subtle)] text-[var(--color-primary)]"
               >
                 {menuOpen ? (
                   <X className="h-5 w-5" aria-hidden="true" />
@@ -129,7 +129,7 @@ export function SiteHeader({
                 key={item.url}
                 href={item.url}
                 onClick={() => setMenuOpen(false)}
-                className="flex min-h-[48px] items-center border-b border-[var(--color-border-subtle)] text-base font-medium text-[#121213]"
+                className="flex min-h-[48px] items-center border-b border-[var(--color-border-subtle)] text-base font-medium text-[var(--color-text-primary)]"
               >
                 {item.label}
               </Link>

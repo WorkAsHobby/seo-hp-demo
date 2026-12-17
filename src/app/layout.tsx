@@ -1,7 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Noto_Sans_JP, Outfit } from "next/font/google";
+import { Inter, Noto_Sans_JP } from "next/font/google";
 import "./globals.css";
-import { getBrandTokenCssText, getSiteSpec } from "@/lib/site-spec";
+import {
+  getBrandTokenCssText,
+  getSiteSpec,
+  isProductionMode,
+} from "@/lib/site-spec";
 
 const notoSansJp = Noto_Sans_JP({
   subsets: ["latin"],
@@ -10,21 +14,25 @@ const notoSansJp = Noto_Sans_JP({
   display: "swap",
 });
 
-const outfit = Outfit({
+const inter = Inter({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-outfit",
+  weight: ["500", "600", "700"],
+  variable: "--font-inter",
   display: "swap",
 });
 
-export const viewport: Viewport = {
-  width: "device-width",
-  initialScale: 1,
-  themeColor: "#121213",
-};
+export function generateViewport(): Viewport {
+  const spec = getSiteSpec();
+  return {
+    width: "device-width",
+    initialScale: 1,
+    themeColor: spec.brand_tokens.colors.primary,
+  };
+}
 
 export function generateMetadata(): Metadata {
   const spec = getSiteSpec();
+  const indexable = isProductionMode();
   return {
     metadataBase: new URL(spec.seo_aio.canonical_base_url),
     title: {
@@ -33,11 +41,11 @@ export function generateMetadata(): Metadata {
     },
     description: spec.seo_aio.top_seo_meta.description,
     robots: {
-      index: false,
-      follow: false,
+      index: indexable,
+      follow: indexable,
       googleBot: {
-        index: false,
-        follow: false,
+        index: indexable,
+        follow: indexable,
       },
     },
   };
@@ -51,7 +59,7 @@ export default function RootLayout({
   const tokenCss = getBrandTokenCssText();
 
   return (
-    <html lang="ja" className={`${notoSansJp.variable} ${outfit.variable}`}>
+    <html lang="ja" className={`${notoSansJp.variable} ${inter.variable}`}>
       <head>
         <style dangerouslySetInnerHTML={{ __html: tokenCss }} />
       </head>

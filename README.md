@@ -1,18 +1,19 @@
 # seo-hp-demo
 
-単一データ仕様 `content/site-spec.yaml` と `brand_tokens` から全ページ・ナビゲーション・内部リンク・メタ情報・JSON-LD構造化データを一貫生成する、Next.js 静的エクスポート版コーポレートサイトデモです。
+単一データ仕様 `content/site-spec.yaml`（`site-spec.schema.json` v3.2 準拠）と `brand_tokens` から全ページ・ナビゲーション・内部リンク・OGP・JSON-LD構造化データを一貫生成する、Next.js 静的エクスポート版コーポレートサイトデモです（`seo-hp-kit/starter/` 統一構造）。
 
 ## アーキテクチャ
 
-- **単一ソース駆動**: `content/site-spec.yaml`（`site-spec.schema.json` v2.0 準拠）を `src/lib/site-spec.ts` でビルド時に読み込み、100% AI特化構成の全23ルート・`:root` デザイントークン・FAQ/Service/Organization/BreadcrumbList/Article JSON-LD を一貫生成します。
-- **静的配信設定**: `output: "export"`、`basePath: "/seo-hp-demo"`、`trailingSlash: true`、GitHub Pages 自動デプロイ（`.github/workflows/pages.yml`）。
-- **検索エンジン非公開**: 全ページ `noindex, nofollow`、`public/robots.txt` (`Disallow: /`)、`sitemap.xml` 非出力。
-- **フォーム挙動**: 各フォームは入力検証と確認表示のみを行い、外部への POST 送信は発生しません。
+- **単一ソース駆動**: `content/site-spec.yaml`（v3.2）から、濃色FV（コード描画の実務UIモック）・2×3ヘアラインアイコングリッド・4列構造ストリップ・支援モデル（`service_models`）・総額対比料金カード・公平比較表（`/reason/`）を含む全ルートを生成します。
+- **脱AI生成画像**: 装飾的なAI生成画像および箱矢印SVGを排除し、コード描画UIモック・タイポグラフィ構造・モノクロ統一の代表ポートレートで構成しています。
+- **静的配信設定**: `output: "export"`、`SITE_MODE=demo NEXT_PUBLIC_BASE_PATH=/seo-hp-demo` による `sync-crawl-assets.mjs` 自動切替、GitHub Pages 自動デプロイ（`.github/workflows/pages.yml`）。
+- **検索エンジン非公開**: 全ページ `noindex, nofollow`、`robots.txt`（`Disallow: /`）、`sitemap.xml` / `llms.txt` 非出力。
+- **フォーム挙動**: `demo` モード時は実 POST 送信を行わず、営業クイズはサーバー側でソルト付き SHA-256 変換して平文非露出としています。
 
 ## ローカル検証
 
 ```bash
 npm ci
 npm run lint
-npm run build
+SITE_MODE=demo NEXT_PUBLIC_BASE_PATH=/seo-hp-demo npm run build
 ```

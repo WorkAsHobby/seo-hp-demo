@@ -10,9 +10,9 @@ export function FaqAccordion({ items }: FaqAccordionProps) {
     <div className="divide-y divide-[var(--color-border-subtle)] rounded-2xl border border-[var(--color-border-subtle)] bg-white">
       {items.map((item, idx) => (
         <details key={item.question} className="group" open={idx === 0}>
-          <summary className="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left text-base font-bold text-[#121213] transition-colors hover:bg-[var(--color-surface-tint)]/60 sm:px-7 sm:py-5">
+          <summary className="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left text-base font-bold text-[var(--color-primary)] transition-colors hover:bg-[var(--color-surface-tint)]/60 sm:px-7 sm:py-5">
             <span className="flex items-start gap-3">
-              <span className="font-num mt-0.5 text-sm font-bold text-[var(--color-contrast-cta)]">
+              <span className="font-num mt-0.5 shrink-0 text-sm font-bold text-[var(--color-contrast-cta)]">
                 Q
               </span>
               <span className="leading-snug">{item.question}</span>

@@ -2,7 +2,16 @@ import fs from "node:fs";
 import path from "node:path";
 import YAML from "yaml";
 
-export const BASE_PATH = "/seo-hp-demo" as const;
+const rawBasePath = (process.env.NEXT_PUBLIC_BASE_PATH ?? "").trim().replace(/\/$/, "");
+export const BASE_PATH = rawBasePath
+  ? rawBasePath.startsWith("/")
+    ? rawBasePath
+    : `/${rawBasePath}`
+  : "";
+
+export function isProductionMode(): boolean {
+  return (process.env.SITE_MODE ?? "demo").trim().toLowerCase() === "production";
+}
 
 export interface CtaLink {
   readonly label: string;
@@ -18,9 +27,9 @@ export interface SeoMeta {
 
 export interface CareerItem {
   readonly period: string;
-  readonly company: string;
+  readonly organization: string;
   readonly role: string;
-  readonly work: string;
+  readonly summary: string;
 }
 
 export interface CompanyValueItem {
@@ -32,28 +41,30 @@ export interface CompanyValueItem {
 export interface CompanyProfile {
   readonly brand_name: string;
   readonly legal_name: string;
-  readonly legal_name_kana: string;
+  readonly legal_name_kana?: string;
   readonly site_url: string;
   readonly logo_asset: string;
   readonly established: string;
+  readonly founding_year?: string;
   readonly headquarters: {
     readonly postal_code: string;
     readonly prefecture: string;
     readonly address_display: string;
-    readonly access_note: string;
+    readonly access_note?: string;
   };
   readonly representative: {
     readonly title: string;
     readonly name: string;
-    readonly english_name: string;
-    readonly photo_asset: string;
-    readonly video_url: string;
+    readonly english_name?: string;
+    readonly photo_asset?: string;
+    readonly photo_treatment?: "editorial_mono" | "natural";
+    readonly video_url?: string;
     readonly message_summary: string;
-    readonly career: readonly CareerItem[];
+    readonly career?: readonly CareerItem[];
   };
   readonly values: readonly CompanyValueItem[];
   readonly about_section: {
-    readonly eyebrow: string;
+    readonly eyebrow?: string;
     readonly heading: string;
     readonly paragraphs: readonly string[];
     readonly cta_label: string;
@@ -67,11 +78,11 @@ export interface CompanyProfile {
 
 export interface BrandTokens {
   readonly theme_mode: "light" | "dark" | "hybrid";
-  readonly brand_archetype_note: string;
+  readonly hero_surface?: "dark" | "light";
+  readonly brand_archetype_note?: string;
   readonly colors: {
     readonly primary: string;
     readonly accent: string;
-    readonly brand_coral: string;
     readonly surface_light: string;
     readonly surface_tint: string;
     readonly surface_dark: string;
@@ -88,8 +99,8 @@ export interface BrandTokens {
     readonly base_sp_px: number;
     readonly h1_pc_px: number;
     readonly h1_sp_px: number;
-    readonly h2_pc_px: number;
-    readonly h2_sp_px: number;
+    readonly h2_pc_px?: number;
+    readonly h2_sp_px?: number;
   };
   readonly spacing_rhythm: {
     readonly section_y_pc_px: number;
@@ -100,15 +111,55 @@ export interface BrandTokens {
   readonly photo_tone: string;
 }
 
+export interface HeroUiMockupSpec {
+  readonly window_title: string;
+  readonly status_badge?: string;
+  readonly headline: string;
+  readonly workflow_steps: readonly {
+    readonly step_label: string;
+    readonly title: string;
+    readonly detail: string;
+    readonly status: "auto" | "review" | "done" | "active";
+  }[];
+  readonly summary_metrics?: readonly {
+    readonly label: string;
+    readonly value: string;
+  }[];
+}
+
+export interface HeroMinimalCardSpec {
+  readonly eyebrow: string;
+  readonly title: string;
+  readonly points: readonly {
+    readonly label: string;
+    readonly value: string;
+  }[];
+}
+
+export interface PaymentOptionSpec {
+  readonly label: string;
+  readonly total_price_text: string;
+  readonly breakdown_text: string;
+  readonly badge?: string;
+  readonly note?: string;
+}
+
+export interface SupportPillarSpec {
+  readonly icon_name: string;
+  readonly title: string;
+  readonly description: string;
+}
+
 export interface ServiceSpec {
-  readonly slug: "ai" | "ai-agent" | "ai-enablement";
+  readonly slug: string;
   readonly url_path: string;
   readonly number: string;
   readonly audience: string;
   readonly name: string;
   readonly short_summary: string;
   readonly icon_name: string;
-  readonly headline: string;
+  readonly hero_asset?: string;
+  readonly hero_alt?: string;
   readonly lead: string;
   readonly pains: readonly string[];
   readonly process_steps: readonly {
@@ -117,20 +168,15 @@ export interface ServiceSpec {
     readonly description: string;
   }[];
   readonly deliverables: readonly string[];
-  readonly deliverable_cards: readonly {
-    readonly title: string;
-    readonly body: string;
-  }[];
   readonly pricing_guide: {
     readonly display_text: string;
-    readonly initial_fee_note: string;
+    readonly initial_fee_note?: string;
     readonly contract_term_note: string;
   };
   readonly fit_companies: readonly string[];
   readonly non_fit_companies: readonly string[];
   readonly related_case_slugs: readonly string[];
-  readonly related_column_slugs: readonly string[];
-  readonly related_solution_slugs: readonly string[];
+  readonly related_column_slugs?: readonly string[];
   readonly seo_meta: SeoMeta;
 }
 
@@ -140,20 +186,29 @@ export interface CaseSpec {
   readonly industry: string;
   readonly client_display: string;
   readonly anonymization_level: "named" | "anonymized_permitted";
-  readonly thumbnail_asset: string;
+  readonly thumbnail_asset?: string;
+  readonly before_state: string;
+  readonly after_state: string;
   readonly challenge: string;
   readonly actions: readonly string[];
   readonly result_summary: string;
   readonly period: string;
-  readonly before_state: string;
-  readonly after_state: string;
-  readonly deliverables: readonly string[];
-  readonly kpis: readonly string[];
+  readonly customer_voice?: string;
   readonly related_service_slugs: readonly string[];
-  readonly solution_url: string;
-  readonly solution_label: string;
-  readonly related_column_slugs: readonly string[];
-  readonly published_at: string;
+  readonly related_column_slugs?: readonly string[];
+  readonly seo_meta: SeoMeta;
+}
+
+export interface ServiceModelSpec {
+  readonly slug: string;
+  readonly title: string;
+  readonly category: string;
+  readonly target_scene: string;
+  readonly typical_challenge: string;
+  readonly workflow_steps: readonly string[];
+  readonly expected_scope: string;
+  readonly deliverables: readonly string[];
+  readonly related_service_slugs?: readonly string[];
   readonly seo_meta: SeoMeta;
 }
 
@@ -225,13 +280,11 @@ export interface ColumnArticleSpec {
   readonly reading_minutes: number;
   readonly target_keyword: string;
   readonly related_service_slugs: readonly string[];
-  readonly related_case_slug: string;
-  readonly related_solution_url: string;
-  readonly related_solution_label: string;
+  readonly related_case_slug?: string;
   readonly lead: string;
   readonly summary_points: readonly string[];
   readonly sections: readonly ColumnSectionSpec[];
-  readonly faqs: readonly { readonly question: string; readonly answer: string }[];
+  readonly faqs?: readonly { readonly question: string; readonly answer: string }[];
   readonly seo_meta: SeoMeta;
 }
 
@@ -249,6 +302,15 @@ export interface QuizQuestionSpec {
   readonly question: string;
   readonly options: readonly string[];
   readonly correct_answer: string;
+  readonly verification_hint: string;
+}
+
+export interface HashedQuizQuestion {
+  readonly id: string;
+  readonly question: string;
+  readonly options: readonly string[];
+  readonly salt: string;
+  readonly correct_answer_sha256: string;
   readonly verification_hint: string;
 }
 
@@ -307,7 +369,7 @@ export interface SiteSpec {
     readonly logo_top_tagline: string;
     readonly nav_items: readonly { readonly label: string; readonly url: string }[];
     readonly primary_cta: CtaLink;
-    readonly secondary_cta: CtaLink;
+    readonly secondary_cta?: CtaLink;
     readonly exclude_noise: {
       readonly hide_search: boolean;
       readonly hide_rss: boolean;
@@ -316,6 +378,7 @@ export interface SiteSpec {
   readonly hero_fv: {
     readonly target_label: string;
     readonly headline: string;
+    readonly headline_lines?: readonly string[];
     readonly subcopy: string;
     readonly proof_badges: readonly {
       readonly label: string;
@@ -323,9 +386,12 @@ export interface SiteSpec {
       readonly note?: string;
     }[];
     readonly visual: {
-      readonly type: string;
-      readonly asset_path: string;
-      readonly alt: string;
+      readonly mode: "ui_mockup" | "photo" | "minimal_card";
+      readonly type?: string;
+      readonly asset_path?: string;
+      readonly alt?: string;
+      readonly ui_mockup?: HeroUiMockupSpec;
+      readonly minimal_card?: HeroMinimalCardSpec;
     };
     readonly primary_cta: CtaLink;
     readonly secondary_cta: CtaLink;
@@ -345,8 +411,9 @@ export interface SiteSpec {
   readonly security_governance: SecurityGovernanceSpec;
   readonly consultation_takeaways: ConsultationTakeawaysSpec;
   readonly metrics_before_after: {
+    readonly eyebrow?: string;
     readonly section_heading: string;
-    readonly footnote: string;
+    readonly footnote?: string;
     readonly company_metrics_4up: readonly {
       readonly label: string;
       readonly value: string;
@@ -359,7 +426,7 @@ export interface SiteSpec {
       readonly period_and_action: string;
       readonly after_label: string;
       readonly after_value: string;
-      readonly highlight_tag: string;
+      readonly highlight_tag?: string;
       readonly case_slug: string;
     }[];
   };
@@ -370,36 +437,30 @@ export interface SiteSpec {
     readonly monthly_fee: string;
     readonly monthly_tax_note: string;
     readonly initial_fee: string;
-    readonly initial_fee_exemption: string;
+    readonly initial_fee_note?: string;
     readonly payment_note: string;
     readonly summary_line: string;
-    readonly additional_note: string;
-  };
-  readonly top_process_grid: {
-    readonly heading: string;
-    readonly lead: string;
-    readonly steps: readonly {
-      readonly number: string;
-      readonly icon_name: string;
-      readonly title: string;
-      readonly description: string;
-    }[];
+    readonly additional_note?: string;
+    readonly payment_options?: readonly PaymentOptionSpec[];
   };
   readonly services: readonly ServiceSpec[];
   readonly reasons: {
+    readonly eyebrow?: string;
     readonly heading: string;
     readonly digest_lead: string;
+    readonly support_pillars?: readonly SupportPillarSpec[];
+    readonly support_note?: string;
     readonly zigzag_items: readonly {
       readonly number: string;
       readonly title: string;
       readonly lead: string;
       readonly body: string;
-      readonly visual_asset: string;
-      readonly visual_alt: string;
+      readonly visual_asset?: string;
+      readonly visual_alt?: string;
     }[];
     readonly comparison_table: {
       readonly title: string;
-      readonly subtitle?: string;
+      readonly subtitle: string;
       readonly columns: readonly string[];
       readonly rows: readonly {
         readonly axis: string;
@@ -410,6 +471,7 @@ export interface SiteSpec {
     readonly promises_cannot_do: readonly string[];
   };
   readonly cases: readonly CaseSpec[];
+  readonly service_models?: readonly ServiceModelSpec[];
   readonly flow: {
     readonly heading: string;
     readonly steps: readonly {
@@ -453,6 +515,7 @@ export interface SiteSpec {
       readonly enabled: boolean;
       readonly url: string;
       readonly lead: string;
+      readonly document_asset_url?: string;
       readonly items: readonly {
         readonly slug: string;
         readonly title: string;
@@ -463,8 +526,17 @@ export interface SiteSpec {
       }[];
     };
   };
+  readonly cta_band: {
+    readonly badge: string;
+    readonly default_heading: string;
+    readonly default_body: string;
+    readonly final_heading: string;
+    readonly final_body: string;
+    readonly reassurance_note: string;
+  };
   readonly seo_aio: {
     readonly canonical_base_url: string;
+    readonly og_image?: string;
     readonly top_seo_meta: SeoMeta;
     readonly jsonld_types_enabled: readonly string[];
     readonly target_keyword_map: readonly {
@@ -474,12 +546,12 @@ export interface SiteSpec {
     }[];
   };
   readonly pages_meta: {
-    readonly services: SeoMeta;
-    readonly why_wah: SeoMeta;
-    readonly cases: SeoMeta;
+    readonly service: SeoMeta;
+    readonly reason: SeoMeta;
+    readonly case_index: SeoMeta;
     readonly column: SeoMeta;
-    readonly document: SeoMeta;
-    readonly about: SeoMeta;
+    readonly download: SeoMeta;
+    readonly company: SeoMeta;
     readonly contact: SeoMeta;
     readonly contact_sales: SeoMeta;
     readonly privacy: SeoMeta;
@@ -524,44 +596,37 @@ export function canonicalUrl(urlPath: string): string {
   const base = getSiteSpec().seo_aio.canonical_base_url.replace(/\/$/, "");
   const normalized = urlPath.startsWith("/") ? urlPath : `/${urlPath}`;
   if (normalized === "/") {
-    return `${base}/`;
+    return `${base}${BASE_PATH}/`;
   }
   if (/\.[a-z0-9]+$/i.test(normalized)) {
-    return `${base}${normalized}`;
+    return `${base}${BASE_PATH}${normalized}`;
   }
-  return `${base}${normalized.endsWith("/") ? normalized : `${normalized}/`}`;
+  const withTrailing = normalized.endsWith("/") ? normalized : `${normalized}/`;
+  return `${base}${BASE_PATH}${withTrailing}`;
 }
 
-export function getServiceBySlug(slug: ServiceSpec["slug"]): ServiceSpec {
-  const found = getSiteSpec().services.find((s) => s.slug === slug);
-  if (!found) {
-    throw new Error(`Service not found in site-spec.yaml: ${slug}`);
-  }
-  return found;
+export function getServiceBySlug(slug: string): ServiceSpec | undefined {
+  return getSiteSpec().services.find((s) => s.slug === slug);
 }
 
 export function getCaseBySlug(slug: string): CaseSpec | undefined {
   return getSiteSpec().cases.find((c) => c.slug === slug);
 }
 
+export function getServiceModelBySlug(slug: string): ServiceModelSpec | undefined {
+  return (getSiteSpec().service_models ?? []).find((m) => m.slug === slug);
+}
+
 export function getArticleBySlug(slug: string): ColumnArticleSpec | undefined {
   return getSiteSpec().column_config.articles_meta.find((a) => a.slug === slug);
 }
 
-export function getIndustryLpBySlug(slug: string): IndustryLpSpec {
-  const found = getSiteSpec().industry_lps.find((lp) => lp.slug === slug);
-  if (!found) {
-    throw new Error(`Industry LP not found in site-spec.yaml: ${slug}`);
-  }
-  return found;
+export function getIndustryLpBySlug(slug: string): IndustryLpSpec | undefined {
+  return getSiteSpec().industry_lps.find((lp) => lp.slug === slug);
 }
 
-export function getAreaLpBySlug(slug: string): AreaLpSpec {
-  const found = getSiteSpec().area_lps.find((lp) => lp.slug === slug);
-  if (!found) {
-    throw new Error(`Area LP not found in site-spec.yaml: ${slug}`);
-  }
-  return found;
+export function getAreaLpBySlug(slug: string): AreaLpSpec | undefined {
+  return getSiteSpec().area_lps.find((lp) => lp.slug === slug);
 }
 
 export function getFaqsForPage(pageKey: string): readonly FaqSpec[] {
@@ -573,7 +638,6 @@ export function getBrandTokenCssText(): string {
   return `:root {
   --color-primary: ${colors.primary};
   --color-accent: ${colors.accent};
-  --color-brand-coral: ${colors.brand_coral};
   --color-surface-light: ${colors.surface_light};
   --color-surface-tint: ${colors.surface_tint};
   --color-surface-dark: ${colors.surface_dark};
