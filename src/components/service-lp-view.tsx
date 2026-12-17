@@ -265,7 +265,7 @@ export function ServiceLpView({ service }: ServiceLpViewProps) {
                 テーマ別支援
               </p>
               <p className="mt-1 text-base font-bold text-[#121213]">
-                法人営業チームのAI活用支援・商談準備効率化
+                法人営業部門向けAI業務実装・商談準備自動化
               </p>
             </Link>
             <Link
@@ -274,7 +274,7 @@ export function ServiceLpView({ service }: ServiceLpViewProps) {
             >
               <p className="text-xs font-bold text-[#0d7596]">エリア別支援</p>
               <p className="mt-1 text-base font-bold text-[#121213]">
-                東京・首都圏の法人向けAI活用支援（対面相談対応）
+                東京・首都圏の中堅・中小企業向け法人AI業務実装支援
               </p>
             </Link>
           </div>

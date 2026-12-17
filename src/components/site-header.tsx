@@ -32,13 +32,13 @@ export function SiteHeader({
 
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--color-border-subtle)] bg-white/95 backdrop-blur-md">
-      <div className="container-main flex min-h-[72px] items-center justify-between gap-4 py-2.5">
+      <div className="container-main flex min-h-[72px] items-center justify-between gap-2.5 py-2.5 sm:gap-4">
         <Link
           href="/"
-          className="group flex flex-col items-start gap-0.5 focus-visible:outline-2"
+          className="group flex min-w-0 flex-col items-start gap-0.5 focus-visible:outline-2"
           aria-label={`${brandName} トップページへ`}
         >
-          <span className="text-[11px] font-medium leading-none tracking-wide text-[var(--color-text-muted)]">
+          <span className="truncate max-w-full text-[10px] font-medium leading-tight tracking-tight text-[var(--color-text-muted)] sm:text-[11px] sm:leading-none sm:tracking-wide">
             {tagline}
           </span>
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -92,10 +92,10 @@ export function SiteHeader({
               </Link>
             </div>
 
-            <div className="flex items-center gap-2 lg:hidden">
+            <div className="flex shrink-0 items-center gap-2 lg:hidden">
               <Link
                 href={primaryCta.url}
-                className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-[var(--color-contrast-cta)] px-4 text-xs font-bold text-white"
+                className="inline-flex min-h-[44px] shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-[var(--color-contrast-cta)] px-3.5 text-xs font-bold text-white"
               >
                 {primaryCta.label}
               </Link>
