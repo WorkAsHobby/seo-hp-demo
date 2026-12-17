@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+:root {
+  --color-bg: #f6f8fb;
+  --color-bg-white: #ffffff;
+  --color-text: #102132;
+  --color-text-muted: #4b5d70;
+  --color-border: #d8e1eb;
+  --color-accent: #0f4c6c;
+  --font-heading: var(--font-outfit), "Noto Sans JP", sans-serif;
+  --font-body: var(--font-noto-sans-jp), sans-serif;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-feature-settings: "palt";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+img {
+  transition: opacity 0.3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+input,
+select,
+textarea {
+  color-scheme: light;
+}
