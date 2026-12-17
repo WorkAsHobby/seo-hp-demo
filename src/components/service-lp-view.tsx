@@ -2,10 +2,12 @@ import Link from "next/link";
 import { ArrowRight, Check, FileText } from "lucide-react";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ComparisonTable } from "@/components/comparison-table";
+import { ConsultationTakeawaysStrip } from "@/components/consultation-takeaways-strip";
 import { CtaBand } from "@/components/cta-band";
 import { FaqAccordion } from "@/components/faq-accordion";
 import { PricingCard } from "@/components/pricing-card";
 import { PromisesGrid } from "@/components/promises-grid";
+import { SecurityGovernanceSection } from "@/components/security-governance-section";
 import { SiteShell } from "@/components/site-shell";
 import {
   breadcrumbJsonLd,
@@ -223,12 +225,14 @@ export function ServiceLpView({ service }: ServiceLpViewProps) {
           />
 
           {service.slug === "ai" ? <ComparisonTable /> : null}
+          <SecurityGovernanceSection embedded />
         </div>
       </section>
 
-      {/* Related Cases, Solutions & FAQs (#FFFFFF) */}
+      {/* Related Cases, Solutions, Takeaways & FAQs (#FFFFFF) */}
       <section className="section-pad bg-white">
         <div className="container-main space-y-14">
+          <ConsultationTakeawaysStrip />
           {relatedCases.length > 0 ? (
             <div>
               <h2 className="text-2xl font-bold tracking-tight text-[#121213]">

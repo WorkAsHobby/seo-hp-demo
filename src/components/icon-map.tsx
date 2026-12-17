@@ -4,13 +4,16 @@ import {
   ClipboardList,
   Compass,
   Cpu,
+  FileCheck2,
   FolderKanban,
   GraduationCap,
   Layers,
+  Lock,
   RefreshCw,
   ShieldCheck,
   Target,
   TrendingUp,
+  UserCheck,
   Users,
   Workflow,
   Wrench,
@@ -45,6 +48,12 @@ export function SpecIcon({ name, className = "h-5 w-5" }: IconMapProps) {
       return <Target className={className} aria-hidden="true" />;
     case "shield-check":
       return <ShieldCheck className={className} aria-hidden="true" />;
+    case "lock":
+      return <Lock className={className} aria-hidden="true" />;
+    case "user-check":
+      return <UserCheck className={className} aria-hidden="true" />;
+    case "file-check":
+      return <FileCheck2 className={className} aria-hidden="true" />;
     case "wrench":
       return <Wrench className={className} aria-hidden="true" />;
     case "refresh-cw":

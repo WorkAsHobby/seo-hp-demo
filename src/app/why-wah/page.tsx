@@ -5,7 +5,9 @@ import { ComparisonTable } from "@/components/comparison-table";
 import { CtaBand } from "@/components/cta-band";
 import { FaqAccordion } from "@/components/faq-accordion";
 import { PromisesGrid } from "@/components/promises-grid";
+import { SecurityGovernanceSection } from "@/components/security-governance-section";
 import { SiteShell } from "@/components/site-shell";
+import { SwitchingScenarios } from "@/components/switching-scenarios";
 import {
   breadcrumbJsonLd,
   faqPageJsonLd,
@@ -45,12 +47,28 @@ export default function WhyWahPage() {
             {spec.pages_meta.why_wah.h1}
           </h1>
           <p className="mt-4 text-[15px] leading-[1.85] text-[var(--color-text-muted)] md:text-base">
-            {spec.reasons.digest_lead}
+            {spec.competitive_positioning.positioning_summary}
           </p>
         </div>
       </section>
 
+      {/* Market 4-Archetype Comparison Table & Promises (#F5F6F8) */}
       <section className="section-pad bg-[var(--color-surface-tint)]">
+        <div className="container-main space-y-12">
+          <ComparisonTable />
+          <PromisesGrid
+            canDoItems={spec.reasons.promises_can_do}
+            cannotDoItems={spec.reasons.promises_cannot_do}
+          />
+        </div>
+      </section>
+
+      {/* Switching Scenarios (#FFFFFF) & Security Governance (#F5F6F8) */}
+      <SwitchingScenarios surface="light" />
+      <SecurityGovernanceSection surface="tint" />
+
+      {/* 3 Reasons Zigzag (#FFFFFF) */}
+      <section className="section-pad bg-white">
         <div className="container-main space-y-14 md:space-y-20">
           {spec.reasons.zigzag_items.map((item, idx) => {
             const reversed = idx % 2 === 1;
@@ -78,7 +96,7 @@ export default function WhyWahPage() {
                 <div
                   className={`lg:col-span-6 ${reversed ? "lg:order-1" : "lg:order-2"}`}
                 >
-                  <div className="overflow-hidden rounded-2xl border border-[var(--color-border-subtle)] bg-white">
+                  <div className="overflow-hidden rounded-2xl border border-[var(--color-border-subtle)] bg-[var(--color-surface-tint)]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={assetUrl(item.visual_asset)}
@@ -92,16 +110,6 @@ export default function WhyWahPage() {
               </div>
             );
           })}
-        </div>
-      </section>
-
-      <section className="section-pad bg-white">
-        <div className="container-main space-y-12">
-          <ComparisonTable />
-          <PromisesGrid
-            canDoItems={spec.reasons.promises_can_do}
-            cannotDoItems={spec.reasons.promises_cannot_do}
-          />
         </div>
       </section>
 

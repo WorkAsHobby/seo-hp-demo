@@ -1,6 +1,6 @@
 import { getSiteSpec } from "@/lib/site-spec";
 
-function renderMarker(text: string, isWah: boolean) {
+function renderMarker(text: string, isWah: boolean, compact = false) {
   const first = text.slice(0, 1);
   const rest = text.slice(1).trim();
   if (first === "◎" || first === "○" || first === "△") {
@@ -10,22 +10,42 @@ function renderMarker(text: string, isWah: boolean) {
         ? "bg-[#E2E6EC] text-[#121213]"
         : "bg-[#F0F1F4] text-[#595D66]";
     return (
-      <div className="flex items-start gap-2.5">
+      <div className={`flex items-start ${compact ? "gap-2" : "gap-2.5"}`}>
         <span
-          className={`mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${markerClass}`}
+          className={`mt-0.5 inline-flex shrink-0 items-center justify-center rounded-full font-bold ${
+            compact ? "h-5 w-5 text-[11px]" : "h-6 w-6 text-xs"
+          } ${markerClass}`}
         >
           {first}
         </span>
-        <span className="text-[13px] leading-relaxed">{rest}</span>
+        <span className={compact ? "text-xs leading-[1.65]" : "text-[13px] leading-relaxed"}>
+          {rest}
+        </span>
       </div>
     );
   }
-  return <span className="text-[13px] leading-relaxed">{text}</span>;
+  return (
+    <span className={compact ? "text-xs leading-[1.65]" : "text-[13px] leading-relaxed"}>
+      {text}
+    </span>
+  );
 }
 
 export function ComparisonTable() {
   const { comparison_table } = getSiteSpec().reasons;
   const competitorHeaders = comparison_table.columns.slice(1);
+  const isFiveOrMoreTargets = competitorHeaders.length >= 5;
+
+  function columnWidthClass(idx: number) {
+    if (isFiveOrMoreTargets) {
+      if (idx === 0) return "w-[13.5%]";
+      if (idx === 1) return "w-[20.5%]";
+      return "w-[16.5%]";
+    }
+    if (idx === 0) return "w-[17%]";
+    if (idx === 1) return "w-[26%]";
+    return "w-[19%]";
+  }
 
   return (
     <div>
@@ -38,8 +58,8 @@ export function ComparisonTable() {
         </p>
       ) : null}
 
-      {/* SP (390px) Dedicated Comparison Cards — Zero horizontal scroll */}
-      <div className="mt-6 space-y-4 md:hidden" data-testid="sp-comparison-cards">
+      {/* SP (390px) & Tablet (<1024px) Dedicated Comparison Cards — Zero horizontal scroll */}
+      <div className="mt-6 space-y-4 lg:hidden" data-testid="sp-comparison-cards">
         {comparison_table.rows.map((row) => (
           <article
             key={row.axis}
@@ -90,9 +110,9 @@ export function ComparisonTable() {
         ))}
       </div>
 
-      {/* PC Table (md and up) */}
-      <div className="mt-6 hidden overflow-hidden rounded-2xl border border-[var(--color-border-subtle)] bg-white md:block">
-        <table className="w-full border-collapse text-left">
+      {/* PC Table (lg / 1024px and up, optimized for 1440px 5-target grid) */}
+      <div className="mt-6 hidden overflow-hidden rounded-2xl border border-[var(--color-border-subtle)] bg-white shadow-[0_6px_24px_rgba(18,18,19,0.04)] lg:block">
+        <table className="w-full table-fixed border-collapse text-left">
           <thead>
             <tr>
               {comparison_table.columns.map((col, idx) => {
@@ -101,15 +121,26 @@ export function ComparisonTable() {
                   <th
                     key={col}
                     scope="col"
-                    className={`px-5 py-4 text-sm font-bold tracking-wide ${
+                    className={`align-bottom font-bold leading-snug tracking-normal [word-break:auto-phrase] ${columnWidthClass(idx)} ${
+                      isFiveOrMoreTargets ? "px-3 py-3.5 text-[12.5px]" : "px-5 py-4 text-sm"
+                    } ${
                       idx === 0
-                        ? "w-[17%] border-b border-[var(--color-border-subtle)] bg-[var(--color-surface-tint)] text-[#121213]"
+                        ? "border-b border-[var(--color-border-subtle)] bg-[var(--color-surface-tint)] text-[#121213]"
                         : isWah
-                          ? "w-[26%] border-b border-[#121213] bg-[#121213] text-white"
-                          : "w-[19%] border-b border-[var(--color-border-subtle)] bg-[var(--color-surface-tint)] text-[var(--color-text-muted)]"
+                          ? "border-b border-[#121213] bg-[#121213] text-white"
+                          : "border-b border-l border-[var(--color-border-subtle)] bg-[var(--color-surface-tint)] text-[var(--color-text-muted)]"
                     }`}
                   >
-                    {col}
+                    {isWah ? (
+                      <div className="flex flex-col gap-1">
+                        <span className="inline-block w-fit rounded-full bg-[var(--color-contrast-cta)] px-2 py-0.5 text-[10px] font-bold text-white">
+                          当社
+                        </span>
+                        <span>{col}</span>
+                      </div>
+                    ) : (
+                      col
+                    )}
                   </th>
                 );
               })}
@@ -120,7 +151,9 @@ export function ComparisonTable() {
               <tr key={row.axis}>
                 <th
                   scope="row"
-                  className="bg-[var(--color-surface-tint)]/60 px-5 py-4 align-top text-sm font-bold text-[#121213]"
+                  className={`bg-[var(--color-surface-tint)]/60 align-top font-bold leading-snug text-[#121213] [word-break:auto-phrase] ${
+                    isFiveOrMoreTargets ? "px-3 py-4 text-[12.5px]" : "px-5 py-4 text-sm"
+                  }`}
                 >
                   {row.axis}
                 </th>
@@ -129,13 +162,15 @@ export function ComparisonTable() {
                   return (
                     <td
                       key={`${row.axis}-${idx}`}
-                      className={`px-5 py-4 align-top ${
+                      className={`align-top ${
+                        isFiveOrMoreTargets ? "px-3 py-4" : "px-5 py-4"
+                      } ${
                         isWah
-                          ? "bg-[#FFF7F2] font-medium text-[#121213]"
-                          : "bg-white text-[var(--color-text-muted)]"
+                          ? "border-x border-[var(--color-contrast-cta)]/25 bg-[#FFF7F2] font-medium text-[#121213]"
+                          : "border-l border-[var(--color-border-subtle)]/70 bg-white text-[var(--color-text-muted)]"
                       }`}
                     >
-                      {renderMarker(val, isWah)}
+                      {renderMarker(val, isWah, isFiveOrMoreTargets)}
                     </td>
                   );
                 })}

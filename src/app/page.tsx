@@ -9,11 +9,14 @@ import {
   FileText,
   MapPin,
 } from "lucide-react";
+import { ConsultationTakeawaysStrip } from "@/components/consultation-takeaways-strip";
 import { CtaBand } from "@/components/cta-band";
 import { FaqAccordion } from "@/components/faq-accordion";
 import { SpecIcon } from "@/components/icon-map";
 import { PricingCard } from "@/components/pricing-card";
+import { SecurityGovernanceSection } from "@/components/security-governance-section";
 import { SiteShell } from "@/components/site-shell";
+import { SwitchingScenarios } from "@/components/switching-scenarios";
 import {
   faqPageJsonLd,
   organizationJsonLd,
@@ -403,17 +406,17 @@ export default function HomePage() {
           <div className="mt-12 flex flex-col items-start justify-between gap-4 rounded-2xl border border-[var(--color-border-subtle)] bg-[var(--color-surface-tint)] p-6 sm:flex-row sm:items-center sm:p-7">
             <div>
               <p className="text-base font-bold text-[#121213]">
-                ツールベンダー・研修会社・大手コンサルとの違いを4項目で比較
+                {spec.reasons.comparison_table.title}（全{spec.reasons.comparison_table.rows.length}軸）
               </p>
               <p className="mt-1 text-sm text-[var(--color-text-muted)]">
-                支援のゴール・業務理解・定着引継ぎ・料金透明性の比較表に加え、お約束できること／できないことも公開しています。
+                誰が手を動かすか・費用・既存ツール活用・安全設計・残る資産の5軸比較表に加え、お約束できること／できないことも公開しています。
               </p>
             </div>
             <Link
               href="/why-wah/"
               className="btn-cta-secondary w-full shrink-0 sm:w-auto"
             >
-              <span>他社比較とお約束を見る</span>
+              <span>市場4類型比較とお約束を見る</span>
               <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
             </Link>
           </div>
@@ -480,6 +483,10 @@ export default function HomePage() {
 
       {/* S7: Mid-Page Full-Width Dark CTA Band (#121213 DARK) */}
       <CtaBand />
+
+      {/* S7.5: Switching Scenarios (#FFFFFF) & Security Governance (#F5F6F8) */}
+      <SwitchingScenarios surface="light" />
+      <SecurityGovernanceSection surface="tint" />
 
       {/* S8: Case Studies & Industry/Area Solutions (#FFFFFF) */}
       <section className="section-pad bg-[var(--color-surface-light)]">
@@ -630,6 +637,8 @@ export default function HomePage() {
               ))}
             </div>
           </div>
+
+          <ConsultationTakeawaysStrip />
 
           <PricingCard id="pricing" />
 

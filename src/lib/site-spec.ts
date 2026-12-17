@@ -252,10 +252,57 @@ export interface QuizQuestionSpec {
   readonly verification_hint: string;
 }
 
+export interface CompetitivePositioningSpec {
+  readonly positioning_summary: string;
+  readonly avoided_cliche_phrases: readonly string[];
+  readonly market_archetypes: readonly {
+    readonly name: string;
+    readonly typical_model: string;
+    readonly buyer_tradeoff: string;
+  }[];
+}
+
+export interface SwitchingScenariosSpec {
+  readonly eyebrow?: string;
+  readonly heading: string;
+  readonly lead: string;
+  readonly items: readonly {
+    readonly number: string;
+    readonly trigger_title: string;
+    readonly market_friction: string;
+    readonly our_solution: string;
+    readonly related_url?: string;
+  }[];
+}
+
+export interface SecurityGovernanceSpec {
+  readonly eyebrow?: string;
+  readonly heading: string;
+  readonly lead: string;
+  readonly items: readonly {
+    readonly title: string;
+    readonly description: string;
+    readonly icon_name: string;
+  }[];
+  readonly boundary_note: string;
+}
+
+export interface ConsultationTakeawaysSpec {
+  readonly heading: string;
+  readonly lead: string;
+  readonly duration_label: string;
+  readonly items: readonly {
+    readonly number: string;
+    readonly title: string;
+    readonly description: string;
+  }[];
+}
+
 export interface SiteSpec {
   readonly schema_version: string;
   readonly company_profile: CompanyProfile;
   readonly brand_tokens: BrandTokens;
+  readonly competitive_positioning: CompetitivePositioningSpec;
   readonly header: {
     readonly logo_top_tagline: string;
     readonly nav_items: readonly { readonly label: string; readonly url: string }[];
@@ -294,6 +341,9 @@ export interface SiteSpec {
       readonly icon_name: string;
     }[];
   };
+  readonly switching_scenarios: SwitchingScenariosSpec;
+  readonly security_governance: SecurityGovernanceSpec;
+  readonly consultation_takeaways: ConsultationTakeawaysSpec;
   readonly metrics_before_after: {
     readonly section_heading: string;
     readonly footnote: string;

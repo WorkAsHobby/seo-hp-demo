@@ -1,3 +1,4 @@
+import { ConsultationTakeawaysStrip } from "@/components/consultation-takeaways-strip";
 import { CustomerContactForm } from "@/components/customer-contact-form";
 import { SiteShell } from "@/components/site-shell";
 import { breadcrumbJsonLd, organizationJsonLd } from "@/lib/json-ld";
@@ -47,6 +48,10 @@ export default function ContactPage() {
             repName={rep.name}
             responseSla={formCfg.response_sla}
           />
+
+          <div className="mt-8">
+            <ConsultationTakeawaysStrip variant="compact" />
+          </div>
         </div>
       </section>
     </SiteShell>
