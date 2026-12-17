@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="バックオフィスの集計・転記・月次報告標準化モデル図">
+  <defs>
+    <linearGradient id="wahRule2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#33B6DE"/>
+      <stop offset="100%" stop-color="#EB805E"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="#F5F6F8"/>
+  <rect x="24" y="24" width="592" height="352" rx="16" fill="#FFFFFF" stroke="#E2E4E9" stroke-width="1.5"/>
+  <rect x="24" y="24" width="592" height="4" rx="2" fill="url(#wahRule2)"/>
+
+  <rect x="46" y="48" width="142" height="26" rx="13" fill="#121213"/>
+  <text x="117" y="65" text-anchor="middle" font-family="'Hiragino Sans','Noto Sans JP',sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">事業運営・管理部門モデル</text>
+
+  <text x="46" y="108" font-family="'Hiragino Sans','Noto Sans JP',sans-serif" font-size="20" font-weight="700" fill="#121213">集計・転記・月次報告の標準化と照合設計</text>
+  <text x="46" y="132" font-family="'Hiragino Sans','Noto Sans JP',sans-serif" font-size="12" fill="#595D66">元データの整形ルールと数値照合ゲートを組み込み、複数名で回る定型報告へ移行</text>
+
+  <!-- Before Box -->
+  <rect x="46" y="158" width="244" height="122" rx="12" fill="#F5F6F8" stroke="#E2E4E9"/>
+  <text x="64" y="182" font-family="'Outfit',sans-serif" font-size="11" font-weight="700" fill="#595D66">BEFORE｜属人的な手作業</text>
+  <text x="64" y="208" font-family="'Hiragino Sans','Noto Sans JP',sans-serif" font-size="14" font-weight="700" fill="#121213">複数ファイルの転記と手戻り</text>
+  <text x="64" y="234" font-family="'Hiragino Sans','Noto Sans JP',sans-serif" font-size="12" fill="#595D66">・書式ゆれによる集計ミス</text>
+  <text x="64" y="256" font-family="'Hiragino Sans','Noto Sans JP',sans-serif" font-size="12" fill="#595D66">・特定担当者への依存と確認待ち</text>
+
+  <!-- Arrow -->
+  <circle cx="320" cy="219" r="18" fill="#121213"/>
+  <path d="M313 219 L327 219 M322 213 L328 219 L322 225" stroke="#EB805E" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- After Box -->
+  <rect x="350" y="158" width="244" height="122" rx="12" fill="#FFF7F2" stroke="#D85A34" stroke-width="1.5"/>
+  <text x="368" y="182" font-family="'Outfit',sans-serif" font-size="11" font-weight="700" fill="#D85A34">AFTER｜標準フロー＋照合ゲート</text>
+  <text x="368" y="208" font-family="'Hiragino Sans','Noto Sans JP',sans-serif" font-size="14" font-weight="700" fill="#121213">複数名で回る定型報告体制</text>
+  <text x="368" y="234" font-family="'Hiragino Sans','Noto Sans JP',sans-serif" font-size="12" fill="#121213">・AI下書き＋数値照合チェック</text>
+  <text x="368" y="256" font-family="'Hiragino Sans','Noto Sans JP',sans-serif" font-size="12" fill="#121213">・機密マスキング・引継ぎ手順書</text>
+
+  <!-- Bottom KPI Bar -->
+  <rect x="46" y="302" width="548" height="48" rx="10" fill="#121213"/>
+  <text x="64" y="331" font-family="'Hiragino Sans','Noto Sans JP',sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">確認指標：準備〜承認完了までの総工数 ／ 差戻し件数 ／ 複数名での運用可否</text>
+</svg>

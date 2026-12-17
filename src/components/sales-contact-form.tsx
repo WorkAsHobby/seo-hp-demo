@@ -56,7 +56,10 @@ export function SalesContactForm({
 
   if (submitted) {
     return (
-      <div className="rounded-2xl border border-[var(--color-border-subtle)] bg-white p-7 sm:p-9">
+      <div
+        className="rounded-2xl border border-[var(--color-border-subtle)] bg-white p-7 sm:p-9"
+        data-testid="sales-form-confirmed"
+      >
         <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#FFF2EC] text-[var(--color-contrast-cta)]">
           <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
         </div>
@@ -64,7 +67,7 @@ export function SalesContactForm({
           確認設問を通過し、入力内容を確認しました
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-[var(--color-text-muted)]">
-          現在デモ環境のため実際の送信は行われません。本番環境では顧客リードとは分離された専用通知経路へ振り分けられます。
+          現在プレビュー確認モードのため外部への実送信は行われません。本番環境では顧客リードとは分離された専用通知経路へ振り分けられます。
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <button
@@ -97,25 +100,25 @@ export function SalesContactForm({
           <span>事前確認設問（全問正解で送信確認へ進めます）</span>
         </div>
         <p className="mt-1.5 text-xs leading-relaxed text-[var(--color-text-muted)]">
-          一斉自動送信を防ぎ、当社の事業内容をご確認いただいたうえでの協業・取材・ご提案を確実に拝見するため、以下の設問へのご回答をお願いしています。
+          一斉自動送信を防ぎ、当社のサービスページ（/ai/）・選ばれる理由ページ（/why-wah/）をご確認いただいたうえでの協業・取材・ご提案を確実に拝見するため、以下の設問へご回答ください。
         </p>
 
         <div className="mt-4 space-y-5">
           {quizQuestions.map((q, index) => (
-            <fieldset key={q.id} className="space-y-2">
+            <fieldset key={q.id} className="space-y-2.5">
               <legend className="text-sm font-bold text-[#121213]">
                 確認{index + 1}. {q.question}
               </legend>
-              <div className="grid gap-2 sm:grid-cols-3">
+              <div className="grid gap-2.5 sm:grid-cols-3">
                 {q.options.map((option) => {
                   const checked = answers[q.id] === option;
                   return (
                     <label
                       key={option}
-                      className={`flex min-h-[44px] cursor-pointer items-center gap-2 rounded-lg border px-3.5 py-2 text-sm transition-colors ${
+                      className={`flex min-h-[48px] cursor-pointer items-center gap-2 rounded-lg border px-3.5 py-2.5 text-sm leading-snug transition-colors ${
                         checked
                           ? "border-[#121213] bg-[#121213] font-semibold text-white"
-                          : "border-[var(--color-border-subtle)] bg-white text-[#121213] hover:border-[#121213]/40"
+                          : "border-[var(--color-border-subtle)] bg-white text-[#121213] hover:border-[#121213]/45"
                       }`}
                     >
                       <input

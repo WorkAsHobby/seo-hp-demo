@@ -54,7 +54,7 @@ export function ColumnSidebarForm({
               <span>入力内容を確認しました</span>
             </div>
             <p className="mt-2 text-xs leading-relaxed text-[var(--color-text-muted)]">
-              現在デモ環境のため実際の送信は行われません。ご入力ありがとうございます。
+              現在プレビュー確認モードのため外部への実送信は行われません。ご入力ありがとうございます。
             </p>
             <button
               type="button"

@@ -42,7 +42,7 @@ export function DocumentDownloadForm({
           資料請求の入力を確認しました
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-[var(--color-text-muted)]">
-          現在デモ環境のため実際の送信およびPDF自動配信は行われません。実際の支援範囲・標準料金はサービスページでも全文をご確認いただけます。
+          現在プレビュー確認モードのため外部への実送信およびPDF自動配信は行われません。支援範囲・標準料金はサービスページでも全文をご確認いただけます。
         </p>
         <div className="mt-5 flex flex-col gap-3 sm:flex-row">
           <Link href="/services/" className="btn-cta-primary text-sm">

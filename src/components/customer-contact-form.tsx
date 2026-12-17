@@ -78,7 +78,7 @@ export function CustomerContactForm({
     <div className="grid items-start gap-8 lg:grid-cols-12">
       <div className="rounded-2xl border border-[var(--color-border-subtle)] bg-white p-5 shadow-[0_6px_28px_rgba(18,18,19,0.04)] sm:p-7 lg:col-span-7">
         {submitted ? (
-          <div className="py-6">
+          <div className="py-6" data-testid="customer-form-confirmed">
             <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#FFF2EC] text-[var(--color-contrast-cta)]">
               <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
             </div>
@@ -86,7 +86,7 @@ export function CustomerContactForm({
               ご相談内容の入力を受け付けました
             </h2>
             <p className="mt-2.5 text-sm leading-relaxed text-[var(--color-text-muted)]">
-              現在デモ環境のため実際の送信は行われません。ご入力内容は以下のとおりです。
+              現在プレビュー確認モードのため外部への実送信は行われません。ご入力内容は以下のとおりです。
             </p>
             <dl className="mt-5 divide-y divide-[var(--color-border-subtle)] rounded-xl border border-[var(--color-border-subtle)] bg-[var(--color-surface-tint)]/60 px-4 text-sm">
               {fields.map((field) => (

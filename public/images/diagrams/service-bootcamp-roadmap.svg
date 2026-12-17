@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="個人向け副業支援プログラム3ヶ月実践ロードマップ図">
+  <defs>
+    <linearGradient id="wahRule5" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#33B6DE"/>
+      <stop offset="100%" stop-color="#EB805E"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="#121213"/>
+  <rect x="32" y="32" width="736" height="436" rx="18" fill="#1B1C20" stroke="#2D3038" stroke-width="1.5"/>
+  <rect x="32" y="32" width="736" height="4" rx="2" fill="url(#wahRule5)"/>
+
+  <rect x="68" y="60" width="144" height="28" rx="14" fill="#D85A34"/>
+  <text x="140" y="79" text-anchor="middle" font-family="'Hiragino Sans','Noto Sans JP',sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">3ヶ月 実践プログラム</text>
+
+  <text x="68" y="128" font-family="'Hiragino Sans','Noto Sans JP',sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">実務経験を社外で活かす3ヶ月の進め方</text>
+  <text x="68" y="156" font-family="'Hiragino Sans','Noto Sans JP',sans-serif" font-size="13" fill="#A1A6B2">強みの棚卸しから提供メニュー設計、実際の案件提案・面談フィードバックまで伴走します</text>
+
+  <!-- Month 1 -->
+  <rect x="68" y="192" width="206" height="176" rx="14" fill="#121213" stroke="#343844"/>
+  <text x="90" y="224" font-family="'Outfit',sans-serif" font-size="12" font-weight="700" fill="#33B6DE">MONTH 01</text>
+  <text x="90" y="254" font-family="'Hiragino Sans','Noto Sans JP',sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">強みの棚卸し・言語化</text>
+  <text x="90" y="286" font-family="'Hiragino Sans','Noto Sans JP',sans-serif" font-size="12" fill="#A1A6B2">・これまでの実務実績を整理</text>
+  <text x="90" y="310" font-family="'Hiragino Sans','Noto Sans JP',sans-serif" font-size="12" fill="#A1A6B2">・企業課題との接点を特定</text>
+  <text x="90" y="334" font-family="'Hiragino Sans','Noto Sans JP',sans-serif" font-size="12" fill="#A1A6B2">・市場視点で価値を言語化</text>
+
+  <!-- Month 2 -->
+  <rect x="297" y="192" width="206" height="176" rx="14" fill="#121213" stroke="#343844"/>
+  <text x="319" y="224" font-family="'Outfit',sans-serif" font-size="12" font-weight="700" fill="#EB805E">MONTH 02</text>
+  <text x="319" y="254" font-family="'Hiragino Sans','Noto Sans JP',sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">提供メニュー・提案設計</text>
+  <text x="319" y="286" font-family="'Hiragino Sans','Noto Sans JP',sans-serif" font-size="12" fill="#A1A6B2">・本業と両立する稼働設計</text>
+  <text x="319" y="310" font-family="'Hiragino Sans','Noto Sans JP',sans-serif" font-size="12" fill="#A1A6B2">・支援メニューと価格帯整理</text>
+  <text x="319" y="334" font-family="'Hiragino Sans','Noto Sans JP',sans-serif" font-size="12" fill="#A1A6B2">・企業向け提案資料を作成</text>
+
+  <!-- Month 3 -->
+  <rect x="526" y="192" width="206" height="176" rx="14" fill="#FFFFFF"/>
+  <text x="548" y="224" font-family="'Outfit',sans-serif" font-size="12" font-weight="700" fill="#D85A34">MONTH 03</text>
+  <text x="548" y="254" font-family="'Hiragino Sans','Noto Sans JP',sans-serif" font-size="16" font-weight="700" fill="#121213">実案件提案・面談実践</text>
+  <text x="548" y="286" font-family="'Hiragino Sans','Noto Sans JP',sans-serif" font-size="12" fill="#595D66">・実案件への応募と提案実践</text>
+  <text x="548" y="310" font-family="'Hiragino Sans','Noto Sans JP',sans-serif" font-size="12" fill="#595D66">・面談の振り返り・改善</text>
+  <text x="548" y="334" font-family="'Hiragino Sans','Noto Sans JP',sans-serif" font-size="12" fill="#595D66">・継続的な実践サイクル確立</text>
+
+  <!-- Footer Strip -->
+  <rect x="68" y="394" width="664" height="46" rx="10" fill="#121213" stroke="#2D3038"/>
+  <text x="400" y="422" text-anchor="middle" font-family="'Hiragino Sans','Noto Sans JP',sans-serif" font-size="12" fill="#E2E4E9">※ 案件受注や収入を保証するものではなく、実践行動と提案改善を伴走支援します</text>
+</svg>

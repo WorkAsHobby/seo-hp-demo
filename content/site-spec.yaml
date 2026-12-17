@@ -144,6 +144,7 @@ hero_fv:
 
 pain_points:
   heading: "AI導入や営業体制で、こうした壁にぶつかっていませんか？"
+  lead: "ツール契約や単発研修だけでは現場の手順は変わりません。よくいただくご相談内容から、具体的な支援ページへ進めます。"
   items:
     - "生成AIを契約・研修したが、一部社員の個人利用にとどまり現場の業務が変わらない"
     - "集計・転記・提案書づくり・月次報告に毎週多くの時間が取られている"
@@ -494,6 +495,7 @@ services:
 
 reasons:
   heading: "WorkAsHobbyが選ばれる3つの理由"
+  digest_lead: "ツール紹介や座学研修で止めず、普段の資料・確認手順・引継ぎまで組み込んで現場で毎日回る状態をつくります。"
   zigzag_items:
     - number: "01"
       title: "「人とAIの判断境界」まで設計する現場実装力"
@@ -515,6 +517,7 @@ reasons:
       visual_alt: "設計図とノートを広げ、チームで業務改善を伴走協議する風景"
   comparison_table:
     title: "ツールベンダー・研修会社・大手コンサルとWorkAsHobbyの違い"
+    subtitle: "支援のゴール・業務理解・定着引継ぎ・料金透明性の4軸で整理しています。"
     columns:
       - "比較項目"
       - "WorkAsHobby"
@@ -562,7 +565,7 @@ cases:
     industry: "BtoB法人営業"
     client_display: "中堅BtoB企業 営業推進部門（支援モデル）"
     anonymization_level: "anonymized_permitted"
-    thumbnail_asset: "/images/wah/ai-human-review.webp"
+    thumbnail_asset: "/images/diagrams/case-b2b-sales-ai.svg"
     challenge: "営業担当者ごとに企業調査や提案資料の作り方が異なり、1商談あたりの準備と商談後フォローに多くの時間がかかっていた。生成AIを個人で試すメンバーはいたものの、出力品質にばらつきがありチーム標準として定着していなかった。"
     actions:
       - "既存の提案書・ヒアリングメモ・商談記録を棚卸しし、営業工程ごとの入力情報と完成形を統一"
@@ -600,7 +603,7 @@ cases:
     industry: "事業運営・管理部門"
     client_display: "中堅企業 バックオフィス・事業運営部門（支援モデル）"
     anonymization_level: "anonymized_permitted"
-    thumbnail_asset: "/images/wah/ai-context-hero.webp"
+    thumbnail_asset: "/images/diagrams/case-backoffice-reporting.svg"
     challenge: "月次・週次の報告書や集計作業が特定の担当者に属人化しており、元データの形式ゆれや確認待ちによる手戻りが発生していた。自動化のアイデアはあっても、社内で設計・試行・手順書化までやり切るリソースが不足していた。"
     actions:
       - "開始時の元データ・中間ファイル・最終報告資料・承認フローを棚卸しし、手戻りの原因を特定"
@@ -637,7 +640,7 @@ cases:
     industry: "営業組織構築"
     client_display: "成長期BtoB企業 営業組織（支援モデル）"
     anonymization_level: "anonymized_permitted"
-    thumbnail_asset: "/images/wah/working-together.webp"
+    thumbnail_asset: "/images/diagrams/case-sales-playbook.svg"
     challenge: "新規メンバーを増やしても立ち上がりに時間がかかり、商談の質や受注確度の判断が担当者ごとの感覚に委ねられていた。CRMの入力ルールも統一されておらず、営業会議が現状報告だけで終わっていた。"
     actions:
       - "実際の商談・提案資料・営業会議を確認し、受注につながる商談と失注しやすい商談の差分を言語化"
@@ -1067,21 +1070,21 @@ forms:
       - "貴社サービス・ツールの情報提供"
     quiz_questions:
       - id: "q1"
-        question: "当社の主事業「AI業務実装支援 新規スタンダード」の基本契約期間をお選びください。"
+        question: "当社のAI活用支援ページ（/ai/）に記載している「進め方（4ステップ）」のSTEP 01をお選びください。"
         options:
-          - "基本1か月"
-          - "基本6か月"
-          - "基本24か月"
-        correct_answer: "基本6か月"
-        verification_hint: "サービス・料金ページに記載の基本契約期間をご確認ください。"
+          - "無料相談・現状ヒアリング"
+          - "独自AIモデルの事前学習"
+          - "全社アカウント一斉配布"
+        correct_answer: "無料相談・現状ヒアリング"
+        verification_hint: "AI活用支援ページ（/ai/）の「進め方（4ステップ）」をご確認ください。"
       - id: "q2"
-        question: "当社の拠点所在地（東京都の区名）をお選びください。"
+        question: "選ばれる理由ページ（/why-wah/）で「お約束できないこと」として明記している内容をお選びください。"
         options:
-          - "東京都品川区"
-          - "東京都台東区"
-          - "東京都練馬区"
-        correct_answer: "東京都品川区"
-        verification_hint: "会社概要ページの所在地をご確認ください。"
+          - "元資料や業務手順の共有なしでの完全丸投げ全自動化"
+          - "既存ツール（Google Workspace等）を活かした設計"
+          - "操作手順書や引継ぎ資料の整備・納品"
+        correct_answer: "元資料や業務手順の共有なしでの完全丸投げ全自動化"
+        verification_hint: "選ばれる理由ページ（/why-wah/）の「お約束できないこと」をご確認ください。"
 
   document_download:
     enabled: true

@@ -285,6 +285,7 @@ export interface SiteSpec {
   };
   readonly pain_points: {
     readonly heading: string;
+    readonly lead: string;
     readonly items: readonly string[];
     readonly shortcut_cards: readonly {
       readonly label: string;
@@ -337,6 +338,7 @@ export interface SiteSpec {
   readonly services: readonly ServiceSpec[];
   readonly reasons: {
     readonly heading: string;
+    readonly digest_lead: string;
     readonly zigzag_items: readonly {
       readonly number: string;
       readonly title: string;
@@ -347,6 +349,7 @@ export interface SiteSpec {
     }[];
     readonly comparison_table: {
       readonly title: string;
+      readonly subtitle?: string;
       readonly columns: readonly string[];
       readonly rows: readonly {
         readonly axis: string;

@@ -45,7 +45,7 @@ export default function WhyWahPage() {
             {spec.pages_meta.why_wah.h1}
           </h1>
           <p className="mt-4 text-[15px] leading-[1.85] text-[var(--color-text-muted)] md:text-base">
-            ツール導入や座学研修で止まるのではなく、元資料の確認・AIと人の判断境界設計・手順書整備まで一貫して伴走する理由と、他社タイプとの違いをまとめました。
+            {spec.reasons.digest_lead}
           </p>
         </div>
       </section>

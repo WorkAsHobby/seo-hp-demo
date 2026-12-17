@@ -3,18 +3,16 @@ import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
+  Briefcase,
   Calendar,
   Check,
   FileText,
   MapPin,
-  Briefcase,
 } from "lucide-react";
-import { ComparisonTable } from "@/components/comparison-table";
 import { CtaBand } from "@/components/cta-band";
 import { FaqAccordion } from "@/components/faq-accordion";
 import { SpecIcon } from "@/components/icon-map";
 import { PricingCard } from "@/components/pricing-card";
-import { PromisesGrid } from "@/components/promises-grid";
 import { SiteShell } from "@/components/site-shell";
 import {
   faqPageJsonLd,
@@ -46,7 +44,7 @@ export default function HomePage() {
   return (
     <SiteShell jsonLd={jsonLd}>
       {/* S1: FV (#FFFFFF) */}
-      <section className="bg-[var(--color-surface-light)] pb-14 pt-8 md:pb-24 md:pt-20 lg:flex lg:min-h-[calc(100vh-73px)] lg:items-center lg:py-16">
+      <section className="bg-[var(--color-surface-light)] pb-14 pt-8 md:pb-24 md:pt-16 lg:flex lg:min-h-[calc(100vh-73px)] lg:items-center lg:py-16">
         <div className="container-main">
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-7">
@@ -90,7 +88,7 @@ export default function HomePage() {
                     className="btn-cta-primary w-full sm:w-auto sm:min-w-[240px]"
                   >
                     <span>{spec.hero_fv.primary_cta.label}</span>
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                   </Link>
                   {spec.hero_fv.primary_cta.microcopy ? (
                     <span className="mt-1.5 text-center text-xs text-[var(--color-text-muted)] sm:text-left">
@@ -104,7 +102,7 @@ export default function HomePage() {
                     href={spec.hero_fv.secondary_cta.url}
                     className="btn-cta-secondary w-full sm:w-auto sm:min-w-[220px]"
                   >
-                    <FileText className="h-4 w-4" aria-hidden="true" />
+                    <FileText className="h-4 w-4 shrink-0" aria-hidden="true" />
                     <span>{spec.hero_fv.secondary_cta.label}</span>
                   </Link>
                   {spec.hero_fv.secondary_cta.microcopy ? (
@@ -141,7 +139,7 @@ export default function HomePage() {
                 {spec.pain_points.heading}
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-[var(--color-text-muted)]">
-                ツール契約や研修だけでは現場の作業手順は変わりません。よくご相談いただく課題から、具体的な支援ページへ進めます。
+                {spec.pain_points.lead}
               </p>
             </div>
 
@@ -180,7 +178,7 @@ export default function HomePage() {
                     {card.summary}
                   </p>
                 </div>
-                <span className="mt-5 inline-flex items-center gap-1 text-xs font-bold text-[var(--color-contrast-cta)]">
+                <span className="mt-5 inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-xs font-bold text-[var(--color-contrast-cta)]">
                   <span>詳細を見る</span>
                   <ArrowRight
                     className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
@@ -210,7 +208,7 @@ export default function HomePage() {
               <div className="mt-7">
                 <Link
                   href={spec.company_profile.about_section.cta_url}
-                  className="inline-text-link inline-flex items-center gap-1.5 text-sm"
+                  className="inline-text-link inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-sm"
                 >
                   <span>{spec.company_profile.about_section.cta_label}</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -250,7 +248,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* S4: Quantitative Impact & Before/After (#121213 DARK) */}
+      {/* S4: Support Structure & Before/After (#121213 DARK) */}
       <section className="section-pad bg-[var(--color-surface-dark)] text-white">
         <div className="container-main">
           <div className="max-w-2xl">
@@ -293,7 +291,7 @@ export default function HomePage() {
                     <p className="text-[11px] font-semibold text-white/55">
                       Before｜{card.before_label}
                     </p>
-                    <p className="mt-1 text-sm font-medium text-white/80">
+                    <p className="mt-1 text-sm font-medium text-white/85">
                       {card.before_value}
                     </p>
                   </div>
@@ -319,7 +317,7 @@ export default function HomePage() {
 
                 <div className="mt-5 border-t border-white/10 pt-4">
                   <p className="text-xs text-white/70">{card.highlight_tag}</p>
-                  <span className="mt-2.5 inline-flex items-center gap-1 text-xs font-bold text-[var(--color-brand-coral)]">
+                  <span className="mt-2.5 inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-xs font-bold text-[var(--color-brand-coral)]">
                     <span>支援モデル詳細を見る</span>
                     <ArrowRight
                       className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
@@ -337,18 +335,24 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* S5: Why WorkAsHobby — Zigzag + Comparison Table + Promises (#FFFFFF) */}
+      {/* S5: Reasons Digest — 3 Pillars + Hook to /why-wah/ (#FFFFFF) */}
       <section className="section-pad bg-[var(--color-surface-light)]">
         <div className="container-main">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
+            <div className="max-w-2xl">
               <div className="wah-accent-rule mb-4 w-12" />
               <h2 className="text-2xl font-bold tracking-tight text-[#121213] md:text-[32px]">
                 {spec.reasons.heading}
               </h2>
+              <p className="mt-2.5 text-sm leading-relaxed text-[var(--color-text-muted)]">
+                {spec.reasons.digest_lead}
+              </p>
             </div>
-            <Link href="/why-wah/" className="inline-text-link text-sm">
-              選ばれる理由を詳しく見る
+            <Link
+              href="/why-wah/"
+              className="inline-text-link shrink-0 whitespace-nowrap text-sm"
+            >
+              他社比較表・お約束を見る
             </Link>
           </div>
 
@@ -396,105 +400,80 @@ export default function HomePage() {
             })}
           </div>
 
-          <div className="mt-16 pt-12 border-t border-[var(--color-border-subtle)]">
-            <ComparisonTable />
-          </div>
-
-          <div className="mt-12">
-            <PromisesGrid
-              canDoItems={spec.reasons.promises_can_do}
-              cannotDoItems={spec.reasons.promises_cannot_do}
-            />
+          <div className="mt-12 flex flex-col items-start justify-between gap-4 rounded-2xl border border-[var(--color-border-subtle)] bg-[var(--color-surface-tint)] p-6 sm:flex-row sm:items-center sm:p-7">
+            <div>
+              <p className="text-base font-bold text-[#121213]">
+                ツールベンダー・研修会社・大手コンサルとの違いを4項目で比較
+              </p>
+              <p className="mt-1 text-sm text-[var(--color-text-muted)]">
+                支援のゴール・業務理解・定着引継ぎ・料金透明性の比較表に加え、お約束できること／できないことも公開しています。
+              </p>
+            </div>
+            <Link
+              href="/why-wah/"
+              className="btn-cta-secondary w-full shrink-0 sm:w-auto"
+            >
+              <span>他社比較とお約束を見る</span>
+              <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* S6: Support Process 6-Icon Grid + 4 Services (#F5F6F8) */}
+      {/* S6: 4 Services Overview (#F5F6F8) */}
       <section className="section-pad bg-[var(--color-surface-tint)]">
         <div className="container-main">
-          <div className="max-w-2xl">
-            <h2 className="text-2xl font-bold tracking-tight text-[#121213] md:text-[32px]">
-              {spec.top_process_grid.heading}
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-[var(--color-text-muted)] md:text-base">
-              {spec.top_process_grid.lead}
-            </p>
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <h2 className="text-2xl font-bold tracking-tight text-[#121213] md:text-[32px]">
+                4つの支援事業
+              </h2>
+              <p className="mt-2 text-sm text-[var(--color-text-muted)]">
+                主事業のAI業務実装支援を軸に、営業組織づくり・副業人材活用まで連動して支援します。
+              </p>
+            </div>
+            <Link
+              href="/services/"
+              className="inline-text-link shrink-0 whitespace-nowrap text-sm"
+            >
+              サービス一覧・標準料金へ
+            </Link>
           </div>
 
-          <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {spec.top_process_grid.steps.map((step) => (
-              <div
-                key={step.number}
-                className="rounded-2xl border border-[var(--color-border-subtle)] bg-white p-6"
+          <div className="mt-8 grid gap-5 md:grid-cols-2">
+            {spec.services.map((service) => (
+              <Link
+                key={service.slug}
+                href={service.url_path}
+                className="group flex flex-col justify-between rounded-2xl border border-[var(--color-border-subtle)] bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#121213]/35 hover:shadow-[0_10px_28px_rgba(18,18,19,0.06)]"
               >
-                <div className="flex items-center justify-between">
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#121213] text-white">
-                    <SpecIcon name={step.icon_name} className="h-5 w-5" />
+                <div>
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="rounded-full bg-[var(--color-surface-tint)] px-3 py-1 text-xs font-semibold text-[#121213]">
+                      {service.audience}
+                    </span>
+                    <span className="font-num text-sm font-bold text-[var(--color-text-muted)]">
+                      {service.number}
+                    </span>
+                  </div>
+                  <h3 className="mt-3.5 text-lg font-bold text-[#121213] group-hover:text-[var(--color-contrast-cta)]">
+                    {service.name}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--color-text-muted)]">
+                    {service.short_summary}
+                  </p>
+                </div>
+                <div className="mt-5 flex items-center justify-between gap-3 border-t border-[var(--color-border-subtle)] pt-4 text-xs">
+                  <span className="font-semibold text-[#121213]">
+                    {service.pricing_guide.display_text}
                   </span>
-                  <span className="font-num text-sm font-bold text-[var(--color-text-muted)]">
-                    STEP {step.number}
+                  <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap font-bold text-[var(--color-contrast-cta)]">
+                    <span>詳細・進め方を見る</span>
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </span>
                 </div>
-                <h3 className="mt-4 text-base font-bold text-[#121213]">
-                  {step.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[var(--color-text-muted)]">
-                  {step.description}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-16 border-t border-[var(--color-border-subtle)] pt-12">
-            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-              <div>
-                <h2 className="text-2xl font-bold tracking-tight text-[#121213] md:text-[30px]">
-                  4つの支援事業
-                </h2>
-                <p className="mt-2 text-sm text-[var(--color-text-muted)]">
-                  主事業のAI業務実装支援を軸に、営業組織づくり・副業人材活用まで連動して支援します。
-                </p>
-              </div>
-              <Link href="/services/" className="inline-text-link text-sm">
-                サービス一覧・標準料金へ
               </Link>
-            </div>
-
-            <div className="mt-7 grid gap-5 md:grid-cols-2">
-              {spec.services.map((service) => (
-                <Link
-                  key={service.slug}
-                  href={service.url_path}
-                  className="group flex flex-col justify-between rounded-2xl border border-[var(--color-border-subtle)] bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#121213]/35 hover:shadow-[0_10px_28px_rgba(18,18,19,0.06)]"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-3">
-                      <span className="rounded-full bg-[var(--color-surface-tint)] px-3 py-1 text-xs font-semibold text-[#121213]">
-                        {service.audience}
-                      </span>
-                      <span className="font-num text-sm font-bold text-[var(--color-text-muted)]">
-                        {service.number}
-                      </span>
-                    </div>
-                    <h3 className="mt-3.5 text-lg font-bold text-[#121213] group-hover:text-[var(--color-contrast-cta)]">
-                      {service.name}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[var(--color-text-muted)]">
-                      {service.short_summary}
-                    </p>
-                  </div>
-                  <div className="mt-5 flex items-center justify-between gap-3 border-t border-[var(--color-border-subtle)] pt-4 text-xs">
-                    <span className="font-semibold text-[#121213]">
-                      {service.pricing_guide.display_text}
-                    </span>
-                    <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap font-bold text-[var(--color-contrast-cta)]">
-                      <span>詳しく見る</span>
-                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </span>
-                  </div>
-                </Link>
-              ))}
-            </div>
+            ))}
           </div>
         </div>
       </section>
@@ -512,10 +491,13 @@ export default function HomePage() {
                 支援モデル・導入事例
               </h2>
               <p className="mt-2 text-sm text-[var(--color-text-muted)]">
-                課題の整理から業務組み込み、納品する実務資産と確認指標まで個別ページで詳しく公開しています。
+                課題の整理から業務組み込み、納品する実務資産と確認指標まで個別ページで公開しています。
               </p>
             </div>
-            <Link href="/cases/" className="inline-text-link text-sm">
+            <Link
+              href="/cases/"
+              className="inline-text-link shrink-0 whitespace-nowrap text-sm"
+            >
               支援モデル一覧を見る
             </Link>
           </div>
@@ -533,8 +515,8 @@ export default function HomePage() {
                     src={assetUrl(item.thumbnail_asset)}
                     alt={item.title}
                     width={640}
-                    height={380}
-                    className="aspect-[16/10] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                    height={400}
+                    className="aspect-[16/10] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                   />
                 </div>
                 <div className="flex flex-1 flex-col justify-between p-5">
@@ -549,7 +531,7 @@ export default function HomePage() {
                       {item.client_display}
                     </p>
                   </div>
-                  <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[var(--color-contrast-cta)]">
+                  <span className="mt-4 inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-xs font-bold text-[var(--color-contrast-cta)]">
                     <span>詳細・確認指標を見る</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </span>
@@ -567,7 +549,7 @@ export default function HomePage() {
               >
                 <div>
                   <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--color-contrast-cta)]">
-                    <Briefcase className="h-3.5 w-3.5" aria-hidden="true" />
+                    <Briefcase className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                     テーマ別支援
                   </span>
                   <h3 className="mt-2 text-lg font-bold text-[#121213]">
@@ -592,7 +574,7 @@ export default function HomePage() {
               >
                 <div>
                   <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0d7596]">
-                    <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                    <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                     エリア別支援
                   </span>
                   <h3 className="mt-2 text-lg font-bold text-[#121213]">
@@ -678,7 +660,10 @@ export default function HomePage() {
                 法人AI導入の定着手順、支援会社の選び方、営業仕組み化の現場知見を発信しています。
               </p>
             </div>
-            <Link href="/column/" className="inline-text-link text-sm">
+            <Link
+              href="/column/"
+              className="inline-text-link shrink-0 whitespace-nowrap text-sm"
+            >
               コラム一覧を見る
             </Link>
           </div>
@@ -695,7 +680,7 @@ export default function HomePage() {
                     <span className="rounded-full bg-[var(--color-surface-tint)] px-2.5 py-0.5 font-semibold text-[#121213]">
                       {article.category}
                     </span>
-                    <span className="inline-flex items-center gap-1 text-[var(--color-text-muted)]">
+                    <span className="inline-flex shrink-0 items-center gap-1 text-[var(--color-text-muted)]">
                       <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
                       <time dateTime={article.published_at}>
                         {article.published_at}
@@ -709,7 +694,7 @@ export default function HomePage() {
                     {article.lead}
                   </p>
                 </div>
-                <span className="mt-5 inline-flex items-center gap-1 text-xs font-bold text-[var(--color-contrast-cta)]">
+                <span className="mt-5 inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-xs font-bold text-[var(--color-contrast-cta)]">
                   <span>記事を読む</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>
