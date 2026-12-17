@@ -45,7 +45,7 @@ export default function DocumentPage() {
                   <p className="font-num text-xs font-semibold tracking-wider text-[var(--color-brand-coral)]">
                     WORKASHOBBY SERVICE GUIDE
                   </p>
-                  <p className="mt-2 text-lg font-bold leading-snug text-white">
+                  <p className="mt-2 text-base font-bold leading-snug text-white sm:text-lg" style={{ wordBreak: "auto-phrase" }}>
                     AIを、現場で毎日回る事業の仕組みへ。
                   </p>
                   <p className="mt-3 text-xs leading-relaxed text-white/70">

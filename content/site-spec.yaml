@@ -85,7 +85,7 @@ brand_tokens:
     h2_sp_px: 24
   spacing_rhythm:
     section_y_pc_px: 96
-    section_y_sp_px: 64
+    section_y_sp_px: 48
     container_max_px: 1160
     article_max_px: 760
   photo_tone: "清潔な建築・デスク環境、明暗コントラストの効いたプロダクト図解、自然光の誠実なポートレート"
@@ -1034,7 +1034,7 @@ forms:
         label: "貴社名"
         type: "text"
         required: true
-        placeholder: "例）株式会社〇〇商事（個人の方は「個人」とご記入ください）"
+        placeholder: "例）株式会社〇〇商事"
       - name: "name"
         label: "ご担当者様名"
         type: "text"
@@ -1049,8 +1049,8 @@ forms:
         label: "現状の課題・ご相談内容"
         type: "textarea"
         required: true
-        placeholder: "例）従業員40名のBtoB企業です。営業の提案書作成と商談後フォローに時間がかかっており、1業務からAI実装を進める場合の期間と進め方を相談したいです。"
-    message_placeholder_example: "例）従業員40名のBtoB企業です。営業の提案書作成と商談後フォローに時間がかかっており、1業務からAI実装を進める場合の期間と進め方を相談したいです。"
+        placeholder: "例）従業員40名のBtoB企業です。営業の提案書作成と商談後フォローへのAI実装について、期間と進め方を相談したいです。"
+    message_placeholder_example: "例）従業員40名のBtoB企業です。営業の提案書作成と商談後フォローへのAI実装について、期間と進め方を相談したいです。"
     reassurance_items:
       - "1営業日以内に担当責任者より直接ご返信します"
       - "初回30分・オンラインまたは東京対面で無料相談"

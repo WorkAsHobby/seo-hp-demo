@@ -122,7 +122,9 @@ export function CustomerContactForm({
             <div className="grid gap-3.5 sm:grid-cols-2">
               {fields.map((field) => {
                 const isFull =
-                  field.type === "select" || field.type === "textarea";
+                  field.type === "select" ||
+                  field.type === "textarea" ||
+                  field.name === "company";
                 const errorText = fieldErrors[field.name];
                 const inputId = `contact-${field.name}`;
 
@@ -163,7 +165,7 @@ export function CustomerContactForm({
                       <textarea
                         id={inputId}
                         name={field.name}
-                        rows={3}
+                        rows={4}
                         required={field.required}
                         value={values[field.name] ?? ""}
                         onChange={(e) => updateValue(field.name, e.target.value)}

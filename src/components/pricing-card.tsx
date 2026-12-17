@@ -28,8 +28,8 @@ export function PricingCard({ id, showCta = true }: PricingCardProps) {
             {standard_pricing.summary_line}
           </p>
 
-          <dl className="mt-6 grid gap-4 border-t border-[var(--color-border-subtle)] pt-5 sm:grid-cols-2">
-            <div>
+          <dl className="mt-6 grid gap-4 border-t border-[var(--color-border-subtle)] pt-5 sm:grid-cols-12">
+            <div className="sm:col-span-5">
               <dt className="text-xs font-semibold text-[var(--color-text-muted)]">
                 対象範囲・基本期間
               </dt>
@@ -37,11 +37,11 @@ export function PricingCard({ id, showCta = true }: PricingCardProps) {
                 {standard_pricing.scope}／{standard_pricing.duration}
               </dd>
             </div>
-            <div>
+            <div className="sm:col-span-7">
               <dt className="text-xs font-semibold text-[var(--color-text-muted)]">
                 お支払い条件
               </dt>
-              <dd className="mt-1 text-sm font-bold text-[#121213]">
+              <dd className="mt-1 text-sm font-bold text-[#121213]" style={{ wordBreak: "auto-phrase" }}>
                 {standard_pricing.payment_note}
               </dd>
             </div>

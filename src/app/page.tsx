@@ -46,7 +46,7 @@ export default function HomePage() {
   return (
     <SiteShell jsonLd={jsonLd}>
       {/* S1: FV (#FFFFFF) */}
-      <section className="bg-[var(--color-surface-light)] pb-14 pt-8 md:pb-20 md:pt-14">
+      <section className="bg-[var(--color-surface-light)] pb-14 pt-8 md:pb-24 md:pt-20 lg:flex lg:min-h-[calc(100vh-73px)] lg:items-center lg:py-16">
         <div className="container-main">
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-7">
