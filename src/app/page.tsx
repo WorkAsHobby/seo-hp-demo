@@ -483,11 +483,11 @@ export default function HomePage() {
                       {service.short_summary}
                     </p>
                   </div>
-                  <div className="mt-5 flex items-center justify-between border-t border-[var(--color-border-subtle)] pt-4 text-xs">
+                  <div className="mt-5 flex items-center justify-between gap-3 border-t border-[var(--color-border-subtle)] pt-4 text-xs">
                     <span className="font-semibold text-[#121213]">
                       {service.pricing_guide.display_text}
                     </span>
-                    <span className="inline-flex items-center gap-1 font-bold text-[var(--color-contrast-cta)]">
+                    <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap font-bold text-[var(--color-contrast-cta)]">
                       <span>詳しく見る</span>
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </span>
