@@ -22,6 +22,7 @@ export function SalesContactForm({
   const [email, setEmail] = useState("");
   const [website, setWebsite] = useState("");
   const [message, setMessage] = useState("");
+  const [honeypot, setHoneypot] = useState("");
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitting, setSubmitting] = useState(false);
@@ -71,6 +72,7 @@ export function SalesContactForm({
       website: website.trim(),
       message: message.trim(),
       quiz_answers: answers,
+      website_honeypot: honeypot,
     });
 
     setSubmitting(false);
@@ -124,6 +126,21 @@ export function SalesContactForm({
       noValidate
       className="space-y-6 rounded-2xl border border-[var(--color-border-subtle)] bg-white p-6 sm:p-8"
     >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-[9999px] h-px w-px overflow-hidden opacity-0"
+      >
+        <label htmlFor="sales-website-hp">Website</label>
+        <input
+          id="sales-website-hp"
+          name="website_honeypot"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={honeypot}
+          onChange={(e) => setHoneypot(e.target.value)}
+        />
+      </div>
       <div className="rounded-xl border border-[var(--color-primary)]/15 bg-[var(--color-surface-tint)] p-5">
         <div className="flex items-center gap-2 text-sm font-bold text-[var(--color-primary)]">
           <HelpCircle

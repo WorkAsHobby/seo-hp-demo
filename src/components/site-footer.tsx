@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { getPublishedColumns } from "@/lib/columns";
 import { getSiteSpec } from "@/lib/site-spec";
 
 interface SiteFooterProps {
@@ -10,7 +11,7 @@ export function SiteFooter({ minimal = false }: SiteFooterProps) {
   const cp = spec.company_profile;
   const hasCases = spec.cases.length > 0;
   const hasModels = (spec.service_models ?? []).length > 0;
-  const hasArticles = spec.column_config.articles_meta.length > 0;
+  const hasArticles = getPublishedColumns().length > 0;
 
   if (minimal) {
     return (

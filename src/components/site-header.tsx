@@ -38,7 +38,7 @@ export function SiteHeader({
           className="group flex flex-col items-start gap-0.5 focus-visible:outline-2"
           aria-label={`${brandName} トップページへ`}
         >
-          <span className="text-[11px] font-medium leading-none tracking-wide text-[var(--color-text-muted)]">
+          <span className="hidden text-[11px] font-medium leading-none tracking-wide text-[var(--color-text-muted)] sm:block">
             {tagline}
           </span>
           {/* eslint-disable-next-line @next/next/no-img-element */}

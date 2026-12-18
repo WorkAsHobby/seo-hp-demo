@@ -1,4 +1,5 @@
 export type FormChannel = "contact" | "sales" | "download" | "sidebar";
+export type FormKind = "contact" | "sales" | "download";
 
 export interface FormSubmitResult {
   readonly ok: boolean;
@@ -8,6 +9,12 @@ export interface FormSubmitResult {
 
 export function isClientProductionMode(): boolean {
   return process.env.NEXT_PUBLIC_SITE_MODE === "production";
+}
+
+function resolveKind(channel: FormChannel): FormKind {
+  if (channel === "sales") return "sales";
+  if (channel === "download") return "download";
+  return "contact";
 }
 
 function resolveEndpoint(channel: FormChannel): string {
@@ -20,8 +27,8 @@ function resolveEndpoint(channel: FormChannel): string {
       return (process.env.NEXT_PUBLIC_DOWNLOAD_ENDPOINT ?? "").trim();
     case "sidebar":
       return (
-        (process.env.NEXT_PUBLIC_DOWNLOAD_ENDPOINT ?? "").trim() ||
-        (process.env.NEXT_PUBLIC_CONTACT_ENDPOINT ?? "").trim()
+        (process.env.NEXT_PUBLIC_CONTACT_ENDPOINT ?? "").trim() ||
+        (process.env.NEXT_PUBLIC_DOWNLOAD_ENDPOINT ?? "").trim()
       );
   }
 }
@@ -44,6 +51,9 @@ export async function submitFormPayload(
     };
   }
 
+  const sourcePage =
+    typeof window !== "undefined" ? window.location.pathname : "";
+
   try {
     const res = await fetch(endpoint, {
       method: "POST",
@@ -52,17 +62,28 @@ export async function submitFormPayload(
         Accept: "application/json",
       },
       body: JSON.stringify({
+        kind: resolveKind(channel),
         channel,
+        source_page: sourcePage,
         submitted_at: new Date().toISOString(),
         ...payload,
       }),
     });
 
     if (!res.ok) {
+      let serverError = "";
+      try {
+        const body = (await res.json()) as { error?: string; message?: string };
+        serverError = body.error || body.message || "";
+      } catch {
+        // ignore non-JSON body
+      }
       return {
         ok: false,
         mode: "production",
-        errorMessage: `送信処理中にエラーが発生しました（ステータス: ${res.status}）。内容をご確認のうえ再度お試しください。`,
+        errorMessage:
+          serverError ||
+          `送信処理中にエラーが発生しました（ステータス: ${res.status}）。内容をご確認のうえ再度お試しください。`,
       };
     }
 

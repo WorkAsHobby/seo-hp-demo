@@ -22,6 +22,7 @@ export function ColumnSidebarForm({
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [topic, setTopic] = useState("");
+  const [honeypot, setHoneypot] = useState("");
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submitMode, setSubmitMode] = useState<"demo" | "production">("demo");
@@ -45,7 +46,9 @@ export function ColumnSidebarForm({
       company: company.trim(),
       name: name.trim(),
       email: email.trim(),
+      message: topic.trim(),
       topic: topic.trim(),
+      website_honeypot: honeypot,
     });
 
     setSubmitting(false);
@@ -103,6 +106,21 @@ export function ColumnSidebarForm({
         ) : (
           <form onSubmit={handleSubmit} noValidate className="mt-4 space-y-3">
             <input type="hidden" name="source_article" value={articleTitle} />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -left-[9999px] h-px w-px overflow-hidden opacity-0"
+            >
+              <label htmlFor="sidebar-website-hp">Website</label>
+              <input
+                id="sidebar-website-hp"
+                name="website_honeypot"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+              />
+            </div>
             <div>
               <label
                 htmlFor="sidebar-company"

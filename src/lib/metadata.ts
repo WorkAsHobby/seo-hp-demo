@@ -6,11 +6,23 @@ import {
   type SeoMeta,
 } from "@/lib/site-spec";
 
-export function buildPageMetadata(meta: SeoMeta, urlPath: string): Metadata {
+export interface PageMetadataOptions {
+  readonly ogImage?: string;
+  readonly noindex?: boolean;
+}
+
+export function buildPageMetadata(
+  meta: SeoMeta,
+  urlPath: string,
+  options: PageMetadataOptions = {},
+): Metadata {
   const spec = getSiteSpec();
   const canonical = canonicalUrl(urlPath);
-  const indexable = isProductionMode();
-  const ogImagePath = spec.seo_aio.og_image || "/assets/og-default.png";
+  const productionMode = isProductionMode();
+  const indexable = productionMode && !options.noindex;
+  const followable = productionMode;
+  const ogImagePath =
+    options.ogImage?.trim() || spec.seo_aio.og_image || "/assets/og-default.png";
   const ogImageUrl = ogImagePath.startsWith("http")
     ? ogImagePath
     : canonicalUrl(ogImagePath);
@@ -20,10 +32,10 @@ export function buildPageMetadata(meta: SeoMeta, urlPath: string): Metadata {
     description: meta.description,
     robots: {
       index: indexable,
-      follow: indexable,
+      follow: followable,
       googleBot: {
         index: indexable,
-        follow: indexable,
+        follow: followable,
       },
     },
     alternates: {

@@ -39,6 +39,7 @@ export function CustomerContactForm({
   });
 
   const [values, setValues] = useState<Record<string, string>>(initialValues);
+  const [honeypot, setHoneypot] = useState("");
   const [agreed, setAgreed] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [submitting, setSubmitting] = useState(false);
@@ -84,8 +85,15 @@ export function CustomerContactForm({
     setSubmitting(true);
 
     const res = await submitFormPayload("contact", {
+      company: (values.company ?? "").trim(),
+      name: (values.name ?? "").trim(),
+      email: (values.email ?? "").trim(),
+      tel: (values.tel ?? "").trim(),
+      inquiry_type: (values.inquiry_type ?? "").trim(),
+      message: (values.message ?? "").trim(),
       fields: values,
       privacy_agreed: true,
+      website_honeypot: honeypot,
     });
 
     setSubmitting(false);
@@ -147,6 +155,21 @@ export function CustomerContactForm({
           </div>
         ) : (
           <form onSubmit={handleSubmit} noValidate className="space-y-3">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -left-[9999px] h-px w-px overflow-hidden opacity-0"
+            >
+              <label htmlFor="contact-website-hp">Website</label>
+              <input
+                id="contact-website-hp"
+                name="website_honeypot"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+              />
+            </div>
             <div className="grid gap-3 sm:grid-cols-2">
               {fields.map((field) => {
                 const isFull =

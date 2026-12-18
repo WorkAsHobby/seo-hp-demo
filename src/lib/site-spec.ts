@@ -259,35 +259,6 @@ export interface AreaLpSpec {
   readonly seo_meta: SeoMeta;
 }
 
-export interface ColumnSectionSpec {
-  readonly heading: string;
-  readonly paragraphs: readonly string[];
-  readonly bullets?: readonly string[];
-  readonly inline_link?: {
-    readonly prefix: string;
-    readonly label: string;
-    readonly href: string;
-    readonly suffix: string;
-  };
-}
-
-export interface ColumnArticleSpec {
-  readonly slug: string;
-  readonly title: string;
-  readonly category: string;
-  readonly published_at: string;
-  readonly updated_at: string;
-  readonly reading_minutes: number;
-  readonly target_keyword: string;
-  readonly related_service_slugs: readonly string[];
-  readonly related_case_slug?: string;
-  readonly lead: string;
-  readonly summary_points: readonly string[];
-  readonly sections: readonly ColumnSectionSpec[];
-  readonly faqs?: readonly { readonly question: string; readonly answer: string }[];
-  readonly seo_meta: SeoMeta;
-}
-
 export interface FormFieldSpec {
   readonly name: string;
   readonly label: string;
@@ -486,13 +457,14 @@ export interface SiteSpec {
   readonly industry_lps: readonly IndustryLpSpec[];
   readonly area_lps: readonly AreaLpSpec[];
   readonly column_config: {
+    readonly directory_path?: string;
     readonly sidebar_mini_form_enabled: boolean;
     readonly excluded_widgets: readonly string[];
     readonly common_bottom_link_groups: readonly {
       readonly group_title: string;
       readonly source_type: "services" | "area_lps" | "industry_lps";
     }[];
-    readonly articles_meta: readonly ColumnArticleSpec[];
+    readonly categories?: readonly string[];
   };
   readonly forms: {
     readonly customer_contact: {
@@ -615,10 +587,6 @@ export function getCaseBySlug(slug: string): CaseSpec | undefined {
 
 export function getServiceModelBySlug(slug: string): ServiceModelSpec | undefined {
   return (getSiteSpec().service_models ?? []).find((m) => m.slug === slug);
-}
-
-export function getArticleBySlug(slug: string): ColumnArticleSpec | undefined {
-  return getSiteSpec().column_config.articles_meta.find((a) => a.slug === slug);
 }
 
 export function getIndustryLpBySlug(slug: string): IndustryLpSpec | undefined {

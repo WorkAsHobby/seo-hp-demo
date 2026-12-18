@@ -9,6 +9,7 @@ import { PricingCard } from "@/components/pricing-card";
 import { PromisesGrid } from "@/components/promises-grid";
 import { SecurityGovernanceSection } from "@/components/security-governance-section";
 import { SiteShell } from "@/components/site-shell";
+import { getPublishedColumns } from "@/lib/columns";
 import {
   breadcrumbJsonLd,
   faqPageJsonLd,
@@ -41,8 +42,10 @@ export function ServiceLpView({ service }: ServiceLpViewProps) {
           .map((slug) => getServiceModelBySlug(slug))
           .filter((m): m is NonNullable<typeof m> => Boolean(m))
       : [];
-  const relatedColumns = spec.column_config.articles_meta.filter((a) =>
-    (service.related_column_slugs ?? []).includes(a.slug),
+  const relatedColumns = getPublishedColumns().filter(
+    (a) =>
+      (service.related_column_slugs ?? []).includes(a.slug) ||
+      a.related_service_slugs.includes(service.slug),
   );
   const hasHeroAsset = Boolean(service.hero_asset && service.hero_asset.trim());
 

@@ -13,6 +13,7 @@ import { HeroUiMockup } from "@/components/hero-ui-mockup";
 import { PricingCard } from "@/components/pricing-card";
 import { SiteShell } from "@/components/site-shell";
 import { SupportPillarsGrid } from "@/components/support-pillars-grid";
+import { getPublishedColumns } from "@/lib/columns";
 import {
   faqPageJsonLd,
   organizationJsonLd,
@@ -43,7 +44,7 @@ export default function HomePage() {
   const serviceModels = spec.service_models ?? [];
   const hasModels = !hasCases && serviceModels.length > 0;
   const metrics4up = spec.metrics_before_after.company_metrics_4up ?? [];
-  const articles = spec.column_config.articles_meta ?? [];
+  const articles = getPublishedColumns();
 
   const supportPillars =
     spec.reasons.support_pillars && spec.reasons.support_pillars.length > 0
@@ -487,7 +488,15 @@ export default function HomePage() {
 
             {/* Cases (real verified cases only) OR Service Models (honest zero-case models) */}
             {hasCases ? (
-              <div className="mt-10 grid gap-5 lg:grid-cols-3">
+              <div
+                className={`mt-10 grid gap-5 ${
+                  spec.cases.slice(0, 3).length === 1
+                    ? "md:grid-cols-1"
+                    : spec.cases.slice(0, 3).length === 2
+                      ? "md:grid-cols-2"
+                      : "lg:grid-cols-3"
+                }`}
+              >
                 {spec.cases.slice(0, 3).map((item) => (
                   <Link
                     key={item.slug}
@@ -527,7 +536,15 @@ export default function HomePage() {
                 ))}
               </div>
             ) : hasModels ? (
-              <div className="mt-10 grid gap-5 lg:grid-cols-3">
+              <div
+                className={`mt-10 grid gap-5 ${
+                  serviceModels.slice(0, 3).length === 1
+                    ? "md:grid-cols-1"
+                    : serviceModels.slice(0, 3).length === 2
+                      ? "md:grid-cols-2"
+                      : "lg:grid-cols-3"
+                }`}
+              >
                 {serviceModels.slice(0, 3).map((model) => (
                   <Link
                     key={model.slug}
@@ -784,7 +801,15 @@ export default function HomePage() {
               </Link>
             </div>
 
-            <div className="mt-8 grid gap-5 md:grid-cols-3">
+            <div
+              className={`mt-8 grid gap-5 ${
+                articles.slice(0, 3).length === 1
+                  ? "md:grid-cols-1"
+                  : articles.slice(0, 3).length === 2
+                    ? "md:grid-cols-2"
+                    : "md:grid-cols-3"
+              }`}
+            >
               {articles.slice(0, 3).map((article) => (
                 <Link
                   key={article.slug}

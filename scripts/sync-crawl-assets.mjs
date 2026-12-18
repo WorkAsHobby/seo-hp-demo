@@ -43,10 +43,25 @@ function validateProductionEndpoint(name) {
   if (!raw) {
     return `${name} is not set`;
   }
+  const lower = raw.toLowerCase();
+  if (
+    lower.includes("example.com") ||
+    lower.includes("example.jp") ||
+    lower.includes("localhost") ||
+    lower.includes("127.0.0.1")
+  ) {
+    return `${name} contains forbidden placeholder/local host ("${raw}")`;
+  }
+  if (raw.startsWith("/")) {
+    if (raw.startsWith("//") || raw.length < 2 || /\s/.test(raw)) {
+      return `${name} is not a valid relative API path ("${raw}")`;
+    }
+    return null;
+  }
   try {
     const parsed = new URL(raw);
     if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
-      return `${name} must use https:// or http:// (got ${parsed.protocol})`;
+      return `${name} must use https://, http://, or a same-origin /api/... path (got ${parsed.protocol})`;
     }
     const host = parsed.hostname.toLowerCase();
     if (
@@ -61,8 +76,46 @@ function validateProductionEndpoint(name) {
     }
     return null;
   } catch {
-    return `${name} is not a valid URL ("${raw}")`;
+    return `${name} is not a valid URL or relative path ("${raw}")`;
   }
+}
+
+function loadPublishedIndexableColumns() {
+  const configuredDir = String(spec.column_config?.directory_path ?? "content/columns").trim();
+  const columnsDir = path.resolve(starterRoot, configuredDir || "content/columns");
+  if (!fs.existsSync(columnsDir)) {
+    return [];
+  }
+
+  const entries = fs
+    .readdirSync(columnsDir, { withFileTypes: true })
+    .filter((entry) => entry.isFile() && entry.name.endsWith(".md"))
+    .sort((a, b) => a.name.localeCompare(b.name));
+
+  const published = [];
+  for (const entry of entries) {
+    const raw = fs.readFileSync(path.join(columnsDir, entry.name), "utf8").replace(/^\uFEFF/, "");
+    const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+    if (!match) continue;
+    const fm = YAML.parse(match[1]);
+    if (!fm || typeof fm !== "object") continue;
+    if (fm.status !== "published") continue;
+    if (fm.noindex === true) continue;
+    const slug = String(fm.slug ?? "").trim();
+    if (!slug) continue;
+    published.push({
+      slug,
+      title: String(fm.title ?? slug),
+      lead: String(fm.lead ?? ""),
+      published_at: String(fm.published_at ?? ""),
+    });
+  }
+
+  published.sort((a, b) => {
+    const diff = b.published_at.localeCompare(a.published_at);
+    return diff !== 0 ? diff : a.slug.localeCompare(b.slug);
+  });
+  return published;
 }
 
 fs.mkdirSync(publicDir, { recursive: true });
@@ -95,6 +148,7 @@ if (mode === "production") {
     cases.length > 0
       ? cases.map((c) => `/case/${c.slug}/`)
       : serviceModels.map((m) => `/case/${m.slug}/`);
+  const publishedColumns = loadPublishedIndexableColumns();
 
   const routes = [
     "/",
@@ -105,10 +159,10 @@ if (mode === "production") {
     ...caseDetailSlugs,
     ...(spec.industry_lps ?? []).map((lp) => lp.url_path),
     ...(spec.area_lps ?? []).map((lp) => lp.url_path),
-    ...((spec.column_config?.articles_meta ?? []).length > 0
+    ...(publishedColumns.length > 0
       ? [
           "/column/",
-          ...(spec.column_config?.articles_meta ?? []).map((a) => `/column/${a.slug}/`),
+          ...publishedColumns.map((a) => `/column/${a.slug}/`),
         ]
       : []),
     "/company/",
@@ -159,14 +213,24 @@ if (mode === "production") {
     `- [サービス一覧・料金目安](${toFullUrl("/service/")})`,
     `- [選ばれる理由・市場比較](${toFullUrl("/reason/")})`,
     `- [${cases.length > 0 ? "導入事例一覧" : "支援モデル・対応業務例"}](${toFullUrl("/case/")})`,
+    ...(publishedColumns.length > 0 ? [`- [実務コラム一覧](${toFullUrl("/column/")})`] : []),
     `- [会社概要](${toFullUrl("/company/")})`,
     `- [無料相談・お問い合わせ](${toFullUrl("/contact/")})`,
+    ...(publishedColumns.length > 0
+      ? [
+          "",
+          "## 実務コラム",
+          ...publishedColumns.map(
+            (a) => `- [${a.title}](${toFullUrl(`/column/${a.slug}/`)}): ${a.lead}`,
+          ),
+        ]
+      : []),
     "",
   ];
   fs.writeFileSync(llmsPath, llmsLines.join("\n"), "utf8");
 
   console.log(
-    `[sync-crawl-assets] SITE_MODE=production -> robots.txt (Allow), sitemap.xml (${uniqueRoutes.length} URLs), and llms.txt generated.`,
+    `[sync-crawl-assets] SITE_MODE=production -> robots.txt (Allow), sitemap.xml (${uniqueRoutes.length} URLs, publishedColumns=${publishedColumns.length}), and llms.txt generated.`,
   );
 } else {
   const robotsTxt = "User-agent: *\nDisallow: /\n";

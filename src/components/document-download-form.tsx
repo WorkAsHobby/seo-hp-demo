@@ -18,6 +18,7 @@ export function DocumentDownloadForm({
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [role, setRole] = useState("");
+  const [honeypot, setHoneypot] = useState("");
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submitMode, setSubmitMode] = useState<"demo" | "production">("demo");
@@ -38,10 +39,12 @@ export function DocumentDownloadForm({
 
     const res = await submitFormPayload("download", {
       document_title: documentTitle,
+      ...(documentAssetUrl ? { document_asset_url: documentAssetUrl } : {}),
       company: company.trim(),
       name: name.trim(),
       email: email.trim(),
       role: role.trim(),
+      website_honeypot: honeypot,
     });
 
     setSubmitting(false);
@@ -107,6 +110,21 @@ export function DocumentDownloadForm({
       noValidate
       className="space-y-4 rounded-2xl border border-[var(--color-border-subtle)] bg-white p-6 shadow-[0_8px_32px_rgba(19,41,75,0.06)] sm:p-8"
     >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-[9999px] h-px w-px overflow-hidden opacity-0"
+      >
+        <label htmlFor="doc-website-hp">Website</label>
+        <input
+          id="doc-website-hp"
+          name="website_honeypot"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={honeypot}
+          onChange={(e) => setHoneypot(e.target.value)}
+        />
+      </div>
       <div>
         <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF4EC] px-3 py-1 text-xs font-bold text-[var(--color-contrast-cta)]">
           <FileText className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />

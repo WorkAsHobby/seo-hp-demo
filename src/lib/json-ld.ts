@@ -1,7 +1,7 @@
+import type { ColumnArticle } from "@/lib/columns";
 import {
   canonicalUrl,
   getSiteSpec,
-  type ColumnArticleSpec,
   type ServiceSpec,
 } from "@/lib/site-spec";
 
@@ -108,20 +108,27 @@ export function breadcrumbJsonLd(entries: readonly BreadcrumbEntry[]): JsonLdNod
   };
 }
 
-export function articleJsonLd(article: ColumnArticleSpec): JsonLdNode {
+export function articleJsonLd(article: ColumnArticle): JsonLdNode {
   const spec = getSiteSpec();
+  const ogImagePath =
+    article.og_image?.trim() || spec.seo_aio.og_image || "/assets/og-default.png";
+  const imageUrl = ogImagePath.startsWith("http")
+    ? ogImagePath
+    : canonicalUrl(ogImagePath);
+
   return {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: article.title,
     description: article.seo_meta.description,
+    image: imageUrl,
     datePublished: article.published_at,
     dateModified: article.updated_at,
     inLanguage: "ja",
     mainEntityOfPage: canonicalUrl(`/column/${article.slug}/`),
     author: {
       "@type": "Organization",
-      name: spec.company_profile.legal_name,
+      name: article.author || spec.company_profile.legal_name,
     },
     publisher: {
       "@type": "Organization",

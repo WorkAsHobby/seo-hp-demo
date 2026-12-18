@@ -4,6 +4,7 @@ import { ArrowRight, Check } from "lucide-react";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CtaBand } from "@/components/cta-band";
 import { SiteShell } from "@/components/site-shell";
+import { getPublishedColumns } from "@/lib/columns";
 import { breadcrumbJsonLd, organizationJsonLd } from "@/lib/json-ld";
 import { buildPageMetadata } from "@/lib/metadata";
 import {
@@ -91,7 +92,15 @@ export default async function CaseCatchAllPage({
         <section className="section-pad bg-[var(--color-surface-tint)]">
           <div className="container-main">
             {hasCases ? (
-              <div className="grid gap-6 md:grid-cols-3">
+              <div
+                className={`grid gap-6 ${
+                  spec.cases.length === 1
+                    ? "md:grid-cols-1"
+                    : spec.cases.length === 2
+                      ? "md:grid-cols-2"
+                      : "md:grid-cols-3"
+                }`}
+              >
                 {spec.cases.map((item) => (
                   <Link
                     key={item.slug}
@@ -131,7 +140,15 @@ export default async function CaseCatchAllPage({
                 ))}
               </div>
             ) : serviceModels.length > 0 ? (
-              <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              <div
+                className={`grid gap-6 ${
+                  serviceModels.length === 1
+                    ? "md:grid-cols-1"
+                    : serviceModels.length === 2
+                      ? "md:grid-cols-2"
+                      : "md:grid-cols-2 lg:grid-cols-3"
+                }`}
+              >
                 {serviceModels.map((model) => (
                   <Link
                     key={model.slug}
@@ -201,8 +218,10 @@ export default async function CaseCatchAllPage({
       .map((s) => getServiceBySlug(s))
       .filter((s): s is NonNullable<typeof s> => Boolean(s));
     const otherCases = spec.cases.filter((c) => c.slug !== item.slug);
-    const relatedColumns = spec.column_config.articles_meta.filter((a) =>
-      (item.related_column_slugs ?? []).includes(a.slug),
+    const relatedColumns = getPublishedColumns().filter(
+      (a) =>
+        (item.related_column_slugs ?? []).includes(a.slug) ||
+        (a.related_case_slugs ?? []).includes(item.slug),
     );
 
     const breadcrumbs = [
