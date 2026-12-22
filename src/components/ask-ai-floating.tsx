@@ -36,16 +36,17 @@ export function AskAiFloating(props: AskAiFloatingProps) {
 
   useEffect(() => {
     if (!open) return;
-    const onDown = (e: MouseEvent) => {
+    const onDown = (e: PointerEvent) => {
       if (rootRef.current && !rootRef.current.contains(e.target as Node)) setOpen(false);
     };
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
     };
-    document.addEventListener("mousedown", onDown);
+    // タッチ端末（iOS Safari など）でも外側のタップで閉じるよう、mousedown ではなく pointerdown を使う
+    document.addEventListener("pointerdown", onDown);
     document.addEventListener("keydown", onKey);
     return () => {
-      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("pointerdown", onDown);
       document.removeEventListener("keydown", onKey);
     };
   }, [open]);
@@ -100,7 +101,7 @@ export function AskAiFloating(props: AskAiFloatingProps) {
               type="button"
               onClick={() => setOpen(false)}
               aria-label="閉じる"
-              className="mt-3 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[var(--color-text-muted)] hover:bg-[var(--color-surface-tint)]"
+              className="mt-2 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[var(--color-text-muted)] hover:bg-[var(--color-surface-tint)]"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
