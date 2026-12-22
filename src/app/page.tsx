@@ -600,7 +600,7 @@ export default function HomePage() {
                   提供サービス・標準料金
                 </h2>
                 <p className="mt-2 text-sm text-[var(--color-text-muted)]">
-                  優先度の高い1業務から小さく始め、現場で毎日回る仕組みを定着させます。
+                  優先度の高い業務から小さく始め、現場で毎日回る仕組みを定着させます。
                 </p>
               </div>
               <Link

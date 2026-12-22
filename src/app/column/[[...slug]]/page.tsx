@@ -300,7 +300,7 @@ export default async function ColumnCatchAllPage({
                   {ctaOverride?.badge || "初回30分無料相談"}
                 </p>
                 <p className="mt-1 text-base font-bold">
-                  {ctaOverride?.heading || "貴社の優先1業務を一緒に整理しませんか"}
+                  {ctaOverride?.heading || "貴社の優先する業務を一緒に整理しませんか"}
                 </p>
                 <Link
                   href={ctaOverride?.primary_url || spec.forms.customer_contact.url}
