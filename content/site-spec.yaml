@@ -280,9 +280,9 @@ metrics_before_after:
   section_heading: "業務の型化から確実に定着させる標準構造と、3つの支援モデル"
   footnote: "※掲載している3件は特定企業の導入実績ではなく、WorkAsHobbyが標準設計する対象業務ごとの支援モデル・対応業務例です。実際の期間・確認指標は貴社の業務実態に合わせて初回設計します。"
   company_metrics_4up:
-    - label: "標準着手スコープ"
-      value: "1"
-      unit: "業務"
+    - label: "標準の対象業務"
+      value: "1以上"
+      unit: "業務の型化"
     - label: "定着・自走の基本期間"
       value: "6"
       unit: "か月"
