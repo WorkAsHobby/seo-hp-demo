@@ -1,4 +1,6 @@
+import { AskAiWidget } from "@/components/ask-ai-widget";
 import { JsonLdScripts } from "@/components/json-ld";
+import { MobileActionBar } from "@/components/mobile-action-bar";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import type { JsonLdNode } from "@/lib/json-ld";
@@ -39,6 +41,10 @@ export function SiteShell({
         {children}
       </main>
       <SiteFooter minimal={minimalChrome} />
+      {!minimalChrome && spec.header.mobile_action_bar === true ? (
+        <MobileActionBar primary={spec.header.primary_cta} secondary={spec.header.secondary_cta} />
+      ) : null}
+      {!minimalChrome ? <AskAiWidget /> : null}
     </div>
   );
 }

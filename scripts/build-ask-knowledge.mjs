@@ -1,5 +1,5 @@
 // 「AIに質問する（埋め込み型・追加スキル）」の答えの元を、site-spec.yaml の公開済みの記載だけから作る。
-// ask_ai.chat.enabled が true のときだけ public/ask-knowledge.json を出力し、false のときは削除する。
+// ask_ai.chat.enabled（追加・既定は無効）が true のときだけ public/ask-knowledge.json を出力し、false のときは削除する。
 import fs from "node:fs";
 import path from "node:path";
 import YAML from "yaml";
@@ -8,7 +8,7 @@ const root = process.cwd();
 const spec = YAML.parse(fs.readFileSync(path.join(root, "content", "site-spec.yaml"), "utf8"));
 const out = path.join(root, "public", "ask-knowledge.json");
 
-if (spec.ask_ai?.enabled !== true || spec.ask_ai?.chat?.enabled !== true) {
+if (spec.ask_ai?.chat?.enabled !== true) {
   fs.rmSync(out, { force: true });
   process.exit(0);
 }

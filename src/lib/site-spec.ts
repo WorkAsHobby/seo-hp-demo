@@ -331,6 +331,9 @@ export interface ConsultationTakeawaysSpec {
   }[];
 }
 
+export type AskAiProviderId = "chatgpt" | "claude" | "perplexity" | "google" | "gemini";
+
+/** 任意（追加）：ページの中で答えが返る埋め込み型。既定は無効 */
 export interface AskAiChatSpec {
   readonly enabled: boolean;
   readonly heading: string;
@@ -340,16 +343,44 @@ export interface AskAiChatSpec {
   readonly contact_label: string;
 }
 
-export interface AskAiSpec {
+/** 任意（追加）：入力欄つきの帯。既定は無効 */
+export interface AskAiInlineSpec {
   readonly enabled: boolean;
-  /** 任意（追加スキル）：ページの中で答えが返る埋め込み型 */
-  readonly chat?: AskAiChatSpec;
   readonly heading: string;
   readonly lead: string;
   readonly question_label: string;
   readonly default_question: string;
   readonly note: string;
-  readonly providers?: readonly ("chatgpt" | "claude" | "perplexity" | "gemini")[];
+}
+
+/**
+ * 「AIに聞く」ボタン（基本・追加費用なし）。全ページの左下に常に置かれる1つのボタンで、
+ * 押すとメニューが開き、事業の紹介と質問文があらかじめ入ったAIへのリンクが並ぶ。入力欄はない。
+ */
+export interface AskAiSpec {
+  readonly enabled: boolean;
+  /** ボタンの文字（例：AIに聞く） */
+  readonly button_label: string;
+  /** メニューの小さな見出し（例：＼サービスの一言／） */
+  readonly micro_label?: string;
+  /** メニューの見出し（例：○○のことを、AIに聞いてみてください。） */
+  readonly heading: string;
+  /** 見出しの下の一文 */
+  readonly lead: string;
+  /** 質問文に入れる、会社名（省略時は法人名）とサービスの一言 */
+  readonly company_name?: string;
+  readonly service_summary: string;
+  /** 質問文の本体（AIに聞いてほしいこと） */
+  readonly question: string;
+  /** 質問文に URL として添えるページ（サービス紹介・会社概要など） */
+  readonly reference_pages: readonly { readonly label: string; readonly url: string }[];
+  readonly providers?: readonly AskAiProviderId[];
+  /** メニュー下の注意書き。note_link の語（例：無料相談）がリンクになる */
+  readonly note: string;
+  readonly note_link?: { readonly label: string; readonly url: string };
+  /** 任意（追加）：入力欄つきの帯／ページの中で答える型。どちらも既定は無効 */
+  readonly inline?: AskAiInlineSpec;
+  readonly chat?: AskAiChatSpec;
 }
 
 export interface SiteSpec {
@@ -364,6 +395,8 @@ export interface SiteSpec {
     readonly nav_items: readonly { readonly label: string; readonly url: string }[];
     readonly primary_cta: CtaLink;
     readonly secondary_cta?: CtaLink;
+    /** スマートフォンの下部固定バー（主CTA・副CTA）を出すか */
+    readonly mobile_action_bar?: boolean;
     readonly exclude_noise: {
       readonly hide_search: boolean;
       readonly hide_rss: boolean;
