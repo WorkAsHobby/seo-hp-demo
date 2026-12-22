@@ -41,15 +41,20 @@ function buildUrl(id: AskAiProvider["id"], prompt: string): string {
 export function AskAiPanel(props: AskAiPanelProps) {
   const [question, setQuestion] = useState(props.defaultQuestion);
   const [copied, setCopied] = useState(false);
-  const prompt = props.promptTemplate.replace("{question}", question.trim() || props.defaultQuestion);
+  const [copyFailed, setCopyFailed] = useState(false);
+  const asked = question.trim() || props.defaultQuestion;
+  // 関数で置換する（質問に $& などが入っても特殊記号として解釈されない）
+  const prompt = props.promptTemplate.replace("{question}", () => asked);
 
   async function copyPrompt() {
     try {
       await navigator.clipboard.writeText(prompt);
       setCopied(true);
+      setCopyFailed(false);
       window.setTimeout(() => setCopied(false), 2500);
     } catch {
       setCopied(false);
+      setCopyFailed(true);
     }
   }
 
@@ -88,7 +93,7 @@ export function AskAiPanel(props: AskAiPanelProps) {
             onClick={p.id === "gemini" ? () => void copyPrompt() : undefined}
             className="btn-cta-secondary inline-flex min-h-[44px] items-center gap-1.5 px-4 text-sm"
           >
-            <span>{p.label}で聞く</span>
+            <span>{p.label}で聞く<span className="sr-only">（新しいタブで開きます）</span></span>
             <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           </a>
         ))}
@@ -105,7 +110,10 @@ export function AskAiPanel(props: AskAiPanelProps) {
           <span>{copied ? "質問文をコピーしました" : "質問文をコピー"}</span>
         </button>
       </div>
-      <p className="mt-4 text-xs leading-relaxed text-[var(--color-text-muted)]">{props.note}</p>
+      <p className="mt-3 text-xs font-bold text-[var(--color-contrast-cta)]" role="status" aria-live="polite">
+        {copyFailed ? "コピーできませんでした。質問文を選んで、手動でコピーしてください。" : ""}
+      </p>
+      <p className="mt-2 text-xs leading-relaxed text-[var(--color-text-muted)]">{props.note}</p>
     </div>
   );
 }

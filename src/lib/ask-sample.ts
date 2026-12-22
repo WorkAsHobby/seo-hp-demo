@@ -23,10 +23,11 @@ export function pickSampleAnswer(
 ): { readonly title: string; readonly text: string }[] {
   const q = grams(question);
   if (q.size === 0) return [];
-  // 行単位で質問との近さを見て、近い行だけを（出どころの見出しつきで）最大 4 行返す
-  const lines: { title: string; line: string; ratio: number }[] = [];
+  // 行単位で質問との近さを見て、近い行だけを（出どころの見出しつきで）最大 4 件（Q: の行は答えの行を添える）返す
+  const lines: { title: string; line: string; ratio: number; next?: string }[] = [];
   for (const c of knowledge.chunks) {
-    for (const line of c.text.split("\n")) {
+    const rows = c.text.split("\n");
+    for (const [i, line] of rows.entries()) {
       if (line.trim().length < 4) continue;
       const g = grams(`${c.title}${line}`);
       let hit = 0;
@@ -34,7 +35,7 @@ export function pickSampleAnswer(
         if (g.has(x)) hit += 1;
       });
       // 近さ（質問の2文字の組のうち含まれる割合）を、長い行ほど割り引く（短く的を射た行を優先する）
-      lines.push({ title: c.title, line, ratio: (hit / q.size) * (1 / (1 + line.length / 150)) });
+      lines.push({ title: c.title, line, next: line.startsWith("Q:") ? rows[i + 1] : undefined, ratio: (hit / q.size) * (1 / (1 + line.length / 150)) });
     }
   }
   const top = lines
@@ -42,6 +43,7 @@ export function pickSampleAnswer(
     .sort((a, b) => b.ratio - a.ratio)
     .slice(0, 4);
   const byTitle = new Map<string, string[]>();
-  for (const x of top) byTitle.set(x.title, [...(byTitle.get(x.title) ?? []), x.line]);
-  return [...byTitle.entries()].map(([title, text]) => ({ title, text: text.join("\n") }));
+  // 質問（Q:）の行が選ばれたときは、その答え（A:）の行も一緒に出す
+  for (const x of top) byTitle.set(x.title, [...(byTitle.get(x.title) ?? []), x.line, ...(x.next ? [x.next] : [])]);
+  return [...byTitle.entries()].map(([title, text]) => ({ title, text: [...new Set(text)].join("\n") }));
 }

@@ -69,6 +69,7 @@ export function AskAiChat(props: AskAiChatProps) {
         }
       }
     } catch {
+      resetTurnstile();
       setAnswer({ kind: "error", text: "通信に失敗しました。時間をおいて再度お試しください。" });
     } finally {
       setBusy(false);
@@ -110,10 +111,10 @@ export function AskAiChat(props: AskAiChatProps) {
         </button>
       </form>
 
+      <div role="status" aria-live="polite">
       {answer ? (
         <div
           className="mt-5 rounded-xl bg-[var(--color-surface-tint)] p-4 text-sm leading-[1.9] text-[var(--color-text-primary)]"
-          role="status"
           data-testid="ask-ai-answer"
         >
           {answer.kind === "sample" ? (
@@ -138,6 +139,7 @@ export function AskAiChat(props: AskAiChatProps) {
           ) : null}
         </div>
       ) : null}
+      </div>
     </div>
   );
 }
