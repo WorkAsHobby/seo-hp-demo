@@ -37,11 +37,11 @@ export function AskAiWidget() {
 
   const company = cfg.company_name?.trim() || spec.company_profile.legal_name;
   const site = canonicalUrl("/");
-  const refs = cfg.reference_pages.map((r) => `${r.label}：${canonicalUrl(r.url)}`).join(" ");
+  const refs = cfg.reference_pages.map((r) => `・${r.label} ${canonicalUrl(r.url)}`).join(" ");
   const prompt =
-    `${company}（${cfg.service_summary}）について、${cfg.question}` +
-    `公式サイトの次のページをもとに、日本語で答えてください。載っていないことは推測せず「載っていません」と答え、問い合わせ先を案内してください。 ` +
-    `公式サイト：${site}${refs ? ` ${refs}` : ""}`;
+    `${company}（${cfg.service_summary}）について知りたいことがあります。${cfg.question} ` +
+    `回答は、次の公式サイトのページに書かれている内容を根拠にして、日本語でお願いします。書かれていないことは推測せず、載っていない旨と問い合わせ先を伝えてください。 ` +
+    `参照ページ：・トップ ${site}${refs ? ` ${refs}` : ""}`;
 
   const ids = cfg.providers ?? ["chatgpt", "claude", "google"];
   const links: AskAiLink[] = ids.map((id) => ({

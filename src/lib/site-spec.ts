@@ -361,9 +361,9 @@ export interface AskAiSpec {
   readonly enabled: boolean;
   /** ボタンの文字（例：AIに聞く） */
   readonly button_label: string;
-  /** メニューの小さな見出し（例：＼サービスの一言／） */
+  /** メニューの小さな見出し（例：サービスの一言のご案内） */
   readonly micro_label?: string;
-  /** メニューの見出し（例：○○のことを、AIに聞いてみてください。） */
+  /** メニューの見出し（例：○○について、知りたいことをAIに尋ねてみませんか。） */
   readonly heading: string;
   /** 見出しの下の一文 */
   readonly lead: string;

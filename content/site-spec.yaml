@@ -904,11 +904,11 @@ forms:
 ask_ai:
   enabled: true
   button_label: "AIに聞く"
-  micro_label: "＼法人AI業務実装支援／"
-  heading: "WorkAsHobbyのことを、AIに聞いてみてください。"
-  lead: "AIが公式サイトの内容を要約してくれます。"
+  micro_label: "法人AI業務実装支援のご案内"
+  heading: "WorkAsHobbyについて、知りたいことをAIに尋ねてみませんか。"
+  lead: "公式サイトの情報をもとに、事業の概要や強みをAIがまとめます。"
   service_summary: "中堅・中小企業向けの法人AI業務実装支援・AIエージェント構築・AI社内定着支援"
-  question: "新規スタンダードを依頼すると、どんな支援・料金・契約条件になりますか。他の外部支援との違いと、依頼前に確認しておくとよいことも教えてください。"
+  question: "新規スタンダードを利用する場合の支援内容・費用・契約の流れを知りたいです。他の外部支援との違いと、相談前に整理しておくとよい点も説明してください。"
   reference_pages:
     - label: "サービス紹介"
       url: "/service/"
@@ -917,7 +917,7 @@ ask_ai:
     - label: "会社概要"
       url: "/company/"
   providers: [chatgpt, claude, google]
-  note: "AIの回答は内容を保証するものではありません。料金・契約の正式な内容は無料相談でご確認ください。"
+  note: "AIによる説明は参考情報です。正確な内容や料金・契約条件は、無料相談でお確かめください。"
   note_link:
     label: "無料相談"
     url: "/contact/"
