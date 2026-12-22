@@ -41,6 +41,8 @@ export function organizationJsonLd(): JsonLdNode {
       addressCountry: "JP",
     },
     description: cp.footer_aio_summary.body,
+    ...(cp.same_as && cp.same_as.length > 0 ? { sameAs: [...cp.same_as] } : {}),
+    ...(cp.knows_about && cp.knows_about.length > 0 ? { knowsAbout: [...cp.knows_about] } : {}),
   };
 }
 

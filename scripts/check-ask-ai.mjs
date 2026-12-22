@@ -26,6 +26,7 @@ const log = (s) => console.log(s);
 function textOf(html) {
   // ヘッダー・フッター（全ページ共通の文）は根拠に数えない。<main> があればその中だけを読む
   const main = html.match(/<main[\s\S]*?<\/main>/);
+  if (!main) warns.push("<main> の無いページがある（ヘッダー・フッターの共通文も根拠に数えてしまう）。書き出し済みサイトでは <main> がある前提");
   return (main ? main[0] : html)
     .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<svg[\s\S]*?<\/svg>/g, " ")
     .replace(/<[^>]+>/g, " ")
@@ -65,7 +66,10 @@ function checkEvidence(label, asks, pages, companyNames, serviceName) {
   // pages: [{label, url, text}]
   for (const key of asks) {
     const def = ASK_CATALOG[key];
-    const hits = pages.filter((pg) => def.pattern.test(pg.text));
+    // reference_pages の covers に項目を書いたページがあれば、そのページだけを根拠として確かめる（無ければ全ページから探す）
+    const declared = pages.filter((pg) => (pg.covers ?? []).includes(key));
+    const candidates = declared.length > 0 ? declared : pages;
+    const hits = candidates.filter((pg) => def.pattern.test(pg.text));
     if (hits.length > 0) log(`  ✔ ${key}（${def.ask}）：${hits.map((h) => `「${h.label}」`).join("")}に材料あり`);
     else errors.push(`${label}: 「${def.ask}」の材料が根拠ページのどこにも載っていない（探した材料：${def.keywords.join("・")}）。質問から外すか、根拠ページに載せる`);
   }
@@ -81,7 +85,8 @@ if (!cfg || cfg.enabled !== true) {
   process.exit(0);
 }
 
-const companyNames = [spec.company_profile.legal_name, spec.company_profile.brand_name].filter(Boolean);
+const companyNames = [cfg.company_name, spec.company_profile.legal_name, spec.company_profile.brand_name].filter(Boolean);
+const companyName = (cfg.company_name ?? "").trim() || spec.company_profile.legal_name;
 
 if (!wantVariants) {
   log("【標準の質問文】");
@@ -96,14 +101,19 @@ if (!wantVariants) {
       errors.push(`標準: 根拠ページ「${r.label}」（${r.url}）が ${path.relative(root, file)} に無い。先に npm run build を実行する`);
       continue;
     }
-    pages.push({ label: r.label, url: r.url, text: textOf(fs.readFileSync(file, "utf8")) });
+    pages.push({ label: r.label, url: r.url, covers: r.covers, text: textOf(fs.readFileSync(file, "utf8")) });
   }
-  checkEvidence("標準", included, pages, companyNames, cfg.service_name);
+  checkEvidence("標準", included, pages, [companyName], cfg.service_name);
   log(`\n質問文：${prompt}`);
 } else {
   for (const v of cfg.test_variants ?? []) {
     log(`【試験用：${v.label}】`);
     const asks = v.asks ?? resolveAsks(spec, cfg).included;
+    for (const key of asks) {
+      if (ASK_CATALOG[key] && !ASK_CATALOG[key].rule(spec)) {
+        warns.push(`${v.label}: 「${ASK_CATALOG[key].ask}」はこのサイトに根拠が無いが、別サイトのページを根拠にする試験用のため、相手ページの記載で判断する（記載が無ければ失敗）`);
+      }
+    }
     const vcfg = {
       ...cfg,
       company_name: v.company_name ?? cfg.company_name,
@@ -125,7 +135,7 @@ if (!wantVariants) {
           errors.push(`${v.label}: 根拠ページ「${r.label}」（${r.url}）が HTTP ${res.status}`);
           continue;
         }
-        pages.push({ label: r.label, url: r.url, text: textOf(await res.text()) });
+        pages.push({ label: r.label, url: r.url, covers: r.covers, text: textOf(await res.text()) });
       } catch (e) {
         errors.push(`${v.label}: 根拠ページ「${r.label}」（${r.url}）を取得できない（${e.message}）`);
       }

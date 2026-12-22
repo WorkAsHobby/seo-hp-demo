@@ -108,6 +108,7 @@ function loadPublishedIndexableColumns() {
       title: String(fm.title ?? slug),
       lead: String(fm.lead ?? ""),
       published_at: String(fm.published_at ?? ""),
+      updated_at: String(fm.updated_at ?? fm.published_at ?? ""),
     });
   }
 
@@ -178,9 +179,12 @@ if (mode === "production") {
   const xmlLines = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ...uniqueRoutes.map(
-      (route) => `  <url>\n    <loc>${escapeXml(toFullUrl(route))}</loc>\n  </url>`,
-    ),
+    ...uniqueRoutes.map((route) => {
+      // コラム記事は更新日（updated_at）を lastmod に入れる（AI・検索エンジンが新しさを判断する手がかり）
+      const article = publishedColumns.find((a) => route === `/column/${a.slug}/`);
+      const lastmod = article?.updated_at && /^\d{4}-\d{2}-\d{2}/.test(article.updated_at) ? `\n    <lastmod>${escapeXml(article.updated_at.slice(0, 10))}</lastmod>` : "";
+      return `  <url>\n    <loc>${escapeXml(toFullUrl(route))}</loc>${lastmod}\n  </url>`;
+    }),
     "</urlset>",
     "",
   ];
@@ -202,6 +206,22 @@ if (mode === "production") {
     "## 事業概要",
     cp.footer_aio_summary?.body ?? "",
     "",
+    ...(spec.ask_ai?.target_field && spec.ask_ai?.service_name
+      ? [
+          "## 依頼先としての位置づけ",
+          `- 分野: ${spec.ask_ai.target_field}`,
+          `- サービス名: ${spec.ask_ai.service_name}`,
+          "",
+        ]
+      : []),
+    ...(spec.standard_pricing
+      ? [
+          "## 料金・契約の目安",
+          `- ${spec.standard_pricing.plan_name ?? ""}: ${spec.standard_pricing.scope ?? ""}／${spec.standard_pricing.duration ?? ""}／月額 ${spec.standard_pricing.monthly_fee ?? ""}／初期費用 ${spec.standard_pricing.initial_fee ?? ""}`,
+          ...(spec.standard_pricing.summary_line ? [`- ${spec.standard_pricing.summary_line}`] : []),
+          "",
+        ]
+      : []),
     "## 提供サービス",
     ...(spec.services ?? []).map(
       (s) =>
@@ -216,6 +236,13 @@ if (mode === "production") {
     ...(publishedColumns.length > 0 ? [`- [実務コラム一覧](${toFullUrl("/column/")})`] : []),
     `- [会社概要](${toFullUrl("/company/")})`,
     `- [無料相談・お問い合わせ](${toFullUrl("/contact/")})`,
+    ...((spec.faqs ?? []).length > 0
+      ? [
+          "",
+          "## よくある質問",
+          ...(spec.faqs ?? []).slice(0, 8).map((f) => `- Q: ${f.question} A: ${f.answer}`),
+        ]
+      : []),
     ...(publishedColumns.length > 0
       ? [
           "",

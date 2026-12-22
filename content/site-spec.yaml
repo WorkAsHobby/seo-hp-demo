@@ -915,10 +915,13 @@ ask_ai:
   reference_pages:
     - label: "サービス紹介"
       url: "/service/"
+      covers: [scope, price]
     - label: "AI業務実装支援"
       url: "/service/ai/"
+      covers: [scope, price, contract]
     - label: "選ばれる理由と他社比較"
       url: "/reason/"
+      covers: [strength, checks]
     - label: "会社概要"
       url: "/company/"
   providers: [chatgpt, claude, google]
@@ -937,8 +940,10 @@ ask_ai:
       reference_pages:
         - label: "AI活用支援"
           url: "https://workashobby.com/ai"
+          covers: [scope, checks]
         - label: "AI業務コンサルティング（プランと料金）"
           url: "https://workashobby.com/ai-consulting/"
+          covers: [price, contract, strength]
         - label: "会社概要"
           url: "https://workashobby.com/about"
   # 以下は追加の部品（既定は無効）。必要になったときだけ enabled を true にする。

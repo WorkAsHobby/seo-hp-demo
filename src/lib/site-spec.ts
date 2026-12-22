@@ -363,6 +363,8 @@ export type AskAiKind = "scope" | "price" | "contract" | "strength" | "results" 
 export interface AskAiReferencePage {
   readonly label: string;
   readonly url: string;
+  /** 任意：このページが、どの聞く項目の根拠か。書くと検査（check:ask-ai）はそのページだけで材料を確かめる */
+  readonly covers?: readonly AskAiKind[];
 }
 
 /** 試験用の質問文（例：このサイトの代わりに本番のサイトのページを根拠にする）。/ask-ai-lab/ に表示される */

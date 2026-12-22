@@ -8,11 +8,11 @@
 /** 聞く項目の一覧。rule：サイトの設定に根拠があるか。pattern：根拠ページの本文に載っているべき材料（検査用）。keywords：その説明 */
 export const ASK_CATALOG = {
   scope: {
-    ask: "どんな支援内容になるか",
+    ask: "支援の内容",
     rule: (spec) => (spec.services ?? []).length > 0,
     ruleNote: "services が1件以上",
-    keywords: ["支援内容・提供内容・サービス内容など"],
-    pattern: /支援内容|提供内容|サービス内容|業務を|支援します|伴走/,
+    keywords: ["支援内容・提供範囲・成果物・進め方など"],
+    pattern: /支援内容|提供内容|サービス内容|提供範囲|支援範囲|成果物|進め方|支援の流れ/,
   },
   price: {
     ask: "費用の目安",
@@ -20,11 +20,11 @@ export const ASK_CATALOG = {
       Boolean(spec.standard_pricing?.monthly_fee) ||
       (spec.services ?? []).some((s) => s.pricing_guide?.display_text),
     ruleNote: "standard_pricing または services[].pricing_guide",
-    keywords: ["数字＋円（例：月額165,000円）"],
-    pattern: /[0-9０-９,，.]+(万)?円/,
+    keywords: ["料金・費用に結び付いた金額（例：月額30万円）"],
+    pattern: /(月額|料金|費用|総額|初期|年額)[^。]{0,24}[0-9０-９,，.]+(万)?円|[0-9０-９,，.]+(万)?円[^。]{0,12}(税込|税別|から|〜)/,
   },
   contract: {
-    ask: "契約期間とご相談から契約までの流れ",
+    ask: "契約期間と、相談から契約までの流れ",
     rule: (spec) =>
       (spec.flow?.steps ?? []).length > 0 ||
       (spec.services ?? []).some((s) => s.pricing_guide?.contract_term_note),
@@ -33,7 +33,7 @@ export const ASK_CATALOG = {
     pattern: /契約(期間|条件|の流れ)|契約まで|ご相談から|導入までの流れ|相談の流れ/,
   },
   strength: {
-    ask: "他社と比べた強み・違い",
+    ask: "選ぶ理由になる強みと独自性",
     rule: (spec) =>
       (spec.reasons?.comparison_table?.rows ?? []).length > 0 ||
       (spec.reasons?.zigzag_items ?? []).length > 0,
@@ -42,7 +42,7 @@ export const ASK_CATALOG = {
     pattern: /他社|比較|強み|選ばれる理由/,
   },
   results: {
-    ask: "支援先の成果や実績・事例",
+    ask: "導入企業での成果・実績・事例",
     // 実在の事例（cases）だけ。想定の支援モデル（service_models）は実績ではないので、実績が無いときは聞かない
     rule: (spec) => (spec.cases ?? []).length > 0,
     ruleNote: "cases が1件以上（想定の支援モデルは実績に数えない）",
@@ -50,7 +50,7 @@ export const ASK_CATALOG = {
     pattern: /導入事例|事例|実績/,
   },
   checks: {
-    ask: "依頼前に確認しておくとよいこと",
+    ask: "契約前に押さえておきたい点",
     rule: (spec) =>
       (spec.faqs ?? []).length > 0 ||
       (spec.services ?? []).some((s) => (s.fit_companies ?? []).length > 0),
@@ -98,9 +98,9 @@ export function buildAskAiPrompt(spec, opts) {
   const topUrl = opts.urlFor("/");
 
   const sentences = [
-    `${company}の${cfg.service_name}（${cfg.target_field}）を依頼するとしたら、どうなりますか。`,
-    askText ? `知りたいのは、${askText}です。` : "",
-    `${company}の公式サイトの${names}のページに書かれている内容を根拠に、同じ分野の他社と比べた特徴にも触れて、日本語でまとめてください。`,
+    `${company}の${cfg.service_name}（${cfg.target_field}）を、依頼先の候補として検討しています。`,
+    askText ? `次の点を、同じ分野の他社との違いにも触れながら教えてください：${askText}。` : "",
+    `回答の根拠は、次の公式ページの記載にしてください${names ? `（${names}）` : ""}。載っていない点は推測せず、載っていないとお伝えください。`,
     extra,
   ].filter(Boolean);
   const urlList = [`公式サイト ${topUrl}`, ...refs.map((r) => `${r.label} ${r.url}`)].join(" ／ ");
