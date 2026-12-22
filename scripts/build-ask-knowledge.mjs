@@ -45,7 +45,7 @@ if (sp) {
     sp.plan_name,
     sp.scope ? `範囲：${sp.scope}` : "",
     sp.duration ? `期間：${sp.duration}` : "",
-    sp.monthly_fee ? `月額：${sp.monthly_fee}${sp.monthly_tax_note ? `（${sp.monthly_tax_note}）` : ""}` : "",
+    sp.monthly_fee ? `月額：${sp.monthly_fee}${sp.monthly_tax_note ? `（${String(sp.monthly_tax_note).replace(/^[（(]|[）)]$/g, "")}）` : ""}` : "",
     sp.initial_fee ? `初期費用：${sp.initial_fee}` : "",
     sp.payment_note,
     sp.summary_line,

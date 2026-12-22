@@ -302,7 +302,7 @@ standard_pricing:
   monthly_tax_note: "（税込／月）"
   initial_fee: "330,000円（税込）"
   initial_fee_note: "一括払いの場合は初期費用330,000円を全額免除"
-  payment_note: "銀行振込またはカード分割対応（分割手数料はお客様負担）"
+  payment_note: "カード分割可（分割手数料はお客様負担）"
   summary_line: "対象業務の棚卸し・実装・確認ルール整備・操作手順書・現場定着・効果検証までを含む標準プランです。"
   additional_note: "対象業務の追加、期間変更、個別API開発や外部ツール実費が必要な場合は、着手前に見積書で明示します。"
   payment_options:
