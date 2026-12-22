@@ -26,7 +26,10 @@ const log = (s) => console.log(s);
 function textOf(html) {
   // ヘッダー・フッター（全ページ共通の文）は根拠に数えない。<main> があればその中だけを読む
   const main = html.match(/<main[\s\S]*?<\/main>/);
-  if (!main) warns.push("<main> の無いページがある（ヘッダー・フッターの共通文も根拠に数えてしまう）。書き出し済みサイトでは <main> がある前提");
+  if (!main) {
+    // 書き出し済みサイト（自分のサイト）では <main> が必須。実URL（--variants）の相手ページは警告にとどめる
+    (wantVariants ? warns : errors).push("<main> の無いページがある（ヘッダー・フッターの共通文も根拠に数えてしまうため、根拠として確かめられない）");
+  }
   return (main ? main[0] : html)
     .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<svg[\s\S]*?<\/svg>/g, " ")
     .replace(/<[^>]+>/g, " ")
