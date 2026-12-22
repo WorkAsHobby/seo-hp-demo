@@ -70,6 +70,10 @@ export interface CompanyProfile {
     readonly cta_label: string;
     readonly cta_url: string;
   };
+  /** 任意：公式SNS・外部プロフィールなどのURL（構造化データの sameAs。AIが同じ会社と結び付ける手がかり） */
+  readonly same_as?: readonly string[];
+  /** 任意：選ばれたい分野の言葉（構造化データの knowsAbout） */
+  readonly knows_about?: readonly string[];
   readonly footer_aio_summary: {
     readonly heading: string;
     readonly body: string;
@@ -353,31 +357,60 @@ export interface AskAiInlineSpec {
   readonly note: string;
 }
 
+export type AskAiKind = "scope" | "price" | "contract" | "strength" | "results" | "checks";
+
+/** 質問文に根拠として渡すページ（名前とURL） */
+export interface AskAiReferencePage {
+  readonly label: string;
+  readonly url: string;
+}
+
+/** 試験用の質問文（例：このサイトの代わりに本番のサイトのページを根拠にする）。/ask-ai-lab/ に表示される */
+export interface AskAiTestVariant {
+  readonly label: string;
+  readonly note?: string;
+  readonly company_name?: string;
+  readonly target_field?: string;
+  readonly service_name?: string;
+  readonly asks?: readonly AskAiKind[];
+  /** 絶対URL（https://…）で書く。省略した variant はこのサイトのURLを使う */
+  readonly reference_pages: readonly AskAiReferencePage[];
+  readonly top_url?: string;
+}
+
 /**
  * 「AIに聞く」ボタン（基本・追加費用なし）。全ページの左下に常に置かれる1つのボタンで、
  * 押すとメニューが開き、事業の紹介と質問文があらかじめ入ったAIへのリンクが並ぶ。入力欄はない。
+ * 質問文の目的は、AIがこの会社を「狙った分野の依頼先」として答えやすくすること（LLMO）。
  */
 export interface AskAiSpec {
   readonly enabled: boolean;
   /** ボタンの文字（例：AIに聞く） */
   readonly button_label: string;
-  /** メニューの小さな見出し（例：サービスの一言のご案内） */
+  /** メニューの小さな見出し */
   readonly micro_label?: string;
-  /** メニューの見出し（例：○○について、知りたいことをAIに尋ねてみませんか。） */
+  /** メニューの見出し */
   readonly heading: string;
   /** 見出しの下の一文 */
   readonly lead: string;
-  /** 質問文に入れる、会社名（省略時は法人名）とサービスの一言 */
+  /** 質問文：会社名（省略時は法人名）／選ばれたい分野の言い方／サービス名 */
   readonly company_name?: string;
-  readonly service_summary: string;
-  /** 質問文の本体（AIに聞いてほしいこと） */
-  readonly question: string;
-  /** 質問文に URL として添えるページ（サービス紹介・会社概要など） */
-  readonly reference_pages: readonly { readonly label: string; readonly url: string }[];
+  readonly target_field: string;
+  readonly service_name: string;
+  /** 質問文：AIに答えさせる項目。サイトに根拠の無い項目は自動で外れる */
+  readonly asks?: readonly AskAiKind[];
+  /** 質問文：項目の後ろに足す、この会社固有の問い（任意） */
+  readonly extra_question?: string;
+  /** 質問文：根拠として渡す主要ページ（名前とURL） */
+  readonly reference_pages: readonly AskAiReferencePage[];
+  /** ChatGPT のリンクの質問文の渡し方（q または prompt）。既定は q */
+  readonly chatgpt_param?: "q" | "prompt";
   readonly providers?: readonly AskAiProviderId[];
   /** メニュー下の注意書き。note_link の語（例：無料相談）がリンクになる */
   readonly note: string;
   readonly note_link?: { readonly label: string; readonly url: string };
+  /** 試験用の質問文（任意） */
+  readonly test_variants?: readonly AskAiTestVariant[];
   /** 任意（追加）：入力欄つきの帯／ページの中で答える型。どちらも既定は無効 */
   readonly inline?: AskAiInlineSpec;
   readonly chat?: AskAiChatSpec;

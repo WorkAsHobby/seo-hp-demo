@@ -326,7 +326,7 @@ services:
     name: "AI業務実装支援（AIコンサルティング・伴走）"
     short_summary: "対象業務の選定から実務テンプレート・業務連携の構築、確認ルール整備、現場定着まで、1個以上の業務の型化を一貫して伴走します。"
     icon_name: "cpu"
-    lead: "どの業務から始めるべきか決められない、導入したのに定着しないという法人向けに、元資料の整理から仕組み実装・定着・効果検証まで6か月で伴走します。"
+    lead: "営業資料では「AIの右腕 / AXC Pro」の名称でご案内しているサービスです。どの業務から始めるべきか決められない、導入したのに定着しないという法人向けに、元資料の整理から仕組み実装・定着・効果検証まで6か月で伴走します。"
     pains:
       - "どの業務からAIを使うと費用対効果が高いか社内で判断できない"
       - "集計・転記・報告書・提案書作成に毎週多くの時間を取られている"
@@ -900,18 +900,23 @@ forms:
 
 # 「AIに聞く」ボタン（基本・追加費用なし）：全ページの左下に常に置く1つのボタン。押すとメニューが開き、
 # 事業の紹介と質問文があらかじめ入ったAI（ChatGPT／Claude／Google AIモードなど）を新しいタブで開く。入力欄はない。
-# このサイトからAIへ情報は送られず、利用料も発生しない。表示するときだけ enabled を true にする。
+# 質問文の目的は、AIがこの会社を「狙った分野の依頼先」として答えやすくすること（LLMO）。
+# 質問文は target_field（選ばれたい分野の言い方）・service_name（サービス名）・asks（答えさせる項目）・reference_pages（根拠ページ）から作る。
+# asks は、サイトに根拠が無い項目（例：事例が無いのに「実績」）が自動で外れる。npm run check:ask-ai で根拠ページの記載を確かめる。
 ask_ai:
   enabled: true
   button_label: "AIに聞く"
   micro_label: "法人AI業務実装支援のご案内"
   heading: "WorkAsHobbyについて、知りたいことをAIに尋ねてみませんか。"
   lead: "公式サイトの情報をもとに、事業の概要や強みをAIがまとめます。"
-  service_summary: "中堅・中小企業向けの法人AI業務実装支援・AIエージェント構築・AI社内定着支援"
-  question: "新規スタンダードを利用する場合の支援内容・費用・契約の流れを知りたいです。他の外部支援との違いと、相談前に整理しておくとよい点も説明してください。"
+  target_field: "中堅・中小企業向けのAIコンサルティング"
+  service_name: "AI業務実装支援「AIの右腕 / AXC Pro」"
+  asks: [scope, price, contract, strength, results, checks]
   reference_pages:
     - label: "サービス紹介"
       url: "/service/"
+    - label: "AI業務実装支援"
+      url: "/service/ai/"
     - label: "選ばれる理由と他社比較"
       url: "/reason/"
     - label: "会社概要"
@@ -921,6 +926,21 @@ ask_ai:
   note_link:
     label: "無料相談"
     url: "/contact/"
+  # 試験用の質問文（/ask-ai-lab/ に表示）：このサイト（noindex のデモ）の代わりに、公開中の本番サイトのページを根拠にした版
+  test_variants:
+    - label: "本番サイト（workashobby.com）のページを根拠にする質問文"
+      note: "デモは検索に出ないため、AIが読める本番サイトのページで同じ型の質問を試す。本番サイトは変更しない。"
+      service_name: "AI業務コンサルティング"
+      target_field: "企業向けのAI活用支援"
+      asks: [scope, price, contract, strength, checks]
+      top_url: "https://workashobby.com/"
+      reference_pages:
+        - label: "AI活用支援"
+          url: "https://workashobby.com/ai"
+        - label: "AI業務コンサルティング（プランと料金）"
+          url: "https://workashobby.com/ai-consulting/"
+        - label: "会社概要"
+          url: "https://workashobby.com/about"
   # 以下は追加の部品（既定は無効）。必要になったときだけ enabled を true にする。
   # inline：入力欄つきの帯（訪問者が質問を入れて外部のAIを開く）／chat：ページの中で答える型（追加スキル「AIに質問する」）
   inline:
