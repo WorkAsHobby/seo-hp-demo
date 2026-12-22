@@ -3,6 +3,7 @@ import { ArrowRight, Check, FileText } from "lucide-react";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ComparisonTable } from "@/components/comparison-table";
 import { ConsultationTakeawaysStrip } from "@/components/consultation-takeaways-strip";
+import { AskAiSection } from "@/components/ask-ai-section";
 import { CtaBand } from "@/components/cta-band";
 import { FaqAccordion } from "@/components/faq-accordion";
 import { PricingCard } from "@/components/pricing-card";
@@ -369,6 +370,8 @@ export function ServiceLpView({ service }: ServiceLpViewProps) {
           ) : null}
         </div>
       </section>
+
+      <AskAiSection />
 
       <CtaBand />
     </SiteShell>

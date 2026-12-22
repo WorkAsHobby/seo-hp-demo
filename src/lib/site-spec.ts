@@ -331,8 +331,31 @@ export interface ConsultationTakeawaysSpec {
   }[];
 }
 
+export interface AskAiChatSpec {
+  readonly enabled: boolean;
+  readonly heading: string;
+  readonly lead: string;
+  readonly placeholder: string;
+  readonly unanswerable_text: string;
+  readonly contact_label: string;
+}
+
+export interface AskAiSpec {
+  readonly enabled: boolean;
+  /** 任意（追加スキル）：ページの中で答えが返る埋め込み型 */
+  readonly chat?: AskAiChatSpec;
+  readonly heading: string;
+  readonly lead: string;
+  readonly question_label: string;
+  readonly default_question: string;
+  readonly note: string;
+  readonly providers?: readonly ("chatgpt" | "claude" | "perplexity" | "gemini")[];
+}
+
 export interface SiteSpec {
   readonly schema_version: string;
+  /** 任意：「AIに聞く」ボタン（基本・追加費用なし） */
+  readonly ask_ai?: AskAiSpec;
   readonly company_profile: CompanyProfile;
   readonly brand_tokens: BrandTokens;
   readonly competitive_positioning: CompetitivePositioningSpec;

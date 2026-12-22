@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Check, FileText, MapPin } from "lucide-react";
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { AskAiSection } from "@/components/ask-ai-section";
 import { CtaBand } from "@/components/cta-band";
 import { FaqAccordion } from "@/components/faq-accordion";
 import { PromisesGrid } from "@/components/promises-grid";
@@ -342,6 +343,8 @@ export function SolutionLpView(props: SolutionLpViewProps) {
           ) : null}
         </div>
       </section>
+
+      <AskAiSection />
 
       <CtaBand />
     </SiteShell>

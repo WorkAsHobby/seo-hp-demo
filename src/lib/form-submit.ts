@@ -5,6 +5,21 @@ export interface FormSubmitResult {
   readonly ok: boolean;
   readonly mode: "demo" | "production";
   readonly errorMessage?: string;
+  /** 資料DLのみ：サーバーが発行した期限付きダウンロードURL（R2 配信時） */
+  readonly downloadUrl?: string;
+}
+
+export function readTurnstileToken(): string {
+  if (typeof document === "undefined") return "";
+  const input = document.querySelector<HTMLInputElement>('input[name="cf-turnstile-response"]');
+  return input?.value ?? "";
+}
+
+export function resetTurnstile(): void {
+  if (typeof window === "undefined") return;
+  const input = document.querySelector<HTMLInputElement>('input[name="cf-turnstile-response"]');
+  if (input) input.value = "";
+  (window as unknown as { turnstile?: { reset: () => void } }).turnstile?.reset();
 }
 
 export function isClientProductionMode(): boolean {
@@ -66,11 +81,13 @@ export async function submitFormPayload(
         channel,
         source_page: sourcePage,
         submitted_at: new Date().toISOString(),
+        turnstile_token: readTurnstileToken(),
         ...payload,
       }),
     });
 
     if (!res.ok) {
+      resetTurnstile();
       let serverError = "";
       try {
         const body = (await res.json()) as { error?: string; message?: string };
@@ -87,7 +104,16 @@ export async function submitFormPayload(
       };
     }
 
-    return { ok: true, mode: "production" };
+    let downloadUrl: string | undefined;
+    try {
+      const body = (await res.json()) as { download_url?: unknown };
+      if (typeof body.download_url === "string" && body.download_url.startsWith("/")) {
+        downloadUrl = body.download_url;
+      }
+    } catch {
+      // 本文なし・非JSONでも受付成功として扱う
+    }
+    return { ok: true, mode: "production", ...(downloadUrl ? { downloadUrl } : {}) };
   } catch {
     return {
       ok: false,

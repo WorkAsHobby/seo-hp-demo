@@ -7,6 +7,7 @@ import {
   FileText,
   MapPin,
 } from "lucide-react";
+import { AskAiSection } from "@/components/ask-ai-section";
 import { CtaBand } from "@/components/cta-band";
 import { FaqAccordion } from "@/components/faq-accordion";
 import { HeroUiMockup } from "@/components/hero-ui-mockup";
@@ -845,6 +846,8 @@ export default function HomePage() {
           </div>
         </section>
       ) : null}
+
+      <AskAiSection />
 
       <CtaBand
         heading={spec.cta_band.final_heading}
