@@ -13,7 +13,12 @@ export interface AskKnowledge {
 function grams(text: string): Set<string> {
   const clean = text.toLowerCase().replace(/[\s、。，．,.!！?？「」『』（）()・:：;；\-ー/]/g, "");
   const set = new Set<string>();
-  for (let i = 0; i < clean.length - 1; i += 1) set.add(clean.slice(i, i + 2));
+  for (let i = 0; i < clean.length - 1; i += 1) {
+    const g = clean.slice(i, i + 2);
+    // ひらがなだけの 2 文字（「です」「ください」の一部など）は意味が薄く、無関係な質問と偶然重なるので数えない
+    if (/^[ぁ-ん]{2}$/.test(g)) continue;
+    set.add(g);
+  }
   return set;
 }
 
@@ -24,7 +29,7 @@ export function pickSampleAnswer(
   const q = grams(question);
   if (q.size === 0) return [];
   // 行単位で質問との近さを見て、近い行だけを（出どころの見出しつきで）最大 4 件（Q: の行は答えの行を添える）返す
-  const lines: { title: string; line: string; ratio: number; next?: string }[] = [];
+  const lines: { title: string; line: string; ratio: number; raw: number; idx: number; next?: string }[] = [];
   for (const c of knowledge.chunks) {
     const rows = c.text.split("\n");
     for (const [i, line] of rows.entries()) {
@@ -35,15 +40,23 @@ export function pickSampleAnswer(
         if (g.has(x)) hit += 1;
       });
       // 近さ（質問の2文字の組のうち含まれる割合）を、長い行ほど割り引く（短く的を射た行を優先する）
-      lines.push({ title: c.title, line, next: line.startsWith("Q:") ? rows[i + 1] : undefined, ratio: (hit / q.size) * (1 / (1 + line.length / 150)) });
+      lines.push({ title: c.title, line, idx: i, raw: hit / q.size, next: line.startsWith("Q:") ? rows[i + 1] : undefined, ratio: (hit / q.size) * (1 / (1 + line.length / 150)) });
     }
   }
   const top = lines
-    .filter((x) => x.ratio >= 0.12)
+    .filter((x) => x.raw >= 0.3)
     .sort((a, b) => b.ratio - a.ratio)
     .slice(0, 4);
-  const byTitle = new Map<string, string[]>();
-  // 質問（Q:）の行が選ばれたときは、その答え（A:）の行も一緒に出す
-  for (const x of top) byTitle.set(x.title, [...(byTitle.get(x.title) ?? []), x.line, ...(x.next ? [x.next] : [])]);
-  return [...byTitle.entries()].map(([title, text]) => ({ title, text: [...new Set(text)].join("\n") }));
+  // 元の並びの順に、Q: の行は答え（A:）の行を添えて、同じ見出しにまとめる
+  const byTitle = new Map<string, { idx: number; line: string }[]>();
+  for (const x of top) {
+    const rows = byTitle.get(x.title) ?? [];
+    rows.push({ idx: x.idx, line: x.line });
+    if (x.next) rows.push({ idx: x.idx + 1, line: x.next });
+    byTitle.set(x.title, rows);
+  }
+  return [...byTitle.entries()].map(([title, rows]) => {
+    const uniq = new Map(rows.map((r) => [r.idx, r.line]));
+    return { title, text: [...uniq.entries()].sort((a, b) => a[0] - b[0]).map(([, l]) => l).join("\n") };
+  });
 }
