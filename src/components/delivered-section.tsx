@@ -20,7 +20,41 @@ export function DeliveredSection() {
       </h2>
       <p className="mt-2 text-sm leading-[1.85] text-[var(--color-text-muted)]">{delivered.lead}</p>
 
-      <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {delivered.pillars && delivered.pillars.length > 0 ? (
+        <div className="mt-6 grid gap-4 lg:grid-cols-3">
+          {delivered.pillars.map((pillar, idx) => (
+            <article
+              key={pillar.title}
+              className="rounded-2xl border border-[var(--color-border-subtle)] bg-white p-6 sm:p-7"
+            >
+              <span className="font-num text-2xl font-bold leading-none text-[var(--color-contrast-cta)]">
+                {String(idx + 1).padStart(2, "0")}
+              </span>
+              <h3 className="mt-3 text-lg font-bold leading-snug text-[var(--color-primary)]">
+                {pillar.title}
+              </h3>
+              <p className="mt-2.5 text-sm leading-[1.85] text-[var(--color-text-muted)]">{pillar.body}</p>
+              {pillar.quote ? (
+                <blockquote className="mt-4 border-l-2 border-[var(--color-contrast-cta)] pl-4 text-sm leading-[1.85] text-[var(--color-text-primary)]">
+                  <p>{pillar.quote}</p>
+                  {pillar.quote_source ? (
+                    <footer className="mt-1.5 text-xs text-[var(--color-text-muted)]">
+                      {pillar.quote_source}
+                      <DraftMark />
+                    </footer>
+                  ) : null}
+                </blockquote>
+              ) : null}
+            </article>
+          ))}
+        </div>
+      ) : null}
+
+      {delivered.items_heading ? (
+        <h3 className="mt-10 text-base font-bold text-[var(--color-primary)]">{delivered.items_heading}</h3>
+      ) : null}
+
+      <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {delivered.items.map((item) => (
           <article
             key={item.title}

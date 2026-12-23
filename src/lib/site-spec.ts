@@ -530,6 +530,13 @@ export interface SiteSpec {
       readonly heading: string;
       readonly lead: string;
       readonly note?: string;
+      readonly pillars?: readonly {
+        readonly title: string;
+        readonly body: string;
+        readonly quote?: string;
+        readonly quote_source?: string;
+      }[];
+      readonly items_heading?: string;
       readonly items: readonly {
         readonly title: string;
         readonly body: string;
