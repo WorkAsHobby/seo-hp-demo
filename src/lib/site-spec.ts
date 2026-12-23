@@ -635,6 +635,10 @@ export interface SiteSpec {
       readonly title: string;
       readonly body: string;
     }[];
+    readonly terms_sections_previous: readonly {
+      readonly title: string;
+      readonly body: string;
+    }[];
   };
 }
 
