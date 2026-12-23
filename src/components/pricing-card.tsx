@@ -18,8 +18,8 @@ export function PricingCard({ id, showCta = true }: PricingCardProps) {
       className="overflow-hidden rounded-2xl border border-[var(--color-border-subtle)] bg-white shadow-[0_8px_32px_rgba(19,41,75,0.05)]"
     >
       <div className="brand-accent-rule w-full" />
-      <div className="grid gap-8 p-6 sm:p-9 lg:grid-cols-12 lg:items-start">
-        <div className="lg:col-span-7">
+      <div className="grid grid-cols-1 gap-8 p-6 sm:p-9 lg:grid-cols-12 lg:items-start">
+        <div className="min-w-0 lg:col-span-7">
           <span className="inline-block rounded-full bg-[var(--color-primary)] px-3 py-1 text-xs font-semibold text-white">
             標準料金プラン
           </span>
@@ -89,6 +89,23 @@ export function PricingCard({ id, showCta = true }: PricingCardProps) {
             </div>
           ) : null}
 
+          {pricing.contract_facts && pricing.contract_facts.length > 0 ? (
+            <dl className="mt-5 grid gap-3 rounded-xl border border-[var(--color-border-subtle)] bg-white p-4 sm:grid-cols-3">
+              {pricing.contract_facts.map((fact) => (
+                <div key={fact.label}>
+                  <dt className="text-xs font-semibold text-[var(--color-text-muted)]">{fact.label}</dt>
+                  <dd className="mt-1 text-xs font-bold leading-relaxed text-[var(--color-text-primary)]">
+                    {fact.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          ) : null}
+
+          {pricing.contract_note ? (
+            <p className="mt-3 text-xs leading-relaxed text-[var(--color-text-muted)]">{pricing.contract_note}</p>
+          ) : null}
+
           {pricing.additional_note ? (
             <p className="mt-4 text-xs leading-relaxed text-[var(--color-text-muted)]">
               ※ {pricing.additional_note}
@@ -96,7 +113,7 @@ export function PricingCard({ id, showCta = true }: PricingCardProps) {
           ) : null}
         </div>
 
-        <div className="rounded-xl border border-[var(--color-border-subtle)] bg-[var(--color-surface-tint)] p-6 lg:col-span-5">
+        <div className="min-w-0 rounded-xl border border-[var(--color-border-subtle)] bg-[var(--color-surface-tint)] p-6 lg:col-span-5">
           <p className="text-xs font-semibold text-[var(--color-text-muted)]">
             月額料金目安
           </p>

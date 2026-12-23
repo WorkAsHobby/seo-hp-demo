@@ -1,4 +1,5 @@
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { DraftMark } from "@/components/draft-mark";
 import { SiteShell } from "@/components/site-shell";
 import { breadcrumbJsonLd, organizationJsonLd } from "@/lib/json-ld";
 import { buildPageMetadata } from "@/lib/metadata";
@@ -25,6 +26,7 @@ export default function TermsPage() {
         <div className="container-main max-w-3xl">
           <h1 className="text-2xl font-bold tracking-tight text-[var(--color-primary)] sm:text-3xl">
             {spec.pages_meta.terms.h1}
+            {spec.legal_pages.terms_draft ? <DraftMark /> : null}
           </h1>
 
           <div className="mt-8 space-y-8">

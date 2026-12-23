@@ -155,6 +155,7 @@ export interface SupportPillarSpec {
 }
 
 export interface ServiceSpec {
+  readonly draft?: boolean;
   readonly slug: string;
   readonly url_path: string;
   readonly number: string;
@@ -217,6 +218,7 @@ export interface ServiceModelSpec {
 }
 
 export interface FaqSpec {
+  readonly draft?: boolean;
   readonly category: string;
   readonly question: string;
   readonly answer: string;
@@ -503,6 +505,8 @@ export interface SiteSpec {
     readonly payment_note: string;
     readonly summary_line: string;
     readonly additional_note?: string;
+    readonly contract_facts?: readonly { readonly label: string; readonly value: string }[];
+    readonly contract_note?: string;
     readonly payment_options?: readonly PaymentOptionSpec[];
   };
   readonly services: readonly ServiceSpec[];
@@ -520,6 +524,33 @@ export interface SiteSpec {
       readonly visual_asset?: string;
       readonly visual_alt?: string;
     }[];
+    readonly delivered?: {
+      readonly draft?: boolean;
+      readonly eyebrow?: string;
+      readonly heading: string;
+      readonly lead: string;
+      readonly note?: string;
+      readonly items: readonly {
+        readonly title: string;
+        readonly body: string;
+        readonly example?: string;
+        readonly example_draft?: boolean;
+        readonly draft?: boolean;
+      }[];
+      readonly plan_example_placeholders?: readonly string[];
+      readonly placeholder_text?: string;
+    };
+    readonly axes_comparison?: {
+      readonly title: string;
+      readonly subtitle: string;
+      readonly column_labels: readonly [string, string, string];
+      readonly rows: readonly {
+        readonly label: string;
+        readonly ours: string;
+        readonly others: string;
+      }[];
+      readonly footnote?: string;
+    };
     readonly comparison_table: {
       readonly title: string;
       readonly subtitle: string;
@@ -622,6 +653,7 @@ export interface SiteSpec {
     readonly terms: SeoMeta;
   };
   readonly legal_pages: {
+    readonly terms_draft?: boolean;
     readonly privacy_enacted_date: string;
     readonly privacy_articles: readonly {
       readonly title: string;

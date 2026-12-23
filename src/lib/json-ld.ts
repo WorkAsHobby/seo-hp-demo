@@ -13,6 +13,7 @@ export interface BreadcrumbEntry {
 }
 
 export interface SimpleFaq {
+  readonly draft?: boolean;
   readonly question: string;
   readonly answer: string;
 }
