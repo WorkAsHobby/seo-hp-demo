@@ -34,7 +34,7 @@ export default function LegalPage() {
                   <dt className="font-bold text-[var(--color-primary)]">
                     {row.label}
                   </dt>
-                  <dd className="text-[var(--color-text-muted)] sm:col-span-2">
+                  <dd className="whitespace-pre-line text-[var(--color-text-muted)] sm:col-span-2">
                     {row.value}
                   </dd>
                 </div>
