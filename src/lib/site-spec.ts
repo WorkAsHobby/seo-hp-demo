@@ -524,6 +524,20 @@ export interface SiteSpec {
       readonly visual_asset?: string;
       readonly visual_alt?: string;
     }[];
+    readonly voice_axes?: {
+      readonly draft?: boolean;
+      readonly title: string;
+      readonly subtitle: string;
+      readonly column_labels: readonly [string, string, string];
+      readonly rows: readonly {
+        readonly label: string;
+        readonly ask: string;
+        readonly ours: string;
+        readonly quote?: string;
+        readonly quote_source?: string;
+      }[];
+      readonly footnote?: string;
+    };
     readonly delivered?: {
       readonly draft?: boolean;
       readonly eyebrow?: string;
