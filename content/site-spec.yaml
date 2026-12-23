@@ -976,7 +976,7 @@ ask_ai:
   target_field: "中堅・中小企業向けのAIコンサルティング"
   service_name: "AI業務実装支援「AIの右腕 / AXC Pro」"
   asks: [scope, price, contract, strength, results, checks]
-  extra_question: "総額・定例・最低期間・手を動かす範囲の4点で見比べた違いも教えてください。"
+  extra_question: "総額・定例・最低期間・対応範囲の違いも教えてください。"
   reference_pages:
     - label: "サービス紹介"
       url: "/service/"
