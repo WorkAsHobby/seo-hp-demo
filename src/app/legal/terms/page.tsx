@@ -33,7 +33,7 @@ export default function TermsPage() {
                 <h2 className="text-lg font-bold text-[var(--color-primary)]">
                   {sec.title}
                 </h2>
-                <p className="mt-2.5 text-sm leading-[1.9] text-[var(--color-text-muted)]">
+                <p className="mt-2.5 whitespace-pre-line text-sm leading-[1.9] text-[var(--color-text-muted)]">
                   {sec.body}
                 </p>
               </section>
