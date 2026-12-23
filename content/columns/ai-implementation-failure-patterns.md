@@ -7,7 +7,7 @@ published_at: "2026-12-18"
 updated_at: "2026-12-18"
 reading_time_minutes: 5
 lead: "法人向け生成AIの契約や単発研修を実施したものの、一部社員がたまに使うだけで現場の手作業が変わらないという相談が増えています。本記事では、定着を阻む3つの原因と、実務で回り続ける仕組みへ変える設計手順を整理します。"
-author: "株式会社WorkAsHobby 実務支援チーム"
+author: "株式会社Work As Hobby 実務支援チーム"
 target_keyword: "法人 AI導入 定着 失敗 原因"
 search_intent: "informational"
 related_service_slugs:
