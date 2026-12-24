@@ -7,7 +7,7 @@ published_at: "2026-12-16"
 updated_at: "2026-12-18"
 reading_time_minutes: 6
 lead: "チャットやメール、スプレッドシート、広告管理画面を横断して動くAIエージェントは業務負荷を大きく減らせます。一方で、全自動を急ぐと誤通知や判断ミスへの不安から現場で使われなくなります。本記事では、実務で安全に定着する判断境界の設計手順を解説します。"
-author: "株式会社WorkAsHobby 実務支援チーム"
+author: "株式会社Work As Hobby 実務支援チーム"
 target_keyword: "AIエージェント 業務自動化 設計 判断境界"
 search_intent: "informational"
 related_service_slugs:

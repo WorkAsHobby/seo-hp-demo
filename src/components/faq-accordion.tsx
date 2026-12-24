@@ -1,4 +1,5 @@
 import { ChevronDown } from "lucide-react";
+import { DraftMark } from "@/components/draft-mark";
 import type { SimpleFaq } from "@/lib/json-ld";
 
 interface FaqAccordionProps {
@@ -15,7 +16,10 @@ export function FaqAccordion({ items }: FaqAccordionProps) {
               <span className="font-num mt-0.5 shrink-0 text-sm font-bold text-[var(--color-contrast-cta)]">
                 Q
               </span>
-              <span className="leading-snug">{item.question}</span>
+              <span className="leading-snug">
+                {item.question}
+                {item.draft ? <DraftMark /> : null}
+              </span>
             </span>
             <ChevronDown
               className="h-5 w-5 shrink-0 text-[var(--color-text-muted)] transition-transform duration-200 group-open:rotate-180"

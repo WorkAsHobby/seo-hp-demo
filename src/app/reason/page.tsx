@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { AxesComparison } from "@/components/axes-comparison";
 import { ComparisonTable } from "@/components/comparison-table";
+import { DeliveredSection } from "@/components/delivered-section";
 import { ConsultationTakeawaysStrip } from "@/components/consultation-takeaways-strip";
 import { CtaBand } from "@/components/cta-band";
 import { FaqAccordion } from "@/components/faq-accordion";
@@ -59,6 +61,8 @@ export default function ReasonPage() {
       <section className="section-pad bg-[var(--color-surface-tint)]">
         <div className="container-main space-y-12">
           <ComparisonTable />
+          <AxesComparison />
+          <DeliveredSection />
           <PromisesGrid
             canDoTitle={`${spec.company_profile.brand_name}がお約束できること`}
             cannotDoTitle="お約束できないこと・向いていないケース"

@@ -7,7 +7,7 @@ published_at: "2026-12-17"
 updated_at: "2026-12-18"
 reading_time_minutes: 6
 lead: "AI活用の外部支援には助成金AI研修型・助言中心の顧問型・AI受託開発型・大手AX/ツール型・実装つき伴走型の違いがあり、費用体系も大きく異なります。中堅・中小企業が自社に合う支援先を選ぶための比較軸と契約前チェック項目を整理します。"
-author: "株式会社WorkAsHobby 実務支援チーム"
+author: "株式会社Work As Hobby 実務支援チーム"
 target_keyword: "法人 AI活用支援 コンサル 選び方 費用相場"
 search_intent: "comparison"
 related_service_slugs:

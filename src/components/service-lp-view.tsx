@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { DraftMark } from "@/components/draft-mark";
 import { ArrowRight, Check, FileText } from "lucide-react";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ComparisonTable } from "@/components/comparison-table";
@@ -82,6 +83,7 @@ export function ServiceLpView({ service }: ServiceLpViewProps) {
             </span>
             <h1 className="mt-4 text-2xl font-bold leading-snug tracking-tight text-[var(--color-primary)] sm:text-4xl">
               {service.seo_meta.h1}
+              {service.draft ? <DraftMark /> : null}
             </h1>
             <p className="mt-4 text-[15px] leading-[1.85] text-[var(--color-text-muted)] md:text-base">
               {service.lead}
