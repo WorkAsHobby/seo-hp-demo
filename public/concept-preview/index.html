@@ -161,17 +161,20 @@
     .menu {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 24px;
       font-size: 13px;
       font-weight: 700;
       letter-spacing: 0.01em;
     }
 
     .menu a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding-inline: 2px;
       color: rgb(255 255 255 / 92%);
       text-decoration: none;
       white-space: nowrap;
-      padding-block: 8px;
       transition: color 160ms ease;
     }
 
@@ -269,13 +272,15 @@
     }
 
     .hero-sublink {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
       color: rgb(255 255 255 / 78%);
       font-size: 13px;
       font-weight: 600;
       text-decoration: underline;
       text-underline-offset: 0.34em;
       white-space: nowrap;
-      padding-block: 6px;
       transition: color 160ms ease;
     }
 
@@ -682,17 +687,18 @@
     }
 
     .closing-links {
-      margin-top: 6px;
+      margin-top: 4px;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 12px;
+      gap: 2px;
     }
 
     .closing-primary-link {
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      min-height: 44px;
       color: var(--color-brand-cyan);
       font-size: 14px;
       font-weight: 700;
@@ -705,7 +711,27 @@
       color: var(--color-surface-light);
     }
 
+    .closing-secondary-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      color: rgb(255 255 255 / 88%);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 0.34em;
+      transition: color 160ms ease;
+    }
+
+    .closing-secondary-link:hover {
+      color: var(--color-brand-cyan);
+    }
+
     .closing-top-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
       color: rgb(255 255 255 / 66%);
       font-size: 12px;
       font-weight: 600;
@@ -715,6 +741,236 @@
 
     .closing-top-link:hover {
       color: var(--color-surface-light);
+      text-decoration: underline;
+      text-underline-offset: 0.3em;
+    }
+
+    /* ======================================================================
+       Screen 4: Process (How support proceeds & what CEOs verify at each stage)
+       ====================================================================== */
+
+    .process-screen {
+      background-color: var(--color-surface-light);
+      color: var(--color-text-primary);
+    }
+
+    .process-screen a:focus-visible {
+      outline-color: var(--color-accent);
+    }
+
+    .process {
+      padding-block: 88px 92px;
+      display: grid;
+      gap: 40px;
+    }
+
+    .process-head {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 32px;
+      align-items: end;
+    }
+
+    .process-lead {
+      color: var(--color-text-muted);
+      font-size: 15px;
+      line-height: 1.85;
+      text-wrap: pretty;
+    }
+
+    .process-board {
+      border-top: 1px solid var(--color-primary);
+      border-bottom: 1px solid var(--color-primary);
+    }
+
+    .process-colheads {
+      display: grid;
+      grid-template-columns: 96px minmax(0, 1.04fr) minmax(0, 0.96fr);
+      gap: 28px;
+      padding: 14px 4px;
+      border-bottom: 1px solid var(--color-border-subtle);
+      color: var(--color-text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    .process-colhead-verify {
+      padding-left: 28px;
+      color: var(--color-accent);
+    }
+
+    .process-timeline {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .process-step {
+      position: relative;
+      display: grid;
+      grid-template-columns: 96px minmax(0, 1.04fr) minmax(0, 0.96fr);
+      gap: 28px;
+      align-items: start;
+      padding: 30px 4px;
+    }
+
+    .process-step + .process-step {
+      border-top: 1px solid var(--color-border-subtle);
+    }
+
+    .process-rail {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-top: 4px;
+    }
+
+    .process-dot {
+      position: relative;
+      z-index: 1;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 2px solid var(--color-accent);
+      background-color: var(--color-surface-light);
+      flex-shrink: 0;
+    }
+
+    .process-step:last-child .process-dot {
+      border-color: var(--color-contrast-cta);
+      background-color: var(--color-contrast-cta);
+      box-shadow: 0 0 0 4px rgb(201 77 40 / 16%);
+    }
+
+    .process-step:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      left: 9px;
+      top: 46px;
+      bottom: -34px;
+      width: 2px;
+      background-color: rgb(33 133 168 / 24%);
+      pointer-events: none;
+    }
+
+    .process-num {
+      font-family: var(--font-num);
+      font-variant-numeric: tabular-nums;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--color-accent);
+      letter-spacing: 0.02em;
+    }
+
+    .process-step:last-child .process-num {
+      color: var(--color-contrast-cta);
+    }
+
+    .process-main {
+      min-width: 0;
+    }
+
+    .process-title {
+      color: var(--color-primary);
+      font-size: clamp(20px, 1.75vw, 25px);
+      font-weight: 700;
+      line-height: 1.38;
+      letter-spacing: -0.03em;
+      word-break: auto-phrase;
+      text-wrap: balance;
+    }
+
+    .process-desc {
+      margin-top: 10px;
+      color: var(--color-text-muted);
+      font-size: 15px;
+      line-height: 1.82;
+      text-wrap: pretty;
+    }
+
+    .process-verify {
+      min-width: 0;
+      padding-left: 28px;
+      border-left: 1px solid var(--color-border-subtle);
+    }
+
+    .process-verify-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .process-verify-text {
+      color: var(--color-primary);
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.8;
+      text-wrap: pretty;
+    }
+
+    .process-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      padding-top: 4px;
+    }
+
+    .process-foot-note {
+      color: var(--color-text-muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .process-foot-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .process-foot-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      color: var(--color-accent);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 0.32em;
+      white-space: nowrap;
+      transition: color 160ms ease;
+    }
+
+    .process-foot-link:hover {
+      color: var(--color-primary);
+    }
+
+    .process-foot-top {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--color-text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 160ms ease;
+    }
+
+    .process-foot-top:hover {
+      color: var(--color-primary);
       text-decoration: underline;
       text-underline-offset: 0.3em;
     }
@@ -745,17 +1001,33 @@
       }
 
       .nav {
-        min-height: 64px;
-        gap: 12px;
+        min-height: auto;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding-top: 12px;
+        border-bottom: none;
+      }
+
+      .logo {
+        min-height: 44px;
+        padding-bottom: 10px;
       }
 
       .logo img {
-        width: 126px;
+        width: 132px;
       }
 
       .menu {
-        gap: 14px;
-        font-size: 12px;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 13px;
+        border-top: 1px solid rgb(255 255 255 / 14%);
+        border-bottom: 1px solid rgb(255 255 255 / 16%);
+      }
+
+      .menu a {
+        min-height: 44px;
       }
 
       .hero,
@@ -911,16 +1183,101 @@
       .closing-title {
         font-size: 24px;
       }
+
+      .process {
+        padding-block: 60px 68px;
+        gap: 28px;
+      }
+
+      .process-head {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .process-lead {
+        font-size: 14px;
+      }
+
+      .process-colheads {
+        display: none;
+      }
+
+      .process-step {
+        grid-template-columns: 26px minmax(0, 1fr);
+        gap: 12px;
+        padding: 24px 0;
+      }
+
+      .process-rail {
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        padding-top: 5px;
+      }
+
+      .process-num {
+        font-size: 13px;
+      }
+
+      .process-step:not(:last-child)::after {
+        left: 12px;
+        top: 66px;
+        bottom: -29px;
+      }
+
+      .process-title {
+        font-size: 19px;
+      }
+
+      .process-desc {
+        margin-top: 8px;
+        font-size: 14px;
+      }
+
+      .process-verify {
+        grid-column: 2;
+        margin-top: 2px;
+        padding: 12px 14px;
+        border-left: 2px solid var(--color-accent);
+        background-color: var(--color-surface-tint);
+        border-radius: 0 8px 8px 0;
+      }
+
+      .process-verify-label {
+        position: static;
+        width: auto;
+        height: auto;
+        margin: 0 0 6px;
+        overflow: visible;
+        clip: auto;
+        white-space: normal;
+        display: block;
+        color: var(--color-accent);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+      }
+
+      .process-verify-text {
+        font-size: 14px;
+        line-height: 1.75;
+      }
+
+      .process-foot {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
     }
 
     @media (max-width: 350px) {
       .logo img {
-        width: 108px;
+        width: 112px;
       }
 
       .menu {
-        gap: 10px;
-        font-size: 11px;
+        gap: 8px;
+        font-size: 12px;
       }
     }
 
@@ -933,7 +1290,10 @@
       .menu a,
       .hero-sublink,
       .closing-primary-link,
-      .closing-top-link {
+      .closing-secondary-link,
+      .closing-top-link,
+      .process-foot-link,
+      .process-foot-top {
         transition: none;
       }
     }
@@ -952,6 +1312,7 @@
         <nav class="menu" aria-label="ページ内の案内">
           <a href="#strengths">支援内容</a>
           <a href="#audience">対象となる企業</a>
+          <a href="#process">支援の進め方</a>
         </nav>
       </header>
 
@@ -1243,9 +1604,125 @@
                   <path d="m12 5 7 7-7 7"></path>
                 </svg>
               </a>
+              <a class="closing-secondary-link" href="#process">
+                <span>支援の進め方を見る</span>
+                <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 5v14"></path>
+                  <path d="m19 12-7 7-7-7"></path>
+                </svg>
+              </a>
               <a class="closing-top-link" href="#top">ページの先頭へ戻る</a>
             </div>
           </footer>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 4: Support Process -->
+    <section id="process" class="screen process-screen" aria-labelledby="process-heading">
+      <div class="process wrap">
+        <div class="process-head">
+          <div>
+            <p class="section-eyebrow">ご相談から定着まで</p>
+            <h2 id="process-heading" class="section-heading">支援の進め方</h2>
+          </div>
+          <p class="process-lead">
+            最初の対話から現場で使い続けるまで、各段階で経営者が確かめられることを順に進めます。
+          </p>
+        </div>
+
+        <div class="process-board">
+          <div class="process-colheads" aria-hidden="true">
+            <span>段階</span>
+            <span>進めること</span>
+            <span class="process-colhead-verify">経営者が確かめられること</span>
+          </div>
+
+          <ol class="process-timeline">
+            <li class="process-step">
+              <div class="process-rail" aria-hidden="true">
+                <span class="process-dot"></span>
+                <span class="process-num">01</span>
+              </div>
+              <div class="process-main">
+                <h3 class="process-title">いまの仕事を話す</h3>
+                <p class="process-desc">
+                  普段の業務や資料をもとに、現場の困りごとと変えたい業務の候補を整理します。
+                </p>
+              </div>
+              <div class="process-verify">
+                <p class="process-verify-label">経営者が確かめられること</p>
+                <p class="process-verify-text">
+                  どの場面に手作業や外注が集中し、何を変えたいかの全体像。
+                </p>
+              </div>
+            </li>
+
+            <li class="process-step">
+              <div class="process-rail" aria-hidden="true">
+                <span class="process-dot"></span>
+                <span class="process-num">02</span>
+              </div>
+              <div class="process-main">
+                <h3 class="process-title">先に変える仕事を決める</h3>
+                <p class="process-desc">
+                  売上・利益につながる業務を絞り込み、AIに任せる工程と人の判断箇所を揃えます。
+                </p>
+              </div>
+              <div class="process-verify">
+                <p class="process-verify-label">経営者が確かめられること</p>
+                <p class="process-verify-text">
+                  最初に着手する業務の優先順と、AIに任せる範囲・人が確認する境界。
+                </p>
+              </div>
+            </li>
+
+            <li class="process-step">
+              <div class="process-rail" aria-hidden="true">
+                <span class="process-dot"></span>
+                <span class="process-num">03</span>
+              </div>
+              <div class="process-main">
+                <h3 class="process-title">いつもの業務で試す</h3>
+                <p class="process-desc">
+                  御社の現場の仕事にAIを組み込み、日々の実務で動かしながら使いやすさを調整します。
+                </p>
+              </div>
+              <div class="process-verify">
+                <p class="process-verify-label">経営者が確かめられること</p>
+                <p class="process-verify-text">
+                  机上の例ではなく、御社の実際の仕事で使える手応えと直すべき点。
+                </p>
+              </div>
+            </li>
+
+            <li class="process-step">
+              <div class="process-rail" aria-hidden="true">
+                <span class="process-dot"></span>
+                <span class="process-num">04</span>
+              </div>
+              <div class="process-main">
+                <h3 class="process-title">自社で使い続けられる形にする</h3>
+                <p class="process-desc">
+                  日々の使い方と確認箇所を社内の手順として整え、現場で回し続けられる形にします。
+                </p>
+              </div>
+              <div class="process-verify">
+                <p class="process-verify-label">経営者が確かめられること</p>
+                <p class="process-verify-text">
+                  特定の人に頼らず、社内に残る使い方と確認ルールで自走できる状態。
+                </p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="process-foot">
+          <p class="process-foot-note">各段階で確認を挟みながら、御社の現場に合う形へ進めます。</p>
+          <div class="process-foot-links">
+            <a class="process-foot-link" href="#strengths">支援内容を見直す</a>
+            <a class="process-foot-top" href="#top">ページの先頭へ戻る</a>
+          </div>
         </div>
       </div>
     </section>
