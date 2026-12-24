@@ -179,7 +179,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 20px;
       border-bottom: 1px solid rgb(255 255 255 / 16%);
     }
 
@@ -188,6 +188,7 @@
       align-items: center;
       min-width: 0;
       text-decoration: none;
+      flex-shrink: 0;
     }
 
     .logo img {
@@ -198,9 +199,10 @@
     }
 
     .menu {
+      margin-left: auto;
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 18px;
       font-size: 13px;
       font-weight: 700;
       letter-spacing: 0.01em;
@@ -221,6 +223,28 @@
       color: var(--color-brand-cyan);
       text-decoration: underline;
       text-underline-offset: 0.32em;
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 9999px;
+      background-color: var(--color-contrast-cta);
+      color: var(--color-surface-light);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 160ms ease;
+    }
+
+    .nav-cta:hover {
+      background-color: var(--color-contrast-cta-hover);
     }
 
     .hero {
@@ -1779,12 +1803,311 @@
     }
 
     /* ======================================================================
+       Screen 8: Final Contact CTA, Application Flow & Site Footer
+       ====================================================================== */
+
+    .contact-screen {
+      color: var(--color-surface-light);
+      background-color: var(--color-surface-dark);
+      border-top: 1px solid rgb(255 255 255 / 12%);
+    }
+
+    .contact {
+      padding-block: 92px 84px;
+      display: flex;
+      flex-direction: column;
+      gap: 56px;
+    }
+
+    .contact-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: 48px;
+      align-items: center;
+    }
+
+    .contact-copy {
+      min-width: 0;
+    }
+
+    .contact-cue {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      color: var(--color-brand-cyan);
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: 0.01em;
+    }
+
+    .contact-cue-rule {
+      display: inline-block;
+      width: 24px;
+      height: 2px;
+      background-color: var(--color-brand-cyan);
+      flex-shrink: 0;
+    }
+
+    .contact-heading {
+      color: var(--color-surface-light);
+      font-size: clamp(32px, 3.4vw, 48px);
+      font-weight: 700;
+      line-height: 1.26;
+      letter-spacing: -0.05em;
+      text-wrap: balance;
+    }
+
+    .contact-lead {
+      max-width: 34em;
+      margin-top: 20px;
+      color: rgb(255 255 255 / 84%);
+      font-size: 16px;
+      line-height: 1.85;
+      text-wrap: pretty;
+    }
+
+    .contact-action-card {
+      min-width: 0;
+      padding: 32px 30px 28px;
+      border-radius: 14px;
+      background-color: var(--color-surface-dark-card);
+      border: 1px solid rgb(255 255 255 / 14%);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .contact-primary-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 54px;
+      padding: 14px 24px;
+      border-radius: 9999px;
+      background-color: var(--color-contrast-cta);
+      color: var(--color-surface-light);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      transition: background-color 160ms ease;
+    }
+
+    .contact-primary-cta:hover {
+      background-color: var(--color-contrast-cta-hover);
+    }
+
+    .contact-note {
+      color: rgb(255 255 255 / 78%);
+      font-size: 13px;
+      line-height: 1.65;
+      text-align: center;
+    }
+
+    .contact-secondary-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 46px;
+      padding: 11px 20px;
+      border-radius: 9999px;
+      border: 1px solid rgb(255 255 255 / 28%);
+      background-color: transparent;
+      color: var(--color-surface-light);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      text-decoration: none;
+      transition: border-color 160ms ease, color 160ms ease;
+    }
+
+    .contact-secondary-cta:hover {
+      border-color: var(--color-brand-cyan);
+      color: var(--color-brand-cyan);
+    }
+
+    .contact-flow {
+      padding-top: 48px;
+      border-top: 1px solid rgb(255 255 255 / 14%);
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      scroll-margin-top: 24px;
+    }
+
+    .contact-flow-head {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .contact-flow-eyebrow {
+      color: var(--color-brand-cyan);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .contact-flow-heading {
+      color: var(--color-surface-light);
+      font-size: clamp(20px, 2vw, 24px);
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: -0.02em;
+    }
+
+    .contact-steps {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .contact-step {
+      min-width: 0;
+      padding: 24px 22px 22px;
+      border-radius: 12px;
+      background-color: var(--color-surface-dark-card);
+      border: 1px solid rgb(255 255 255 / 14%);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .contact-step-num {
+      font-family: var(--font-num);
+      color: var(--color-brand-cyan);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    .contact-step-title {
+      margin: 0;
+      color: var(--color-surface-light);
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.45;
+      letter-spacing: -0.015em;
+    }
+
+    .contact-step-desc {
+      color: rgb(255 255 255 / 80%);
+      font-size: 14px;
+      line-height: 1.78;
+      text-wrap: pretty;
+    }
+
+    .contact-aux {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px 22px;
+      padding-top: 8px;
+    }
+
+    .contact-aux-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: rgb(255 255 255 / 84%);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: color 160ms ease;
+    }
+
+    .contact-aux-link:hover {
+      color: var(--color-brand-cyan);
+      text-decoration: underline;
+      text-underline-offset: 0.3em;
+    }
+
+    .site-footer {
+      color: rgb(255 255 255 / 82%);
+      background-color: #0C0D0F;
+      border-top: 1px solid rgb(255 255 255 / 14%);
+    }
+
+    .site-footer-inner {
+      padding-block: 30px 34px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px 32px;
+    }
+
+    .site-footer-brand {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 14px;
+    }
+
+    .site-footer-company {
+      color: var(--color-surface-light);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .site-footer-service {
+      color: rgb(255 255 255 / 76%);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .site-footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2px 22px;
+    }
+
+    .site-footer-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: rgb(255 255 255 / 82%);
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: color 160ms ease;
+    }
+
+    .site-footer-links a:hover {
+      color: var(--color-surface-light);
+      text-decoration: underline;
+      text-underline-offset: 0.3em;
+    }
+
+    /* ======================================================================
        Responsive breakpoints
        ====================================================================== */
 
     @media (max-width: 980px) {
+      .logo img {
+        width: 132px;
+      }
+
       .menu {
-        gap: 14px;
+        gap: 12px;
+        font-size: 12px;
+      }
+
+      .nav-cta {
+        padding: 0 14px;
+        font-size: 12px;
       }
 
       .hero,
@@ -1792,7 +2115,8 @@
       .audience-grid,
       .plans-head,
       .cases-head,
-      .faq-layout {
+      .faq-layout,
+      .contact-top {
         gap: 32px;
       }
 
@@ -1814,7 +2138,9 @@
       }
 
       .cases-grid,
-      .faq-layout {
+      .faq-layout,
+      .contact-top,
+      .contact-steps {
         grid-template-columns: 1fr;
       }
     }
@@ -1830,23 +2156,37 @@
 
       .nav {
         min-height: auto;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 10px 12px;
         padding-top: 12px;
         border-bottom: none;
       }
 
       .logo {
+        grid-column: 1;
+        grid-row: 1;
         min-height: 44px;
-        padding-bottom: 10px;
+        padding-bottom: 0;
       }
 
       .logo img {
-        width: 132px;
+        width: 128px;
+      }
+
+      .nav-cta {
+        grid-column: 2;
+        grid-row: 1;
+        min-height: 44px;
+        padding: 0 16px;
+        font-size: 13px;
       }
 
       .menu {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        margin-left: 0;
         display: grid;
         grid-template-columns: repeat(3, max-content);
         justify-content: start;
@@ -2250,11 +2590,80 @@
       .faq-foot {
         justify-content: flex-start;
       }
+
+      .contact {
+        padding-block: 64px 64px;
+        gap: 40px;
+      }
+
+      .contact-top {
+        gap: 24px;
+      }
+
+      .contact-cue {
+        font-size: 15px;
+        margin-bottom: 14px;
+      }
+
+      .contact-heading {
+        font-size: clamp(28px, 7.8vw, 38px);
+      }
+
+      .contact-lead {
+        margin-top: 14px;
+        font-size: 14px;
+      }
+
+      .contact-action-card {
+        padding: 24px 20px 22px;
+      }
+
+      .contact-flow {
+        padding-top: 36px;
+        gap: 18px;
+      }
+
+      .contact-steps {
+        gap: 14px;
+      }
+
+      .contact-step {
+        padding: 20px 18px;
+      }
+
+      .contact-step-title {
+        font-size: 16px;
+      }
+
+      .contact-step-desc {
+        font-size: 14px;
+      }
+
+      .contact-aux {
+        justify-content: flex-start;
+        gap: 4px 18px;
+      }
+
+      .site-footer-inner {
+        padding-block: 26px 34px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .site-footer-links {
+        gap: 2px 18px;
+      }
     }
 
     @media (max-width: 350px) {
       .logo img {
-        width: 112px;
+        width: 108px;
+      }
+
+      .nav-cta {
+        padding: 0 12px;
+        font-size: 12px;
       }
 
       .menu {
@@ -2266,12 +2675,17 @@
     @media (prefers-reduced-motion: reduce) {
       .cta-button,
       .menu a,
+      .nav-cta,
       .hero-sublink,
       .closing-primary-link,
       .closing-secondary-link,
       .closing-top-link,
       .process-foot-link,
-      .process-foot-top {
+      .process-foot-top,
+      .contact-primary-cta,
+      .contact-secondary-cta,
+      .contact-aux-link,
+      .site-footer-links a {
         transition: none;
       }
     }
@@ -2295,6 +2709,7 @@
           <a href="#cases">事例</a>
           <a href="#faq">よくある質問</a>
         </nav>
+        <a class="nav-cta" href="#contact">相談・申込み</a>
       </header>
 
       <section class="hero wrap" aria-labelledby="concept">
@@ -3071,12 +3486,102 @@
         </div>
 
         <div class="faq-foot">
+          <a class="process-foot-link" href="#contact">相談・申込みへ進む</a>
           <a class="process-foot-link" href="#plans">プランを確認する</a>
           <a class="process-foot-link" href="#cases">事例を見直す</a>
           <a class="process-foot-top" href="#top">ページの先頭へ戻る</a>
         </div>
       </div>
     </section>
+
+    <!-- Screen 8: Final Contact CTA & Application Flow -->
+    <section id="contact" class="screen contact-screen" aria-labelledby="contact-heading">
+      <div class="contact wrap">
+        <div class="contact-top">
+          <div class="contact-copy">
+            <p class="contact-cue">
+              <span class="contact-cue-rule" aria-hidden="true"></span>
+              <span>「これ、AIでできない？」</span>
+            </p>
+            <h2 id="contact-heading" class="contact-heading">その仕事から、本業を伸ばす。</h2>
+            <p class="contact-lead">
+              変えたい仕事をお聞かせください。売上や利益につながる業務から、どこにAIを組み込むかを整理します。
+            </p>
+          </div>
+
+          <div class="contact-action-card">
+            <a class="contact-primary-cta" href="https://workashobby.com/contact?service=ai">
+              <span>AI活用について相談する</span>
+              <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+            <p class="contact-note">公式のお問い合わせページが開きます。</p>
+            <a class="contact-secondary-cta" href="#application-flow">
+              <span>申込みの流れを見る</span>
+              <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 5v14"></path>
+                <path d="m19 12-7 7-7-7"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div id="application-flow" class="contact-flow" aria-labelledby="application-flow-heading">
+          <div class="contact-flow-head">
+            <p class="contact-flow-eyebrow">ご相談から開始まで</p>
+            <h3 id="application-flow-heading" class="contact-flow-heading">申込みの流れ</h3>
+          </div>
+
+          <ol class="contact-steps">
+            <li class="contact-step">
+              <span class="contact-step-num" aria-hidden="true">01</span>
+              <h4 class="contact-step-title">ご相談</h4>
+              <p class="contact-step-desc">
+                公式のお問い合わせページから、いま変えたい業務や課題をお知らせください。
+              </p>
+            </li>
+
+            <li class="contact-step">
+              <span class="contact-step-num" aria-hidden="true">02</span>
+              <h4 class="contact-step-title">対象業務とプランの整理</h4>
+              <p class="contact-step-desc">
+                お話を伺いながら、優先して取り組む業務と自社に合うプランを整理します。
+              </p>
+            </li>
+
+            <li class="contact-step">
+              <span class="contact-step-num" aria-hidden="true">03</span>
+              <h4 class="contact-step-title">ご契約（GMOサイン）・お支払い</h4>
+              <p class="contact-step-desc">
+                内容にご納得いただいたうえで、GMOサインで契約を締結し、お支払い後に支援を開始します。
+              </p>
+            </li>
+          </ol>
+
+          <div class="contact-aux">
+            <a class="contact-aux-link" href="#plans">プランを確認する</a>
+            <a class="contact-aux-link" href="#faq">よくある質問に戻る</a>
+            <a class="contact-aux-link" href="#top">ページの先頭へ戻る</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner wrap">
+      <div class="site-footer-brand">
+        <p class="site-footer-company">株式会社Work As Hobby</p>
+        <p class="site-footer-service">AIの右腕</p>
+      </div>
+      <nav class="site-footer-links" aria-label="法務情報とページ案内">
+        <a href="https://workashobby.com/legal">特定商取引法に基づく表記</a>
+        <a href="https://workashobby.com/privacy">プライバシーポリシー</a>
+        <a href="#top">ページの先頭へ</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>
