@@ -936,7 +936,7 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 16px;
+      gap: 4px 18px;
     }
 
     .process-foot-link {
@@ -976,18 +976,500 @@
     }
 
     /* ======================================================================
+       Screen 5: Plans & Pricing (Tint surface, 2-col monthly + lump/annual)
+       ====================================================================== */
+
+    .plans-screen {
+      background-color: var(--color-surface-tint);
+      color: var(--color-text-primary);
+    }
+
+    .plans-screen a:focus-visible {
+      outline-color: var(--color-accent);
+    }
+
+    .plans {
+      padding-block: 88px 96px;
+      display: grid;
+      gap: 44px;
+    }
+
+    .plans-head {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: 32px;
+      align-items: end;
+    }
+
+    .plans-lead {
+      color: var(--color-text-muted);
+      font-size: 15px;
+      line-height: 1.85;
+      text-wrap: pretty;
+    }
+
+    .plans-group {
+      display: grid;
+      gap: 20px;
+    }
+
+    .plans-group-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 24px;
+    }
+
+    .plans-group-title {
+      color: var(--color-primary);
+      font-size: clamp(20px, 1.8vw, 24px);
+      font-weight: 700;
+      line-height: 1.35;
+      letter-spacing: -0.025em;
+    }
+
+    .plans-group-note {
+      color: var(--color-text-muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .monthly-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .plan-card {
+      position: relative;
+      overflow: hidden;
+      background-color: var(--color-surface-light);
+      border: 1px solid var(--color-border-subtle);
+      border-radius: 16px;
+      padding: 32px 32px 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      box-shadow: 0 10px 30px rgb(18 18 19 / 4%);
+    }
+
+    .plan-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: linear-gradient(
+        90deg,
+        var(--color-accent) 0%,
+        var(--color-brand-cyan) 100%
+      );
+    }
+
+    .plan-card-pro::before {
+      background: linear-gradient(
+        90deg,
+        var(--color-contrast-cta) 0%,
+        var(--color-brand-cyan) 100%
+      );
+    }
+
+    .plan-card-head {
+      display: grid;
+      gap: 8px;
+    }
+
+    .plan-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .plan-term-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 11px;
+      border-radius: 9999px;
+      background-color: var(--color-surface-tint);
+      border: 1px solid var(--color-border-subtle);
+      color: var(--color-primary);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+
+    .plan-name {
+      color: var(--color-primary);
+      font-size: clamp(22px, 2vw, 26px);
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -0.03em;
+    }
+
+    .plan-fit {
+      color: var(--color-text-muted);
+      font-size: 14px;
+      line-height: 1.7;
+      text-wrap: pretty;
+    }
+
+    .plan-monthly-box {
+      padding: 18px 20px;
+      border-radius: 12px;
+      background-color: var(--color-surface-tint);
+      border: 1px solid var(--color-border-subtle);
+      display: grid;
+      gap: 4px;
+    }
+
+    .plan-price-label {
+      color: var(--color-text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .plan-price-main {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 6px;
+      color: var(--color-primary);
+      line-height: 1.2;
+    }
+
+    .plan-price-prefix {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .plan-price-num {
+      font-family: var(--font-num);
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(28px, 2.6vw, 34px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+
+    .plan-price-unit {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .plan-price-tax {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-text-muted);
+    }
+
+    .plan-price-sub {
+      color: var(--color-text-muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .plan-setup-row {
+      margin-top: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--color-border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 4px 12px;
+      font-size: 13px;
+    }
+
+    .plan-setup-key {
+      color: var(--color-text-muted);
+      font-weight: 600;
+    }
+
+    .plan-setup-val {
+      font-family: var(--font-num);
+      font-variant-numeric: tabular-nums;
+      color: var(--color-primary);
+      font-weight: 700;
+    }
+
+    .plan-initial {
+      display: grid;
+      gap: 10px;
+    }
+
+    .plan-initial-title {
+      color: var(--color-primary);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .plan-initial-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .plan-initial-case {
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--color-border-subtle);
+      background-color: var(--color-surface-light);
+      display: grid;
+      gap: 4px;
+    }
+
+    .plan-initial-case-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 4px 12px;
+    }
+
+    .plan-initial-date {
+      color: var(--color-accent);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .plan-initial-amount {
+      font-family: var(--font-num);
+      font-variant-numeric: tabular-nums;
+      color: var(--color-primary);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .plan-initial-amount span {
+      font-family: var(--font-ja);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--color-text-muted);
+      margin-left: 2px;
+    }
+
+    .plan-initial-detail {
+      color: var(--color-text-muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .plan-support {
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid var(--color-border-subtle);
+      color: var(--color-primary);
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.75;
+      text-wrap: pretty;
+    }
+
+    .monthly-rules {
+      background-color: var(--color-surface-light);
+      border: 1px solid var(--color-border-subtle);
+      border-radius: 14px;
+      padding: 22px 26px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .monthly-rules-title {
+      color: var(--color-primary);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .monthly-rules-list {
+      margin: 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .monthly-rule-row {
+      display: grid;
+      grid-template-columns: 168px minmax(0, 1fr);
+      gap: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--color-border-subtle);
+      font-size: 14px;
+      line-height: 1.75;
+    }
+
+    .monthly-rule-row dt {
+      color: var(--color-accent);
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .monthly-rule-row dd {
+      margin: 0;
+      color: var(--color-text-muted);
+      text-wrap: pretty;
+    }
+
+    .alt-plans-panel {
+      background-color: var(--color-surface-light);
+      border: 1px solid var(--color-border-subtle);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .alt-plans-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .alt-plan {
+      padding: 28px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .alt-plan + .alt-plan {
+      border-left: 1px solid var(--color-border-subtle);
+    }
+
+    .alt-plan-head {
+      display: grid;
+      gap: 8px;
+      justify-items: start;
+    }
+
+    .alt-plan-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      background-color: var(--color-surface-tint);
+      border: 1px solid var(--color-border-subtle);
+      color: var(--color-primary);
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .alt-plan-badge-accent {
+      background-color: var(--color-contrast-cta);
+      border-color: var(--color-contrast-cta);
+      color: var(--color-surface-light);
+    }
+
+    .alt-plan-title {
+      color: var(--color-primary);
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+    }
+
+    .alt-price-rows {
+      display: grid;
+      gap: 10px;
+      padding-block: 12px;
+      border-block: 1px solid var(--color-border-subtle);
+    }
+
+    .alt-price-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 4px 10px;
+    }
+
+    .alt-price-key {
+      color: var(--color-text-muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .alt-price-val {
+      font-family: var(--font-num);
+      font-variant-numeric: tabular-nums;
+      color: var(--color-primary);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .alt-price-val span {
+      font-family: var(--font-ja);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--color-text-muted);
+      margin-left: 2px;
+    }
+
+    .alt-plan-cond {
+      color: var(--color-primary);
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.7;
+    }
+
+    .alt-plan-desc {
+      color: var(--color-text-muted);
+      font-size: 13px;
+      line-height: 1.75;
+      text-wrap: pretty;
+    }
+
+    .plans-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      padding-top: 8px;
+      border-top: 1px solid var(--color-border-subtle);
+    }
+
+    .plans-foot-note {
+      color: var(--color-text-muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .plans-foot-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 18px;
+    }
+
+    /* ======================================================================
        Responsive breakpoints
        ====================================================================== */
 
     @media (max-width: 980px) {
       .hero,
       .pillars,
-      .audience-grid {
+      .audience-grid,
+      .plans-head {
         gap: 32px;
       }
 
       .diagram-panel {
         padding: 24px 22px;
+      }
+
+      .monthly-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .alt-plans-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .alt-plan + .alt-plan {
+        border-left: none;
+        border-top: 1px solid var(--color-border-subtle);
       }
     }
 
@@ -1020,8 +1502,8 @@
 
       .menu {
         justify-content: space-between;
-        gap: 12px;
-        font-size: 13px;
+        gap: 8px;
+        font-size: 12px;
         border-top: 1px solid rgb(255 255 255 / 14%);
         border-bottom: 1px solid rgb(255 255 255 / 16%);
       }
@@ -1268,6 +1750,61 @@
         align-items: flex-start;
         gap: 8px;
       }
+
+      .plans {
+        padding-block: 60px 68px;
+        gap: 32px;
+      }
+
+      .plans-head {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .plans-lead {
+        font-size: 14px;
+      }
+
+      .plan-card {
+        padding: 24px 20px 22px;
+        gap: 18px;
+      }
+
+      .plan-monthly-box {
+        padding: 16px;
+      }
+
+      .plan-price-num {
+        font-size: 28px;
+      }
+
+      .plan-initial-amount {
+        font-size: 18px;
+      }
+
+      .monthly-rules {
+        padding: 18px 18px;
+      }
+
+      .monthly-rule-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+        font-size: 13px;
+      }
+
+      .alt-plan {
+        padding: 22px 20px;
+      }
+
+      .alt-price-val {
+        font-size: 18px;
+      }
+
+      .plans-foot {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
     }
 
     @media (max-width: 350px) {
@@ -1276,8 +1813,8 @@
       }
 
       .menu {
-        gap: 8px;
-        font-size: 12px;
+        gap: 6px;
+        font-size: 11px;
       }
     }
 
@@ -1313,6 +1850,7 @@
           <a href="#strengths">支援内容</a>
           <a href="#audience">対象となる企業</a>
           <a href="#process">支援の進め方</a>
+          <a href="#plans">プラン</a>
         </nav>
       </header>
 
@@ -1720,7 +2258,229 @@
         <div class="process-foot">
           <p class="process-foot-note">各段階で確認を挟みながら、御社の現場に合う形へ進めます。</p>
           <div class="process-foot-links">
+            <a class="process-foot-link" href="#plans">プランを見る</a>
             <a class="process-foot-link" href="#strengths">支援内容を見直す</a>
+            <a class="process-foot-top" href="#top">ページの先頭へ戻る</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 5: Plans & Pricing -->
+    <section id="plans" class="screen plans-screen" aria-labelledby="plans-heading">
+      <div class="plans wrap">
+        <div class="plans-head">
+          <div>
+            <p class="section-eyebrow">料金と支援プラン</p>
+            <h2 id="plans-heading" class="section-heading">プラン</h2>
+          </div>
+          <p class="plans-lead">
+            現場をどこまで一緒に進めるかに合わせて選べる月払い2プランと、初期費用免除の6か月一括・年間プランをご用意しています。
+          </p>
+        </div>
+
+        <div class="plans-group">
+          <div class="plans-group-head">
+            <h3 class="plans-group-title">月払いプラン</h3>
+            <p class="plans-group-note">GMOサインで契約を締結した後、Stripeでお支払いいただきます。</p>
+          </div>
+
+          <div class="monthly-grid">
+            <article class="plan-card">
+              <div class="plan-card-head">
+                <div class="plan-meta-row">
+                  <span class="plan-term-badge">基本6か月・定例 月2回以上</span>
+                </div>
+                <h4 class="plan-name">スタンダードプラン</h4>
+                <p class="plan-fit">優先度の高い業務からAIの型をつくりたい企業向け</p>
+              </div>
+
+              <div class="plan-monthly-box">
+                <p class="plan-price-label">月額（開始月から）</p>
+                <p class="plan-price-main">
+                  <span class="plan-price-prefix">月</span>
+                  <span class="plan-price-num">165,000</span>
+                  <span class="plan-price-unit">円</span>
+                  <span class="plan-price-tax">（税込）</span>
+                </p>
+                <p class="plan-price-sub">月 150,000円（税抜）</p>
+                <div class="plan-setup-row">
+                  <span class="plan-setup-key">初期費用</span>
+                  <span class="plan-setup-val">330,000円（税込）</span>
+                </div>
+              </div>
+
+              <div class="plan-initial">
+                <p class="plan-initial-title">申込み時のお支払い（署名日で2通り）</p>
+                <div class="plan-initial-grid">
+                  <div class="plan-initial-case">
+                    <div class="plan-initial-case-head">
+                      <span class="plan-initial-date">署名日が1日〜15日（当月1日開始）</span>
+                      <span class="plan-initial-amount">495,000<span>円（税込）</span></span>
+                    </div>
+                    <p class="plan-initial-detail">初期費用 330,000円＋初月 165,000円</p>
+                  </div>
+                  <div class="plan-initial-case">
+                    <div class="plan-initial-case-head">
+                      <span class="plan-initial-date">署名日が16日〜月末（翌月1日開始）</span>
+                      <span class="plan-initial-amount">330,000<span>円（税込）</span></span>
+                    </div>
+                    <p class="plan-initial-detail">初期費用のみ。月額は翌月（開始月）から</p>
+                  </div>
+                </div>
+              </div>
+
+              <p class="plan-support">
+                業務を整理し、AIを活用して1個以上の業務を型化します。
+              </p>
+            </article>
+
+            <article class="plan-card plan-card-pro">
+              <div class="plan-card-head">
+                <div class="plan-meta-row">
+                  <span class="plan-term-badge">基本6か月・定例 毎週</span>
+                </div>
+                <h4 class="plan-name">プロプラン</h4>
+                <p class="plan-fit">設計からワークフロー実装・現場定着まで密に進めたい企業向け</p>
+              </div>
+
+              <div class="plan-monthly-box">
+                <p class="plan-price-label">月額（開始月から）</p>
+                <p class="plan-price-main">
+                  <span class="plan-price-prefix">月</span>
+                  <span class="plan-price-num">330,000</span>
+                  <span class="plan-price-unit">円</span>
+                  <span class="plan-price-tax">（税込）</span>
+                </p>
+                <p class="plan-price-sub">月 300,000円（税抜）</p>
+                <div class="plan-setup-row">
+                  <span class="plan-setup-key">初期費用</span>
+                  <span class="plan-setup-val">330,000円（税込）</span>
+                </div>
+              </div>
+
+              <div class="plan-initial">
+                <p class="plan-initial-title">申込み時のお支払い（署名日で2通り）</p>
+                <div class="plan-initial-grid">
+                  <div class="plan-initial-case">
+                    <div class="plan-initial-case-head">
+                      <span class="plan-initial-date">署名日が1日〜15日（当月1日開始）</span>
+                      <span class="plan-initial-amount">660,000<span>円（税込）</span></span>
+                    </div>
+                    <p class="plan-initial-detail">初期費用 330,000円＋初月 330,000円</p>
+                  </div>
+                  <div class="plan-initial-case">
+                    <div class="plan-initial-case-head">
+                      <span class="plan-initial-date">署名日が16日〜月末（翌月1日開始）</span>
+                      <span class="plan-initial-amount">330,000<span>円（税込）</span></span>
+                    </div>
+                    <p class="plan-initial-detail">初期費用のみ。月額は翌月（開始月）から</p>
+                  </div>
+                </div>
+              </div>
+
+              <p class="plan-support">
+                業務へのAI活用を設計し、ワークフローの実装と現場への定着を支援します。
+              </p>
+            </article>
+          </div>
+
+          <div class="monthly-rules">
+            <h4 class="monthly-rules-title">月払いの共通条件</h4>
+            <dl class="monthly-rules-list">
+              <div class="monthly-rule-row">
+                <dt>ご契約とお支払い</dt>
+                <dd>
+                  GMOサインで契約を締結した後、Stripeでお支払いいただきます。銀行振込をご希望の場合は、当社が案内する期日までにお振込みください（月額は各月、当社が案内する期日まで）。
+                </dd>
+              </div>
+              <div class="monthly-rule-row">
+                <dt>カード課金のタイミング</dt>
+                <dd>
+                  毎月1日に、最初の決済で登録したカードへ課金されます（日割りなし）。
+                </dd>
+              </div>
+              <div class="monthly-rule-row">
+                <dt>契約開始日と支援開始</dt>
+                <dd>
+                  署名日が1日〜15日の場合は当月1日、16日〜月末の場合は翌月1日が契約開始日となり、月額は開始月から発生します。実際の支援は、契約締結と入金・決済の確認後に開始します。
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="plans-group">
+          <div class="plans-group-head">
+            <h3 class="plans-group-title">一括払い・年間プラン</h3>
+            <p class="plans-group-note">一括払い・年間プランはいずれも銀行振込でのお支払いとなります。</p>
+          </div>
+
+          <div class="alt-plans-panel">
+            <div class="alt-plans-grid">
+              <article class="alt-plan">
+                <div class="alt-plan-head">
+                  <span class="alt-plan-badge alt-plan-badge-accent">初期費用 330,000円免除</span>
+                  <h4 class="alt-plan-title">6か月一括</h4>
+                </div>
+                <div class="alt-price-rows">
+                  <div class="alt-price-row">
+                    <span class="alt-price-key">スタンダード</span>
+                    <span class="alt-price-val">990,000<span>円（税込）</span></span>
+                  </div>
+                  <div class="alt-price-row">
+                    <span class="alt-price-key">プロ</span>
+                    <span class="alt-price-val">1,980,000<span>円（税込）</span></span>
+                  </div>
+                </div>
+                <p class="alt-plan-cond">基本6か月・初期費用 330,000円免除・銀行振込</p>
+                <p class="alt-plan-desc">
+                  スタンダード／プロの6か月分をまとめて銀行振込でお支払いいただくプランです。
+                </p>
+              </article>
+
+              <article class="alt-plan">
+                <div class="alt-plan-head">
+                  <span class="alt-plan-badge">年間契約・初期費用0円</span>
+                  <h4 class="alt-plan-title">ライトプラン</h4>
+                </div>
+                <div class="alt-price-rows">
+                  <div class="alt-price-row">
+                    <span class="alt-price-key">年一括</span>
+                    <span class="alt-price-val">660,000<span>円（税込）</span></span>
+                  </div>
+                </div>
+                <p class="alt-plan-cond">初期費用0円・月1回30分・銀行振込</p>
+                <p class="alt-plan-desc">
+                  社内に実装担当者がいる企業向け。打合せと相談を通じてAI導入・業務改善の進め方を助言します（実装作業はお客様側で実施）。
+                </p>
+              </article>
+
+              <article class="alt-plan">
+                <div class="alt-plan-head">
+                  <span class="alt-plan-badge">初期支援後の継続向け</span>
+                  <h4 class="alt-plan-title">年間AI相談</h4>
+                </div>
+                <div class="alt-price-rows">
+                  <div class="alt-price-row">
+                    <span class="alt-price-key">ご対象</span>
+                    <span class="alt-plan-cond">初期支援後の継続相談（ご担当者5名まで）</span>
+                  </div>
+                </div>
+                <p class="alt-plan-cond">年一括・銀行振込</p>
+                <p class="alt-plan-desc">
+                  初期支援を終えたあと、現場での活用を続けながら相談できる継続プランです。
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <div class="plans-foot">
+          <p class="plans-foot-note">お支払い方法や開始時期の詳細は、ご契約前にあらためてご案内します。</p>
+          <div class="plans-foot-links">
+            <a class="process-foot-link" href="#process">支援の進め方に戻る</a>
+            <a class="process-foot-link" href="#strengths">支援内容を確認する</a>
             <a class="process-foot-top" href="#top">ページの先頭へ戻る</a>
           </div>
         </div>
