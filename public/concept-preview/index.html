@@ -1443,14 +1443,226 @@
     }
 
     /* ======================================================================
+       Screen 6: Client Cases
+       ====================================================================== */
+
+    .cases-screen {
+      color: var(--color-text-primary);
+      background-color: var(--color-surface-light);
+      border-top: 1px solid var(--color-border-subtle);
+    }
+
+    .cases {
+      padding-block: 88px 96px;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    .cases-head {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 40px;
+      align-items: end;
+    }
+
+    .cases-lead {
+      color: var(--color-text-muted);
+      font-size: 15px;
+      line-height: 1.85;
+      text-wrap: pretty;
+    }
+
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .case-article {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      min-width: 0;
+      padding: 34px 32px 30px;
+      border-radius: 12px;
+      background-color: var(--color-surface-light);
+      border: 1px solid var(--color-border-subtle);
+      border-top: 3px solid var(--color-primary);
+    }
+
+    .case-header {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .case-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+    }
+
+    .case-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      background-color: rgb(33 133 168 / 10%);
+      color: #176885;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .case-client {
+      color: var(--color-text-muted);
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .case-title {
+      color: var(--color-primary);
+      font-size: clamp(22px, 2vw, 26px);
+      font-weight: 700;
+      line-height: 1.38;
+      letter-spacing: -0.03em;
+      text-wrap: balance;
+    }
+
+    .case-flow {
+      margin: 0;
+      display: grid;
+      border-top: 1px solid var(--color-border-subtle);
+    }
+
+    .case-flow-row {
+      display: grid;
+      grid-template-columns: 76px minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+      padding-block: 18px;
+      border-bottom: 1px solid var(--color-border-subtle);
+    }
+
+    .case-flow-label {
+      margin: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 28px;
+      padding: 2px 10px;
+      border-radius: 6px;
+      background-color: var(--color-surface-tint);
+      border: 1px solid var(--color-border-subtle);
+      color: var(--color-primary);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+
+    .case-flow-label-solution {
+      background-color: rgb(33 133 168 / 10%);
+      border-color: rgb(33 133 168 / 28%);
+      color: #176885;
+    }
+
+    .case-flow-text {
+      margin: 0;
+      color: var(--color-primary);
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.8;
+      text-wrap: pretty;
+    }
+
+    .case-voice {
+      margin: auto 0 0;
+      padding: 22px 22px 20px;
+      border-left: 3px solid var(--color-accent);
+      border-radius: 0 10px 10px 0;
+      background-color: var(--color-surface-tint);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .case-voice-label {
+      color: #176885;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .case-voice-context {
+      color: var(--color-text-muted);
+      font-size: 13px;
+      line-height: 1.75;
+      text-wrap: pretty;
+    }
+
+    .case-quote {
+      color: var(--color-primary);
+      font-size: clamp(18px, 1.55vw, 20px);
+      font-weight: 700;
+      line-height: 1.65;
+      letter-spacing: -0.02em;
+      text-wrap: pretty;
+    }
+
+    .case-voice-author {
+      color: var(--color-text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.6;
+    }
+
+    .case-voice-author cite {
+      font-style: normal;
+    }
+
+    .cases-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      padding-top: 8px;
+      border-top: 1px solid var(--color-border-subtle);
+    }
+
+    .cases-foot-note {
+      color: var(--color-text-muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .cases-foot-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 18px;
+    }
+
+    /* ======================================================================
        Responsive breakpoints
        ====================================================================== */
 
     @media (max-width: 980px) {
+      .menu {
+        gap: 16px;
+      }
+
       .hero,
       .pillars,
       .audience-grid,
-      .plans-head {
+      .plans-head,
+      .cases-head {
         gap: 32px;
       }
 
@@ -1469,6 +1681,10 @@
       .alt-plan + .alt-plan {
         border-left: none;
         border-top: 1px solid var(--color-border-subtle);
+      }
+
+      .cases-grid {
+        grid-template-columns: 1fr;
       }
     }
 
@@ -1500,15 +1716,21 @@
       }
 
       .menu {
-        justify-content: space-between;
-        gap: 8px;
-        font-size: 12px;
+        display: grid;
+        grid-template-columns: repeat(3, max-content);
+        justify-content: start;
+        column-gap: 22px;
+        row-gap: 0;
+        padding-block: 4px;
+        font-size: 13px;
         border-top: 1px solid rgb(255 255 255 / 14%);
         border-bottom: 1px solid rgb(255 255 255 / 16%);
       }
 
       .menu a {
         min-height: 44px;
+        min-width: 44px;
+        justify-content: flex-start;
       }
 
       .hero,
@@ -1804,6 +2026,57 @@
         align-items: flex-start;
         gap: 8px;
       }
+
+      .cases {
+        padding-block: 60px 72px;
+        gap: 28px;
+      }
+
+      .cases-head {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .cases-lead {
+        font-size: 14px;
+      }
+
+      .case-article {
+        padding: 24px 20px 22px;
+        gap: 20px;
+      }
+
+      .case-title {
+        font-size: 21px;
+      }
+
+      .case-flow-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding-block: 16px;
+      }
+
+      .case-flow-label {
+        width: fit-content;
+      }
+
+      .case-flow-text {
+        font-size: 14px;
+      }
+
+      .case-voice {
+        padding: 18px 16px 16px;
+      }
+
+      .case-quote {
+        font-size: 17px;
+      }
+
+      .cases-foot {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
     }
 
     @media (max-width: 350px) {
@@ -1812,8 +2085,8 @@
       }
 
       .menu {
-        gap: 6px;
-        font-size: 11px;
+        column-gap: 14px;
+        font-size: 12px;
       }
     }
 
@@ -1846,6 +2119,7 @@
           <a href="#audience">対象となる企業</a>
           <a href="#process">支援の進め方</a>
           <a href="#plans">プラン</a>
+          <a href="#cases">事例</a>
         </nav>
       </header>
 
@@ -2474,8 +2748,103 @@
         <div class="plans-foot">
           <p class="plans-foot-note">お支払い方法や開始時期の詳細は、ご契約前にあらためてご案内します。</p>
           <div class="plans-foot-links">
+            <a class="process-foot-link" href="#cases">事例を見る</a>
             <a class="process-foot-link" href="#process">支援の進め方に戻る</a>
             <a class="process-foot-link" href="#strengths">支援内容を確認する</a>
+            <a class="process-foot-top" href="#top">ページの先頭へ戻る</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 6: Client Cases -->
+    <section id="cases" class="screen cases-screen" aria-labelledby="cases-heading">
+      <div class="cases wrap">
+        <div class="cases-head">
+          <div>
+            <p class="section-eyebrow">導入企業の事例</p>
+            <h2 id="cases-heading" class="section-heading">事例</h2>
+          </div>
+          <p class="cases-lead">
+            実際に「AIの右腕」を導入いただいた企業様の事例です。どのような課題から始め、現場の仕組みをどう変えたかを、ご本人の声とあわせてまとめました。
+          </p>
+        </div>
+
+        <div class="cases-grid">
+          <article class="case-article">
+            <div class="case-header">
+              <div class="case-meta">
+                <span class="case-tag">導入事例</span>
+                <p class="case-client">SUGGEST株式会社 小林 英樹様</p>
+              </div>
+              <h3 class="case-title">店舗の経営数字を、ダッシュボードに</h3>
+            </div>
+
+            <dl class="case-flow">
+              <div class="case-flow-row">
+                <dt class="case-flow-label">課題</dt>
+                <dd class="case-flow-text">
+                  店舗の売上など、経営に必要な数字の確認に時間がかかっていた。
+                </dd>
+              </div>
+              <div class="case-flow-row">
+                <dt class="case-flow-label case-flow-label-solution">仕組み</dt>
+                <dd class="case-flow-text">
+                  売上などの経営数字を見られる、店舗の経営管理ダッシュボードを作成。
+                </dd>
+              </div>
+            </dl>
+
+            <figure class="case-voice">
+              <p class="case-voice-label">本人の声</p>
+              <p class="case-voice-context">
+                ダッシュボード作成後の変化について、小林様はこう振り返ります。
+              </p>
+              <blockquote class="case-quote">「時間的な工数がまず減ったなと思っています」</blockquote>
+              <figcaption class="case-voice-author"><cite>SUGGEST株式会社 小林 英樹様</cite></figcaption>
+            </figure>
+          </article>
+
+          <article class="case-article">
+            <div class="case-header">
+              <div class="case-meta">
+                <span class="case-tag">導入事例</span>
+                <p class="case-client">株式会社ADDICT ONE 亘理 修司様</p>
+              </div>
+              <h3 class="case-title">営業まわりの外注体制を見直す</h3>
+            </div>
+
+            <dl class="case-flow">
+              <div class="case-flow-row">
+                <dt class="case-flow-label">課題</dt>
+                <dd class="case-flow-text">
+                  営業まわりの仕事を外注しており、固定費がかかっていた。
+                </dd>
+              </div>
+              <div class="case-flow-row">
+                <dt class="case-flow-label case-flow-label-solution">仕組み</dt>
+                <dd class="case-flow-text">
+                  集客・営業・顧客対応を一つずつ見直し、営業まわりの業務にAIを取り入れた。
+                </dd>
+              </div>
+            </dl>
+
+            <figure class="case-voice">
+              <p class="case-voice-label">本人の声</p>
+              <p class="case-voice-context">
+                外注にかかる固定費が減ったと亘理様は振り返ります。
+              </p>
+              <blockquote class="case-quote">「そこのところはすごい大きかったです」</blockquote>
+              <figcaption class="case-voice-author"><cite>株式会社ADDICT ONE 亘理 修司様</cite></figcaption>
+            </figure>
+          </article>
+        </div>
+
+        <div class="cases-foot">
+          <p class="cases-foot-note">実際のご支援内容は、各社の業務内容や優先順位に合わせて設計します。</p>
+          <div class="cases-foot-links">
+            <a class="process-foot-link" href="#plans">プランを確認する</a>
+            <a class="process-foot-link" href="#process">支援の進め方を見る</a>
             <a class="process-foot-top" href="#top">ページの先頭へ戻る</a>
           </div>
         </div>
