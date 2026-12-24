@@ -11,6 +11,46 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "何をAI化するか決まっていなくても、相談できますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いまの業務を伺い、どの仕事から変えるかを整理します。社内に実装担当者がいない場合も、スタンダード・プロで業務への導入を支援します。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "定例の頻度はどのくらいですか？ 支援後も相談できますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "定例はスタンダードが月2回以上、プロが毎週、ライトが月1回30分です。初期支援後は、年間AI相談で継続してご相談いただけます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "月払いの契約開始日と、申込み時の支払いはどう決まりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "スタンダード・プロの月払いでは、署名日が1〜15日なら当月1日が契約開始日で初期費用と初月分、16日〜月末なら翌月1日が契約開始日で初期費用のみを申込み時にお支払いいただきます。実際の支援は、契約の締結と入金・決済を確認してから始めます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "月払いと6か月一括では、支払方法や初期費用がどう違いますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "スタンダード・プロの月払いは初期費用がかかり、GMOサインで契約を締結した後にStripeでお支払いいただきます（銀行振込をご希望の場合はご案内の期日まで）。6か月一括は初期費用が免除され、お支払いは銀行振込です。"
+          }
+        }
+      ]
+    }
+  </script>
   <style>
     :root {
       --color-primary: #121213;
@@ -160,7 +200,7 @@
     .menu {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 20px;
       font-size: 13px;
       font-weight: 700;
       letter-spacing: 0.01em;
@@ -1650,19 +1690,109 @@
     }
 
     /* ======================================================================
+       Screen 7: Frequently Asked Questions
+       ====================================================================== */
+
+    .faq-screen {
+      color: var(--color-text-primary);
+      background-color: var(--color-surface-tint);
+      border-top: 1px solid var(--color-border-subtle);
+    }
+
+    .faq {
+      padding-block: 88px 96px;
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    .faq-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.34fr) minmax(0, 0.66fr);
+      gap: 48px;
+      align-items: start;
+    }
+
+    .faq-side {
+      min-width: 0;
+    }
+
+    .faq-list {
+      min-width: 0;
+      background-color: var(--color-surface-light);
+      border: 1px solid var(--color-border-subtle);
+      border-radius: 12px;
+      padding: 4px 36px;
+    }
+
+    .faq-item {
+      padding-block: 28px;
+    }
+
+    .faq-item + .faq-item {
+      border-top: 1px solid var(--color-border-subtle);
+    }
+
+    .faq-q-row {
+      display: grid;
+      grid-template-columns: 26px minmax(0, 1fr);
+      gap: 12px;
+      align-items: baseline;
+    }
+
+    .faq-q-mark {
+      font-family: var(--font-num);
+      color: #176885;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: 0.02em;
+    }
+
+    .faq-q {
+      color: var(--color-primary);
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.55;
+      letter-spacing: -0.02em;
+      text-wrap: pretty;
+    }
+
+    .faq-a {
+      margin-top: 12px;
+      padding-left: 38px;
+      color: #3A3E47;
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.85;
+      text-wrap: pretty;
+    }
+
+    .faq-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px 18px;
+      padding-top: 12px;
+      border-top: 1px solid var(--color-border-subtle);
+    }
+
+    /* ======================================================================
        Responsive breakpoints
        ====================================================================== */
 
     @media (max-width: 980px) {
       .menu {
-        gap: 16px;
+        gap: 14px;
       }
 
       .hero,
       .pillars,
       .audience-grid,
       .plans-head,
-      .cases-head {
+      .cases-head,
+      .faq-layout {
         gap: 32px;
       }
 
@@ -1683,7 +1813,8 @@
         border-top: 1px solid var(--color-border-subtle);
       }
 
-      .cases-grid {
+      .cases-grid,
+      .faq-layout {
         grid-template-columns: 1fr;
       }
     }
@@ -2077,6 +2208,48 @@
         align-items: flex-start;
         gap: 8px;
       }
+
+      .faq {
+        padding-block: 60px 72px;
+        gap: 24px;
+      }
+
+      .faq-layout {
+        gap: 24px;
+      }
+
+      .faq-list {
+        padding: 2px 20px;
+      }
+
+      .faq-item {
+        padding-block: 22px;
+      }
+
+      .faq-q-row {
+        grid-template-columns: 22px minmax(0, 1fr);
+        gap: 10px;
+      }
+
+      .faq-q-mark {
+        font-size: 15px;
+      }
+
+      .faq-q {
+        font-size: 16px;
+        line-height: 1.55;
+      }
+
+      .faq-a {
+        margin-top: 10px;
+        padding-left: 0;
+        font-size: 14px;
+        line-height: 1.8;
+      }
+
+      .faq-foot {
+        justify-content: flex-start;
+      }
     }
 
     @media (max-width: 350px) {
@@ -2120,6 +2293,7 @@
           <a href="#process">支援の進め方</a>
           <a href="#plans">プラン</a>
           <a href="#cases">事例</a>
+          <a href="#faq">よくある質問</a>
         </nav>
       </header>
 
@@ -2843,10 +3017,63 @@
         <div class="cases-foot">
           <p class="cases-foot-note">実際のご支援内容は、各社の業務内容や優先順位に合わせて設計します。</p>
           <div class="cases-foot-links">
+            <a class="process-foot-link" href="#faq">よくある質問を見る</a>
             <a class="process-foot-link" href="#plans">プランを確認する</a>
             <a class="process-foot-link" href="#process">支援の進め方を見る</a>
             <a class="process-foot-top" href="#top">ページの先頭へ戻る</a>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 7: Frequently Asked Questions -->
+    <section id="faq" class="screen faq-screen" aria-labelledby="faq-heading">
+      <div class="faq wrap">
+        <div class="faq-layout">
+          <div class="faq-side">
+            <p class="section-eyebrow">ご契約前の確認</p>
+            <h2 id="faq-heading" class="section-heading">よくある質問</h2>
+          </div>
+
+          <div class="faq-list">
+            <article class="faq-item">
+              <div class="faq-q-row">
+                <span class="faq-q-mark" aria-hidden="true">Q</span>
+                <h3 class="faq-q">何をAI化するか決まっていなくても、相談できますか？</h3>
+              </div>
+              <p class="faq-a">いまの業務を伺い、どの仕事から変えるかを整理します。社内に実装担当者がいない場合も、スタンダード・プロで業務への導入を支援します。</p>
+            </article>
+
+            <article class="faq-item">
+              <div class="faq-q-row">
+                <span class="faq-q-mark" aria-hidden="true">Q</span>
+                <h3 class="faq-q">定例の頻度はどのくらいですか？ 支援後も相談できますか？</h3>
+              </div>
+              <p class="faq-a">定例はスタンダードが月2回以上、プロが毎週、ライトが月1回30分です。初期支援後は、年間AI相談で継続してご相談いただけます。</p>
+            </article>
+
+            <article class="faq-item">
+              <div class="faq-q-row">
+                <span class="faq-q-mark" aria-hidden="true">Q</span>
+                <h3 class="faq-q">月払いの契約開始日と、申込み時の支払いはどう決まりますか？</h3>
+              </div>
+              <p class="faq-a">スタンダード・プロの月払いでは、署名日が1〜15日なら当月1日が契約開始日で初期費用と初月分、16日〜月末なら翌月1日が契約開始日で初期費用のみを申込み時にお支払いいただきます。実際の支援は、契約の締結と入金・決済を確認してから始めます。</p>
+            </article>
+
+            <article class="faq-item">
+              <div class="faq-q-row">
+                <span class="faq-q-mark" aria-hidden="true">Q</span>
+                <h3 class="faq-q">月払いと6か月一括では、支払方法や初期費用がどう違いますか？</h3>
+              </div>
+              <p class="faq-a">スタンダード・プロの月払いは初期費用がかかり、GMOサインで契約を締結した後にStripeでお支払いいただきます（銀行振込をご希望の場合はご案内の期日まで）。6か月一括は初期費用が免除され、お支払いは銀行振込です。</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="faq-foot">
+          <a class="process-foot-link" href="#plans">プランを確認する</a>
+          <a class="process-foot-link" href="#cases">事例を見直す</a>
+          <a class="process-foot-top" href="#top">ページの先頭へ戻る</a>
         </div>
       </div>
     </section>
