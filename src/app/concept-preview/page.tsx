@@ -4,13 +4,10 @@ import {
   CONCEPT_PREVIEW_META,
   CONCEPT_PREVIEW_OFFICIAL_LINKS,
   CONCEPT_PREVIEW_PATH,
-  CONCEPT_PREVIEW_SERVICE,
+  conceptPreviewOrganizationJsonLd,
+  conceptPreviewServiceJsonLd,
 } from "@/lib/concept-preview-data";
-import {
-  faqPageJsonLd,
-  organizationJsonLd,
-  serviceJsonLd,
-} from "@/lib/json-ld";
+import { faqPageJsonLd } from "@/lib/json-ld";
 import { buildPageMetadata } from "@/lib/metadata";
 import { assetUrl, getSiteSpec } from "@/lib/site-spec";
 import "./concept-preview.css";
@@ -32,8 +29,8 @@ export default function ConceptPreviewPage() {
   // - BreadcrumbList: 画面上にパンくずUIを持たない単独LP体裁を保つため表示整合上除外
   // - Article: コラム記事(/column/[slug]/)ではないため除外
   const jsonLd = [
-    organizationJsonLd(),
-    serviceJsonLd(CONCEPT_PREVIEW_SERVICE),
+    conceptPreviewOrganizationJsonLd(),
+    conceptPreviewServiceJsonLd(),
     faqPageJsonLd(CONCEPT_PREVIEW_FAQS),
   ];
 
@@ -1597,7 +1594,7 @@ export default function ConceptPreviewPage() {
               </div>
             </div>
 
-            <div
+            <section
               id="application-flow"
               className="cp-contact-flow"
               aria-labelledby="application-flow-heading"
@@ -1659,7 +1656,7 @@ export default function ConceptPreviewPage() {
                   ページの先頭へ戻る
                 </a>
               </div>
-            </div>
+            </section>
           </div>
         </section>
       </main>

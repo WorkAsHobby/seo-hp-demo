@@ -1,12 +1,22 @@
-import type { SimpleFaq } from "@/lib/json-ld";
+import {
+  organizationJsonLd,
+  serviceJsonLd,
+  type JsonLdNode,
+  type SimpleFaq,
+} from "@/lib/json-ld";
 import type { SeoMeta, ServiceSpec } from "@/lib/site-spec";
 
 export const CONCEPT_PREVIEW_PATH = "/concept-preview/";
 
+/**
+ * /concept-preview/ フッターおよび公式特商法表記（workashobby.com/legal）と一致する法人名表記。
+ */
+export const CONCEPT_PREVIEW_ORG_LEGAL_NAME = "株式会社Work As Hobby";
+
 export const CONCEPT_PREVIEW_META: SeoMeta = {
   title: "AIの右腕 | 本業の業績と、利益構造を変える。",
   description:
-    "売上と利益に効く仕事を選び、AIを御社の業務に組み込む「AIの右腕」（株式会社WorkAsHobby）の支援内容・進め方・料金プラン・導入事例・よくある質問のご案内です。",
+    "売上と利益に効く仕事を選び、AIを御社の業務に組み込む「AIの右腕」（株式会社Work As Hobby）の支援内容・進め方・料金プラン・導入事例・よくある質問のご案内です。",
   h1: "本業の業績と、利益構造を変える。",
 };
 
@@ -92,3 +102,42 @@ export const CONCEPT_PREVIEW_SERVICE: ServiceSpec = {
   related_case_slugs: [],
   seo_meta: CONCEPT_PREVIEW_META,
 };
+
+const CONCEPT_PREVIEW_ORG_DESCRIPTION =
+  "株式会社Work As Hobby（東京都品川区西五反田八丁目1番13号 5階・2023年創業）は、中堅・中小企業向けに「AIの右腕」をはじめとする法人AI業務実装支援・社内定着支援を提供しています。普段の業務や資料をもとに売上と利益に効く仕事を選び、AIを御社の業務に組み込み、自社で使い続けられる形まで伴走します。スタンダードプラン（月額165,000円・初期費用330,000円／6か月一括990,000円・初期費用免除）、プロプラン（月額330,000円・初期費用330,000円／6か月一括1,980,000円・初期費用免除）、ライトプラン（年一括660,000円・初期費用0円）を提供し、月払いはGMOサイン契約後のStripe決済（または銀行振込）、一括払いは銀行振込に対応しています（金額はいずれも税込）。";
+
+/**
+ * 既存の organizationJsonLd() を継承しつつ、/concept-preview/ の画面表示と整合する
+ * 法人名表記・事業および支払方法の説明へ揃える（site-spec.yaml や他ルートは変更しない）。
+ */
+export function conceptPreviewOrganizationJsonLd(): JsonLdNode {
+  const base = organizationJsonLd();
+  return {
+    ...base,
+    name: CONCEPT_PREVIEW_ORG_LEGAL_NAME,
+    alternateName: ["WorkAsHobby", "株式会社WorkAsHobby"],
+    description: CONCEPT_PREVIEW_ORG_DESCRIPTION,
+  };
+}
+
+/**
+ * 既存の serviceJsonLd() を継承しつつ、provider.name を /concept-preview/ の
+ * Organization.name（「株式会社Work As Hobby」）と一致させる。
+ */
+export function conceptPreviewServiceJsonLd(): JsonLdNode {
+  const base = serviceJsonLd(CONCEPT_PREVIEW_SERVICE);
+  const provider =
+    base.provider && typeof base.provider === "object"
+      ? {
+          ...(base.provider as Record<string, unknown>),
+          name: CONCEPT_PREVIEW_ORG_LEGAL_NAME,
+        }
+      : {
+          "@type": "Organization",
+          name: CONCEPT_PREVIEW_ORG_LEGAL_NAME,
+        };
+  return {
+    ...base,
+    provider,
+  };
+}

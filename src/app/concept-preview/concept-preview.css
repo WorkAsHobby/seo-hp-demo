@@ -2,6 +2,11 @@
    All selectors are scoped under .cp-root so zero rules leak into other demo routes.
    Color & font tokens inherit from RootLayout's site-spec brand_tokens & next/font/google. */
 
+/* Restore immediate initial hash jump (#plans etc.) on /concept-preview/ ONLY without affecting other routes. */
+html:has(.cp-root) {
+  scroll-behavior: auto;
+}
+
 .cp-root {
   --cp-brand-cyan: #33B6DE;
   --cp-surface-dark-card: #191B1F;
