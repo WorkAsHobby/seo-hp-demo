@@ -318,7 +318,7 @@
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 18px;
-      align-items: stretch;
+      align-items: start;
     }
 
     @media (max-width: 1220px) {
@@ -343,7 +343,7 @@
     }
 
     .opt-summary {
-      padding: 16px 18px 16px;
+      padding: 16px 18px;
       background: #FFFFFF;
       border-bottom: 2px solid #D9E0E9;
       display: flex;
@@ -429,6 +429,7 @@
 
     .diff-row:last-child {
       border-bottom: 0;
+      min-height: 49px;
     }
 
     .diff-key {
@@ -438,6 +439,9 @@
       font-weight: 700;
       border-right: 1px solid #E4E9F0;
       white-space: nowrap;
+      align-self: stretch;
+      display: flex;
+      align-items: center;
     }
 
     .diff-val {
@@ -492,7 +496,6 @@
       container-name: canvas;
       display: flex;
       flex-direction: column;
-      flex: 1 1 auto;
       min-width: 0;
     }
 
@@ -534,45 +537,34 @@
       overflow-wrap: anywhere;
     }
 
-    /* Compare-mode vertical rhythm tuning (keeps 4-axis contrast unmistakable while balancing all 3 column heights) */
+    /* Compare-mode compact rhythm (clean single-column stack inside narrow ~505px columns, zero empty boxes) */
     html[data-view="compare"] .a-hero {
-      padding: 40px 0 42px;
+      padding: 36px 0 38px;
     }
 
     html[data-view="compare"] .a-section {
-      padding: 42px 0;
+      padding: 38px 0;
     }
 
     html[data-view="compare"] .a-section-head {
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     html[data-view="compare"] .a-pillar {
       padding: 18px 0;
     }
 
-    html[data-view="compare"] .a-portrait-frame {
-      max-width: 220px;
-    }
-
     html[data-view="compare"] .a-case {
-      padding: 24px 0;
-      gap: 16px;
+      padding: 22px 0;
+      gap: 14px;
     }
 
     html[data-view="compare"] .b-hero {
-      padding: 42px 0 44px;
+      padding: 36px 0 38px;
     }
 
     html[data-view="compare"] .b-section {
-      padding: 46px 0;
-    }
-
-    html[data-view="compare"] .b-section--company {
-      flex: 1 1 auto;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
+      padding: 38px 0;
     }
 
     html[data-view="compare"] .b-pillars {
@@ -580,40 +572,27 @@
     }
 
     html[data-view="compare"] .b-pillar {
-      padding: 20px;
+      padding: 18px;
     }
 
     html[data-view="compare"] .b-cases {
-      gap: 18px;
+      gap: 16px;
     }
 
     html[data-view="compare"] .b-case-banner {
-      padding: 18px 20px;
+      padding: 16px 18px;
     }
 
     html[data-view="compare"] .b-case-body {
-      padding: 18px 20px 20px;
+      padding: 16px 18px 18px;
     }
 
     html[data-view="compare"] .c-hero {
       padding: 36px 0 38px;
     }
 
-    html[data-view="compare"] .c-hero-visual {
-      display: grid;
-      grid-template-columns: 164px minmax(0, 1fr);
-      gap: 14px;
-      align-items: center;
-    }
-
-    html[data-view="compare"] .c-hero-partner-bar {
-      margin-top: 0;
-      height: 100%;
-      justify-content: center;
-    }
-
     html[data-view="compare"] .c-section {
-      padding: 40px 0;
+      padding: 38px 0;
     }
 
     html[data-view="compare"] .c-section-head {
@@ -633,17 +612,12 @@
       gap: 10px;
     }
 
-    html[data-view="compare"] .a-section--cases,
-    html[data-view="compare"] .c-section--company {
-      flex: 1 1 auto;
-    }
-
     /* =========================================================================
-       OPTION A: 白と深藍・明朝見出しの格調（編集誌のような余白と信頼感）
+       OPTION A: 白と深紺・明朝見出しの格調（編集誌のような余白と信頼感）
        Colors: #FFFFFF / #F4F6F9 / #132238 / #1E5B88 / #C2430A (#9E3406)
        Fonts : Shippori Mincho (headings) / Noto Sans JP (body) / Inter (nums)
        Space : Airy editorial whitespace, 1px hairlines, sharp 0-2px edges
-       Visual: Hero diagram + Mid-page balanced portrait & stance spread
+       Visual: Calm hero flow diagram; About = large crisp 260x260 square portrait
        ========================================================================= */
     .theme-a {
       --a-bg: #FFFFFF;
@@ -673,6 +647,10 @@
       max-width: 1140px;
       margin: 0 auto;
       padding: 0 24px;
+    }
+
+    .a-band-hero {
+      background: var(--a-bg);
     }
 
     .a-header {
@@ -758,14 +736,14 @@
     /* Plan A Hero */
     .a-hero {
       background: var(--a-bg);
-      padding: 52px 0 56px;
+      padding: 48px 0 52px;
       border-bottom: 1px solid var(--a-line);
     }
 
     .a-hero-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      gap: 36px;
+      gap: 32px;
       align-items: center;
     }
 
@@ -777,7 +755,7 @@
       font-weight: 500;
       letter-spacing: 0.12em;
       color: var(--a-accent);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .a-eyebrow::before {
@@ -797,14 +775,14 @@
       color: var(--a-primary);
       text-wrap: balance;
       word-break: auto-phrase;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .a-lead {
       font-size: 15px;
       line-height: 1.9;
       color: var(--a-muted);
-      margin-bottom: 28px;
+      margin-bottom: 26px;
       max-width: 560px;
     }
 
@@ -860,7 +838,7 @@
     .a-diagram {
       border-top: 2px solid var(--a-primary);
       border-bottom: 1px solid var(--a-line);
-      padding: 20px 0 22px;
+      padding: 18px 0 20px;
       background: var(--a-bg);
     }
 
@@ -870,7 +848,7 @@
       font-weight: 600;
       letter-spacing: 0.1em;
       color: var(--a-muted);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -886,7 +864,7 @@
       display: grid;
       grid-template-columns: 38px minmax(0, 1fr);
       gap: 12px;
-      padding: 12px 0;
+      padding: 11px 0;
       border-top: 1px solid var(--a-line);
       align-items: baseline;
     }
@@ -917,8 +895,8 @@
     }
 
     .a-flow-outcome {
-      margin-top: 14px;
-      padding-top: 14px;
+      margin-top: 12px;
+      padding-top: 12px;
       border-top: 1px solid var(--a-action);
       display: flex;
       align-items: center;
@@ -942,7 +920,7 @@
 
     /* Plan A Section Common */
     .a-section {
-      padding: 58px 0;
+      padding: 56px 0;
       border-bottom: 1px solid var(--a-line);
     }
 
@@ -951,7 +929,7 @@
     }
 
     .a-section-head {
-      margin-bottom: 36px;
+      margin-bottom: 32px;
     }
 
     .a-section-kicker {
@@ -976,7 +954,7 @@
     }
 
     .a-section-sub {
-      margin-top: 10px;
+      margin-top: 8px;
       font-size: 14px;
       color: var(--a-muted);
       line-height: 1.8;
@@ -990,7 +968,7 @@
     }
 
     .a-pillar {
-      padding: 26px 0;
+      padding: 24px 0;
       border-bottom: 1px solid var(--a-line);
       display: flex;
       flex-direction: column;
@@ -1021,100 +999,6 @@
       color: var(--a-muted);
     }
 
-    /* Plan A Mid-Page Balanced Portrait & Executive Stance Spread */
-    .a-editorial-spread {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 28px;
-      align-items: start;
-    }
-
-    .a-portrait-frame {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      max-width: 280px;
-    }
-
-    .a-portrait-mat {
-      border: 1px solid var(--a-line);
-      padding: 10px;
-      background: var(--a-bg);
-    }
-
-    .a-portrait-img {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      object-fit: contain;
-      background: #E2E4E9;
-    }
-
-    .a-portrait-sign {
-      border-top: 1px solid var(--a-primary);
-      padding-top: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .a-portrait-role {
-      font-size: 12px;
-      color: var(--a-muted);
-      letter-spacing: 0.06em;
-    }
-
-    .a-portrait-name {
-      font-family: var(--a-font-head);
-      font-size: 17px;
-      font-weight: 600;
-      color: var(--a-primary);
-      letter-spacing: 0.08em;
-    }
-
-    .a-company-body {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .a-stance-lead {
-      font-family: var(--a-font-head);
-      font-size: 17px;
-      line-height: 1.8;
-      color: var(--a-primary);
-    }
-
-    .a-career-note {
-      font-size: 13px;
-      line-height: 1.85;
-      color: var(--a-muted);
-    }
-
-    .a-company-dl {
-      border-top: 1px solid var(--a-line);
-      margin-top: 4px;
-    }
-
-    .a-company-row {
-      display: grid;
-      grid-template-columns: 82px minmax(0, 1fr);
-      gap: 12px;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--a-line);
-      font-size: 13px;
-      line-height: 1.65;
-    }
-
-    .a-company-row dt {
-      color: var(--a-muted);
-      font-weight: 500;
-    }
-
-    .a-company-row dd {
-      color: var(--a-primary);
-      font-weight: 500;
-    }
-
     /* Plan A Case Dossier (Vertical Hairline Editorial Layout) */
     .a-cases {
       display: flex;
@@ -1123,11 +1007,11 @@
     }
 
     .a-case {
-      padding: 32px 0;
+      padding: 30px 0;
       border-bottom: 1px solid var(--a-line);
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      gap: 22px;
+      gap: 20px;
     }
 
     .a-case-meta {
@@ -1222,18 +1106,138 @@
       color: var(--a-muted);
     }
 
+    /* Plan A Company & Representative Section (Square Portrait 0px radius, 1px hairline, ZERO padding/gray band) */
+    .a-about-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .a-portrait-block {
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1fr);
+      gap: 18px;
+      align-items: center;
+    }
+
+    .a-portrait-box {
+      width: 112px;
+      height: 112px;
+      aspect-ratio: 1 / 1;
+      border: 1px solid var(--a-line);
+      border-radius: 0;
+      padding: 0;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .a-portrait-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+    }
+
+    .a-portrait-sign {
+      border-top: 1px solid var(--a-primary);
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .a-portrait-role {
+      font-size: 12px;
+      color: var(--a-muted);
+      letter-spacing: 0.05em;
+    }
+
+    .a-portrait-name {
+      font-family: var(--a-font-head);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--a-primary);
+      letter-spacing: 0.08em;
+    }
+
+    .a-about-editorial {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .a-about-narrative {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .a-stance-lead {
+      font-family: var(--a-font-head);
+      font-size: 16px;
+      line-height: 1.85;
+      color: var(--a-primary);
+    }
+
+    .a-rep-block {
+      padding-top: 14px;
+      border-top: 1px solid var(--a-line);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .a-rep-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--a-accent);
+    }
+
+    .a-career-note {
+      font-size: 13.5px;
+      line-height: 1.85;
+      color: var(--a-muted);
+    }
+
+    .a-company-dl {
+      border-top: 1px solid var(--a-primary);
+    }
+
+    .a-company-row {
+      display: grid;
+      grid-template-columns: 76px minmax(0, 1fr);
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--a-line);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .a-company-row dt {
+      color: var(--a-muted);
+      font-weight: 500;
+    }
+
+    .a-company-row dd {
+      color: var(--a-primary);
+      font-weight: 500;
+    }
+
     /* Plan A Closing & Footer */
     .a-closing {
-      margin-top: auto;
       background: var(--a-primary);
       color: var(--a-on-dark);
-      padding: 56px 0 36px;
+      padding: 52px 0 36px;
     }
 
     .a-closing-inner {
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 18px;
       align-items: flex-start;
     }
 
@@ -1254,8 +1258,8 @@
     }
 
     .a-footer-bar {
-      margin-top: 38px;
-      padding-top: 24px;
+      margin-top: 34px;
+      padding-top: 22px;
       border-top: 1px solid var(--a-line-dark);
       display: flex;
       flex-wrap: wrap;
@@ -1286,10 +1290,10 @@
         display: flex;
       }
       .a-hero {
-        padding: 104px 0 112px;
+        padding: 88px 0 92px;
       }
       .a-hero-grid {
-        grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+        grid-template-columns: minmax(0, 1.16fr) minmax(0, 0.84fr);
         gap: 64px;
       }
       .a-h1 {
@@ -1300,7 +1304,7 @@
         font-size: 16px;
       }
       .a-section {
-        padding: 112px 0;
+        padding: 96px 0;
       }
       .a-h2 {
         font-size: 32px;
@@ -1322,17 +1326,10 @@
         padding-right: 0;
         border-right: 0;
       }
-      .a-editorial-spread {
-        grid-template-columns: 300px minmax(0, 1fr);
-        gap: 64px;
-      }
-      .a-portrait-frame {
-        max-width: none;
-      }
       .a-case {
         grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
         gap: 48px;
-        padding: 44px 0;
+        padding: 40px 0;
       }
       .a-case-detail {
         padding-left: 40px;
@@ -1341,8 +1338,36 @@
       .a-metric-value {
         font-size: 24px;
       }
+      .a-about-layout {
+        grid-template-columns: 260px minmax(0, 1fr);
+        gap: 48px;
+        align-items: start;
+      }
+      .a-portrait-block {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        align-items: stretch;
+      }
+      .a-portrait-box {
+        width: 260px;
+        height: 260px;
+      }
+      .a-about-editorial {
+        grid-template-columns: minmax(0, 1.16fr) minmax(0, 0.84fr);
+        gap: 36px;
+        align-items: start;
+      }
+      .a-company-dl {
+        border-top: 0;
+        padding-left: 32px;
+        border-left: 1px solid var(--a-line);
+      }
+      .a-company-row:first-child {
+        padding-top: 0;
+      }
       .a-closing {
-        padding: 96px 0 48px;
+        padding: 84px 0 44px;
       }
       .a-closing-h2 {
         font-size: 32px;
@@ -1351,10 +1376,10 @@
 
     /* =========================================================================
        OPTION B: 濃紺ダークと青緑・モダンゴシックの精鋭（経営画面の切れ味）
-       Colors: #0B1220 / #111C2F / #2BB3D9 (on dark) / #1A7593 (on light) / #C94D28
+       Colors: #0B1220 / #121E33 / #2BB3D9 / #1A7593 / #C94D28 (#A83D1D)
        Fonts : Zen Kaku Gothic New (headings) / Noto Sans JP (body) / Inter (KPI)
-       Space : Tight executive dashboard density, sharp 2-4px edges, structural grid
-       Visual: Top through cases = KPI numbers & flow diagrams; portrait ONLY at bottom
+       Space : Tight executive density, sharp 2-4px edges, structural grid
+       Visual: Hero/Cases = numbers & flow; About = compact 128x128 portrait (4px)
        ========================================================================= */
     .theme-b {
       --b-dark: #0B1220;
@@ -1388,6 +1413,10 @@
       padding: 0 20px;
     }
 
+    .b-band-hero {
+      background: var(--b-dark);
+    }
+
     .b-header {
       background: var(--b-dark);
       border-bottom: 1px solid var(--b-dark-line);
@@ -1413,11 +1442,6 @@
       height: 26px;
       width: auto;
       filter: brightness(0) invert(1);
-    }
-
-    .b-logo-dark {
-      height: 26px;
-      width: auto;
     }
 
     .b-status-tag {
@@ -1486,7 +1510,7 @@
     .b-hero-top {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      gap: 26px;
+      gap: 24px;
       align-items: start;
     }
 
@@ -1654,9 +1678,9 @@
       white-space: nowrap;
     }
 
-    /* Plan B Hero KPI Strip (Numbers Lead Immediately) */
+    /* Plan B Hero KPI Strip */
     .b-kpi-strip {
-      margin-top: 26px;
+      margin-top: 24px;
       display: grid;
       grid-template-columns: minmax(0, 1fr);
       gap: 10px;
@@ -1707,12 +1731,6 @@
       background: var(--b-tint);
     }
 
-    .b-section--dark {
-      background: var(--b-dark);
-      color: var(--b-on-dark);
-      border-bottom-color: var(--b-dark-line);
-    }
-
     .b-section-head {
       display: flex;
       flex-direction: column;
@@ -1728,10 +1746,6 @@
       color: var(--b-accent);
     }
 
-    .b-section--dark .b-section-kicker {
-      color: var(--b-cyan);
-    }
-
     .b-h2 {
       font-family: var(--b-font-head);
       font-size: 22px;
@@ -1743,17 +1757,9 @@
       word-break: auto-phrase;
     }
 
-    .b-section--dark .b-h2 {
-      color: var(--b-on-dark);
-    }
-
     .b-section-sub {
       font-size: 13px;
       color: var(--b-muted);
-    }
-
-    .b-section--dark .b-section-sub {
-      color: var(--b-muted-dark);
     }
 
     /* Plan B 3 Pillars Matrix */
@@ -1771,13 +1777,6 @@
       padding: 18px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-    }
-
-    .b-pillar-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
       gap: 8px;
     }
 
@@ -1805,7 +1804,7 @@
       color: var(--b-muted);
     }
 
-    /* Plan B High-Contrast Executive Case Scorecards (No Photos!) */
+    /* Plan B High-Contrast Executive Case Scorecards */
     .b-cases {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
@@ -1919,7 +1918,7 @@
       margin-top: auto;
     }
 
-    /* Plan B Bottom Company & Representative Band (Portrait Strictly Here!) */
+    /* Plan B Company & Compact Navy-Accented Square Portrait (128x128 PC, 4px radius, ZERO padding/gray band) */
     .b-company-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
@@ -1927,28 +1926,56 @@
       align-items: start;
     }
 
-    .b-rep-panel {
-      display: grid;
-      grid-template-columns: 92px minmax(0, 1fr);
+    .b-company-left {
+      display: flex;
+      flex-direction: column;
       gap: 16px;
-      align-items: center;
+    }
+
+    .b-company-stance {
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--b-text);
+    }
+
+    .b-rep-panel {
       background: var(--b-tint);
       border: 1px solid var(--b-line);
+      border-top: 3px solid var(--b-dark);
       border-radius: 4px;
       padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .b-rep-top {
+      display: grid;
+      grid-template-columns: 96px minmax(0, 1fr);
+      gap: 14px;
+      align-items: center;
+    }
+
+    .b-rep-photo-box {
+      width: 96px;
+      height: 96px;
+      aspect-ratio: 1 / 1;
+      border-radius: 4px;
+      border: 2px solid var(--b-dark);
+      padding: 0;
+      overflow: hidden;
+      flex-shrink: 0;
     }
 
     .b-rep-photo {
-      width: 92px;
-      height: 92px;
-      border-radius: 3px;
-      object-fit: contain;
-      background: #E2E4E9;
-      border: 1px solid var(--b-line);
-      filter: contrast(1.03) saturate(0.84);
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
     }
 
-    .b-rep-info {
+    .b-rep-head {
       display: flex;
       flex-direction: column;
       gap: 4px;
@@ -1959,43 +1986,37 @@
       font-size: 11px;
       font-weight: 700;
       color: var(--b-accent);
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
     }
 
     .b-rep-name {
       font-family: var(--b-font-head);
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 700;
       color: var(--b-text);
+      line-height: 1.3;
     }
 
     .b-rep-career {
-      font-size: 12px;
-      line-height: 1.65;
+      font-size: 12.5px;
+      line-height: 1.75;
       color: var(--b-muted);
-    }
-
-    .b-company-stance {
-      font-size: 14px;
-      line-height: 1.78;
-      color: var(--b-text);
-      margin-bottom: 14px;
     }
 
     .b-spec-dl {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      border-top: 1px solid var(--b-line);
+      border-top: 2px solid var(--b-dark);
     }
 
     .b-spec-row {
       display: grid;
       grid-template-columns: 76px minmax(0, 1fr);
       gap: 10px;
-      padding: 8px 0;
+      padding: 9px 0;
       border-bottom: 1px solid var(--b-line);
-      font-size: 12px;
-      line-height: 1.6;
+      font-size: 12.5px;
+      line-height: 1.65;
     }
 
     .b-spec-row dt {
@@ -2010,7 +2031,6 @@
 
     /* Plan B Closing & Footer */
     .b-closing {
-      margin-top: auto;
       background: var(--b-dark);
       color: var(--b-on-dark);
       border-top: 2px solid var(--b-cyan);
@@ -2067,7 +2087,7 @@
         display: flex;
       }
       .b-hero {
-        padding: 72px 0 68px;
+        padding: 68px 0 64px;
       }
       .b-hero-top {
         grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
@@ -2081,7 +2101,7 @@
         font-size: 15px;
       }
       .b-kpi-strip {
-        margin-top: 40px;
+        margin-top: 36px;
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 16px;
       }
@@ -2089,7 +2109,7 @@
         font-size: 24px;
       }
       .b-section {
-        padding: 76px 0;
+        padding: 72px 0;
       }
       .b-h2 {
         font-size: 30px;
@@ -2110,20 +2130,35 @@
         justify-content: space-between;
       }
       .b-company-grid {
-        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        grid-template-columns: minmax(0, 1.24fr) minmax(0, 0.76fr);
         gap: 40px;
         align-items: start;
       }
       .b-rep-panel {
-        grid-template-columns: 120px minmax(0, 1fr);
         padding: 22px;
+        display: grid;
+        grid-template-columns: 128px minmax(0, 1fr);
+        gap: 12px 20px;
+        align-items: start;
       }
-      .b-rep-photo {
-        width: 120px;
-        height: 120px;
+      .b-rep-top {
+        display: contents;
+      }
+      .b-rep-photo-box {
+        width: 128px;
+        height: 128px;
+        grid-row: 1 / span 2;
+      }
+      .b-rep-head {
+        grid-column: 2;
+        grid-row: 1;
+      }
+      .b-rep-career {
+        grid-column: 2;
+        grid-row: 2;
       }
       .b-closing {
-        padding: 68px 0 40px;
+        padding: 64px 0 38px;
       }
       .b-closing-top {
         flex-direction: row;
@@ -2137,11 +2172,12 @@
     }
 
     /* =========================================================================
-       OPTION C: 生成りと墨・深緑の現場実装パートナー（体温と推進力のある佇まい）
+       OPTION C: 生成りと墨・深緑の現場実務パートナー（体温と推進力のある佇まい）
        Colors: #FAF7F2 / #F0EAE0 / #181A1B / #184A45 / #C4451C (#A13614)
        Fonts : Unified Noto Sans JP (clear weight contrast) / Inter (numbers)
-       Space : Balanced rhythm, clear tinted sections, friendly 10px rounded corners
-       Visual: Large warm portrait right in Hero + 2-tier Before/After case cards
+       Space : Clear tinted sections, friendly 10-14px rounded corners
+       Visual: Hero = Before/After 3-case card + 4-step companion card (NO portrait);
+               About = warm rounded card with 180x180 square portrait (12px radius)
        ========================================================================= */
     .theme-c {
       --c-bg: #FAF7F2;
@@ -2170,6 +2206,10 @@
       max-width: 1180px;
       margin: 0 auto;
       padding: 0 22px;
+    }
+
+    .c-band-hero {
+      background: var(--c-bg);
     }
 
     .c-header {
@@ -2253,7 +2293,7 @@
       background: var(--c-action-hover);
     }
 
-    /* Plan C Warm Portrait-Led Hero */
+    /* Plan C Warm Hero (Before/After Field Shift Card + 4-Step Companion Card, ZERO Portrait) */
     .c-hero {
       background: var(--c-bg);
       padding: 40px 0 44px;
@@ -2262,7 +2302,7 @@
     .c-hero-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      gap: 28px;
+      gap: 26px;
       align-items: center;
     }
 
@@ -2348,117 +2388,187 @@
       color: var(--c-on-dark);
     }
 
-    /* Plan C Prominent Hero Portrait Card */
-    .c-hero-visual {
-      background: var(--c-tint);
-      border: 1px solid var(--c-line);
-      border-radius: 14px;
-      padding: 14px;
-      box-shadow: 0 8px 24px rgba(24, 26, 27, 0.06);
-    }
-
-    .c-hero-photo-wrap {
-      border-radius: 10px;
-      overflow: hidden;
-      background: #E7E5E0;
-      border: 1px solid var(--c-line);
-    }
-
-    .c-hero-photo {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      object-fit: contain;
-      background: #E2E4E9;
-    }
-
-    .c-hero-partner-bar {
-      margin-top: 12px;
-      background: var(--c-card);
-      border: 1px solid var(--c-line);
-      border-radius: 10px;
-      padding: 12px 14px;
+    /* Plan C Hero Right Stack: Before/After Summary Card + 4-Step Companion Card */
+    .c-hero-stack {
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 14px;
     }
 
-    .c-hero-partner-tag {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--c-primary);
+    .c-shift-card {
+      background: var(--c-card);
+      border: 1px solid var(--c-line);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(24, 26, 27, 0.05);
     }
 
-    .c-hero-partner-line {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--c-text);
-      line-height: 1.45;
-    }
-
-    /* Plan C Deep Forest Workflow Band */
-    .c-flow-band {
-      background: var(--c-primary);
-      color: var(--c-on-dark);
-      padding: 28px 0;
-    }
-
-    .c-flow-head {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: #D5E8E4;
-      margin-bottom: 14px;
-    }
-
-    .c-flow-list {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .c-flow-item {
-      background: rgba(250, 247, 242, 0.1);
-      border: 1px solid rgba(250, 247, 242, 0.22);
-      border-radius: 10px;
-      padding: 12px 13px;
-    }
-
-    .c-flow-step-no {
-      font-family: var(--c-font-num);
-      font-size: 11px;
-      font-weight: 700;
-      color: #D5E8E4;
-      margin-bottom: 2px;
-    }
-
-    .c-flow-step-name {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: #FFFFFF;
-      line-height: 1.45;
-      word-break: keep-all;
-      overflow-wrap: anywhere;
-    }
-
-    .c-flow-goal {
-      margin-top: 12px;
-      background: var(--c-bg);
-      color: var(--c-primary);
-      border-radius: 10px;
+    .c-shift-head {
+      background: var(--c-tint);
+      border-bottom: 1px solid var(--c-line);
       padding: 11px 16px;
-      font-size: 14px;
-      font-weight: 700;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
     }
 
-    .c-flow-goal-badge {
+    .c-shift-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--c-primary);
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .c-shift-badge {
       font-size: 11px;
       font-weight: 700;
-      padding: 3px 9px;
+      color: var(--c-muted);
+      white-space: nowrap;
+    }
+
+    .c-shift-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .c-shift-row {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--c-line);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .c-shift-row:last-child {
+      border-bottom: 0;
+    }
+
+    .c-shift-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 4px 10px;
+      font-size: 11.5px;
+      color: var(--c-muted);
+      font-weight: 500;
+    }
+
+    .c-shift-client {
+      color: var(--c-text);
+      font-weight: 700;
+    }
+
+    .c-shift-pair {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .c-shift-before {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--c-tint);
+      color: var(--c-muted);
+      font-family: var(--c-font-num);
+      font-size: 13.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .c-shift-arrow {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--c-action);
+    }
+
+    .c-shift-after {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 11px;
+      border-radius: 6px;
+      background: var(--c-primary);
+      color: #FFFFFF;
+      font-family: var(--c-font-num);
+      font-size: 14.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .c-step-card {
+      background: var(--c-primary);
+      color: var(--c-on-dark);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 6px 20px rgba(24, 74, 69, 0.14);
+    }
+
+    .c-step-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #D5E8E4;
+    }
+
+    .c-step-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .c-step-item {
+      background: rgba(250, 247, 242, 0.11);
+      border: 1px solid rgba(250, 247, 242, 0.22);
+      border-radius: 8px;
+      padding: 9px 11px;
+    }
+
+    .c-step-no {
+      font-family: var(--c-font-num);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #D5E8E4;
+      margin-bottom: 2px;
+    }
+
+    .c-step-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.4;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    .c-step-goal {
+      margin-top: 10px;
+      background: var(--c-bg);
+      color: var(--c-primary);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .c-step-goal-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
       border-radius: 999px;
       background: var(--c-primary);
       color: var(--c-on-dark);
@@ -2513,7 +2623,7 @@
     .c-pillar {
       background: var(--c-card);
       border: 1px solid var(--c-line);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 22px;
       box-shadow: 0 4px 16px rgba(24, 26, 27, 0.04);
       display: flex;
@@ -2685,23 +2795,25 @@
       color: var(--c-muted);
     }
 
-    /* Plan C Company Introduction Card */
+    /* Plan C Company Introduction Card (Warm Rounded Card + 180x180 PC Square Portrait 12px radius, ZERO gray band) */
     .c-company-card {
       background: var(--c-card);
       border: 1px solid var(--c-line);
       border-top: 4px solid var(--c-primary);
-      border-radius: 12px;
-      padding: 24px 22px;
+      border-radius: 14px;
+      padding: 24px 20px;
       box-shadow: 0 4px 16px rgba(24, 26, 27, 0.04);
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
+      display: flex;
+      flex-direction: column;
       gap: 22px;
     }
 
-    .c-company-intro {
+    .c-company-top {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--c-line);
     }
 
     .c-company-logo {
@@ -2711,24 +2823,84 @@
     }
 
     .c-company-stance {
-      font-size: 14px;
+      font-size: 14.5px;
       line-height: 1.85;
       color: var(--c-text);
+      max-width: 760px;
     }
 
-    .c-company-career {
+    .c-company-body-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .c-rep-card {
       background: var(--c-bg);
-      border-radius: 8px;
-      padding: 12px 14px;
-      font-size: 13px;
-      line-height: 1.75;
-      color: var(--c-muted);
+      border: 1px solid var(--c-line);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
 
-    .c-company-career strong {
-      color: var(--c-primary);
+    .c-rep-header {
+      display: grid;
+      grid-template-columns: 104px minmax(0, 1fr);
+      gap: 14px;
+      align-items: center;
+    }
+
+    .c-rep-photo-box {
+      width: 104px;
+      height: 104px;
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      border: 1px solid var(--c-line);
+      padding: 0;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .c-rep-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
       display: block;
-      margin-bottom: 3px;
+    }
+
+    .c-rep-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .c-rep-badge {
+      display: inline-flex;
+      align-self: flex-start;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--c-tint);
+      color: var(--c-primary);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .c-rep-name {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--c-text);
+      line-height: 1.35;
+    }
+
+    .c-rep-bio {
+      font-size: 13px;
+      line-height: 1.8;
+      color: var(--c-muted);
     }
 
     .c-company-dl {
@@ -2737,7 +2909,7 @@
 
     .c-company-row {
       display: grid;
-      grid-template-columns: 78px minmax(0, 1fr);
+      grid-template-columns: 76px minmax(0, 1fr);
       gap: 10px;
       padding: 10px 0;
       border-bottom: 1px solid var(--c-line);
@@ -2757,10 +2929,9 @@
 
     /* Plan C Closing & Footer */
     .c-closing {
-      margin-top: auto;
       background: var(--c-dark);
       color: var(--c-on-dark);
-      padding: 50px 0 34px;
+      padding: 48px 0 34px;
     }
 
     .c-closing-card {
@@ -2821,11 +2992,12 @@
         display: flex;
       }
       .c-hero {
-        padding: 84px 0 80px;
+        padding: 72px 0 76px;
       }
       .c-hero-grid {
-        grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-        gap: 52px;
+        grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+        gap: 48px;
+        align-items: center;
       }
       .c-h1 {
         font-size: 44px;
@@ -2833,18 +3005,8 @@
       .c-lead {
         font-size: 16px;
       }
-      .c-hero-photo {
-        aspect-ratio: 1 / 1;
-      }
-      .c-flow-band {
-        padding: 36px 0;
-      }
-      .c-flow-list {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 14px;
-      }
       .c-section {
-        padding: 92px 0;
+        padding: 84px 0;
       }
       .c-h2 {
         font-size: 30px;
@@ -2870,18 +3032,45 @@
         padding: 26px 28px;
       }
       .c-company-card {
-        grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
-        gap: 40px;
         padding: 36px;
+        gap: 26px;
+      }
+      .c-company-body-grid {
+        grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.68fr);
+        gap: 36px;
+        align-items: start;
+      }
+      .c-rep-card {
+        padding: 22px;
+        display: grid;
+        grid-template-columns: 180px minmax(0, 1fr);
+        gap: 10px 22px;
+        align-items: start;
+      }
+      .c-rep-header {
+        display: contents;
+      }
+      .c-rep-photo-box {
+        width: 180px;
+        height: 180px;
+        grid-row: 1 / span 2;
+      }
+      .c-rep-meta {
+        grid-column: 2;
+        grid-row: 1;
+      }
+      .c-rep-bio {
+        grid-column: 2;
+        grid-row: 2;
       }
       .c-closing {
-        padding: 80px 0 44px;
+        padding: 74px 0 42px;
       }
       .c-closing-card {
         flex-direction: row;
         align-items: center;
         justify-content: space-between;
-        padding: 38px 40px;
+        padding: 36px 40px;
         gap: 32px;
       }
       .c-closing-h2 {
@@ -2905,8 +3094,8 @@
         </a>
         <a href="?view=a" class="switcher-tab" data-set-view="a">
           <span class="switcher-dot switcher-dot--a" aria-hidden="true"></span>
-          <span class="tab-full">案A：白と深藍・明朝の格調</span>
-          <span class="tab-short">案A：白×深藍</span>
+          <span class="tab-full">案A：白と深紺・明朝の格調</span>
+          <span class="tab-short">案A：白×深紺</span>
         </a>
         <a href="?view=b" class="switcher-tab" data-set-view="b">
           <span class="switcher-dot switcher-dot--b" aria-hidden="true"></span>
@@ -2915,7 +3104,7 @@
         </a>
         <a href="?view=c" class="switcher-tab" data-set-view="c">
           <span class="switcher-dot switcher-dot--c" aria-hidden="true"></span>
-          <span class="tab-full">案C：生成りと深緑・現場パートナー</span>
+          <span class="tab-full">案C：生成りと深緑・現場実務パートナー</span>
           <span class="tab-short">案C：生成り×深緑</span>
         </a>
       </nav>
@@ -2927,10 +3116,10 @@
     <section class="compare-header" aria-label="見比べの前提">
       <div class="compare-header-main">
         <p class="compare-header-kicker">第1問：ベースデザインの方向性（色・余白・書体・写真の使い方）</p>
-        <h1 class="compare-header-h1">同じ文章・同じ実績3社で、4つの違いを並べて見比べる</h1>
+        <h1 class="compare-header-h1">同じ文章・同じ実績3社・同じ並び順で、4つの違いを見比べる</h1>
       </div>
       <p class="compare-header-note">
-        主見出し・3本柱・公開済みの導入実績3社・会社紹介の文章と素材は3案すべて同一です。「色・余白・書体・写真の使い方」の違いだけで第一印象がどう変わるかを並べて確認できます。
+        主見出し・3本柱・公開済みの導入事例3社・会社紹介と代表紹介の文章とセクション順は3案すべて同一です。「色・余白・書体・写真の使い方」の違いだけで第一印象がどう変わるかを並べて確認できます。
       </p>
     </section>
 
@@ -2939,12 +3128,12 @@
       <!-- ===================================================================
            OPTION A COLUMN
            =================================================================== -->
-      <article class="opt-column" data-option="a" aria-label="案A：白と深藍・明朝見出しの格調">
+      <article class="opt-column" data-option="a" aria-label="案A：白と深紺・明朝見出しの格調">
         <div class="opt-summary">
           <div class="opt-summary-top">
             <div class="opt-summary-title-wrap">
               <span class="opt-badge opt-badge--a">案A</span>
-              <h2 class="opt-name">白と深藍・明朝見出しの格調</h2>
+              <h2 class="opt-name">白と深紺・明朝見出しの格調</h2>
             </div>
           </div>
           <p class="opt-impression">編集誌のような広い余白と細い罫線で、初見の経営者に落ち着いた信頼感と誠実さを届ける構成。</p>
@@ -2958,7 +3147,7 @@
                   <span class="swatch" style="background:#132238"></span>
                   <span class="swatch" style="background:#C2430A"></span>
                 </span>
-                <span>純白 × 淡灰 × 深い藍紺 × 深朱</span>
+                <span>純白 × 淡灰 × 深紺 × 深朱</span>
               </span>
             </div>
             <div class="diff-row">
@@ -2971,91 +3160,92 @@
             </div>
             <div class="diff-row">
               <span class="diff-key">写真の使い方</span>
-              <span class="diff-val">冒頭は静かな図解・中段で代表写真と姿勢を均衡配置</span>
+              <span class="diff-val">冒頭は静かな図解・会社紹介欄で大きめの正方形写真（角丸なし）</span>
             </div>
           </div>
           <a href="?view=a" class="opt-focus-btn" data-set-view="a">案Aを単独で大きく見る →</a>
         </div>
 
         <div class="opt-canvas theme-a">
-          <!-- A Header -->
-          <div class="a-header">
-            <div class="a-wrap a-header-inner">
-              <div class="a-logo-box">
-                <img src="../images/wah/logo.png" alt="株式会社WorkAsHobby" class="a-logo-img" width="904" height="243">
-                <span class="a-service-tag">AIの右腕</span>
-              </div>
-              <div class="a-nav-group">
-                <div class="a-nav-links">
-                  <a href="#pillars-a">3つの進め方</a>
-                  <a href="#company-a">会社紹介</a>
-                  <a href="#cases-a">導入事例</a>
+          <!-- A Section 1: Header + Hero -->
+          <div class="a-band-hero" data-section="hero">
+            <div class="a-header">
+              <div class="a-wrap a-header-inner">
+                <div class="a-logo-box">
+                  <img src="../images/wah/logo.png" alt="株式会社WorkAsHobby" class="a-logo-img" width="904" height="243">
+                  <span class="a-service-tag">AIの右腕</span>
                 </div>
-                <a href="https://workashobby.com/contact?service=ai" target="_blank" rel="noopener noreferrer" class="a-header-btn">無料相談</a>
+                <div class="a-nav-group">
+                  <div class="a-nav-links">
+                    <a href="#pillars-a">3つの進め方</a>
+                    <a href="#cases-a">導入事例</a>
+                    <a href="#about-a">会社紹介</a>
+                  </div>
+                  <a href="https://workashobby.com/contact?service=ai" target="_blank" rel="noopener noreferrer" class="a-header-btn">無料相談</a>
+                </div>
               </div>
             </div>
+
+            <section class="a-hero">
+              <div class="a-wrap a-hero-grid">
+                <div>
+                  <p class="a-eyebrow">法人向けAI業務実装支援｜AIの右腕</p>
+                  <h2 class="a-h1"><span class="jp-phrase">本業の業績と、</span><span class="jp-phrase">利益構造を変える。</span></h2>
+                  <p class="a-lead">
+                    売上と利益に効く仕事を選び、AIを御社の業務に組み込む。生まれた時間とお金を、本業を伸ばすために活かす支援です。
+                  </p>
+                  <div class="a-actions">
+                    <a href="https://workashobby.com/contact?service=ai" target="_blank" rel="noopener noreferrer" class="a-btn-main">無料相談を申し込む</a>
+                    <a href="#cases-a" class="a-btn-text">導入事例を見る →</a>
+                  </div>
+                </div>
+
+                <div class="a-diagram" aria-label="業務変革の流れ図">
+                  <div class="a-diagram-title">
+                    <span>業務変革の進め方</span>
+                    <span>AIの右腕</span>
+                  </div>
+                  <ol class="a-flow-steps">
+                    <li class="a-flow-step">
+                      <span class="a-flow-num">01</span>
+                      <div class="a-flow-label">
+                        「これ、AIでできない？」
+                        <span class="a-flow-sub">普段の業務と元資料から相談</span>
+                      </div>
+                    </li>
+                    <li class="a-flow-step">
+                      <span class="a-flow-num">02</span>
+                      <div class="a-flow-label">
+                        見極め
+                        <span class="a-flow-sub">売上・利益に効く仕事を選定</span>
+                      </div>
+                    </li>
+                    <li class="a-flow-step">
+                      <span class="a-flow-num">03</span>
+                      <div class="a-flow-label">
+                        実装
+                        <span class="a-flow-sub">判断基準と仕事の型を組み込む</span>
+                      </div>
+                    </li>
+                    <li class="a-flow-step">
+                      <span class="a-flow-num">04</span>
+                      <div class="a-flow-label">
+                        現場定着
+                        <span class="a-flow-sub">現場で毎日回る形へ定着・効果確認</span>
+                      </div>
+                    </li>
+                  </ol>
+                  <div class="a-flow-outcome">
+                    <span class="a-flow-outcome-kicker">目指す状態</span>
+                    <span class="a-flow-outcome-text">時間とお金が、本業に回る</span>
+                  </div>
+                </div>
+              </div>
+            </section>
           </div>
 
-          <!-- A Hero -->
-          <section class="a-hero">
-            <div class="a-wrap a-hero-grid">
-              <div>
-                <p class="a-eyebrow">法人向けAI業務実装支援｜AIの右腕</p>
-                <h2 class="a-h1"><span class="jp-phrase">本業の業績と、</span><span class="jp-phrase">利益構造を変える。</span></h2>
-                <p class="a-lead">
-                  売上と利益に効く仕事を選び、AIを御社の業務に組み込む。生まれた時間とお金を、本業を伸ばすために活かす支援です。
-                </p>
-                <div class="a-actions">
-                  <a href="https://workashobby.com/contact?service=ai" target="_blank" rel="noopener noreferrer" class="a-btn-main">無料相談を申し込む</a>
-                  <a href="#cases-a" class="a-btn-text">導入事例を見る →</a>
-                </div>
-              </div>
-
-              <div class="a-diagram" aria-label="業務変革の流れ図">
-                <div class="a-diagram-title">
-                  <span>業務変革の進め方</span>
-                  <span>AIの右腕</span>
-                </div>
-                <ol class="a-flow-steps">
-                  <li class="a-flow-step">
-                    <span class="a-flow-num">01</span>
-                    <div class="a-flow-label">
-                      「これ、AIでできない？」
-                      <span class="a-flow-sub">普段の業務と元資料から相談</span>
-                    </div>
-                  </li>
-                  <li class="a-flow-step">
-                    <span class="a-flow-num">02</span>
-                    <div class="a-flow-label">
-                      見極め
-                      <span class="a-flow-sub">売上・利益に効く仕事を選定</span>
-                    </div>
-                  </li>
-                  <li class="a-flow-step">
-                    <span class="a-flow-num">03</span>
-                    <div class="a-flow-label">
-                      実装
-                      <span class="a-flow-sub">判断基準と社内ルールを組み込む</span>
-                    </div>
-                  </li>
-                  <li class="a-flow-step">
-                    <span class="a-flow-num">04</span>
-                    <div class="a-flow-label">
-                      現場定着
-                      <span class="a-flow-sub">確認手順ごと社内で回る形へ</span>
-                    </div>
-                  </li>
-                </ol>
-                <div class="a-flow-outcome">
-                  <span class="a-flow-outcome-kicker">目指す状態</span>
-                  <span class="a-flow-outcome-text">時間とお金が、本業に回る</span>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <!-- A 3 Pillars -->
-          <section class="a-section a-section--tint" id="pillars-a">
+          <!-- A Section 2: 3 Pillars -->
+          <section class="a-section a-section--tint" id="pillars-a" data-section="pillars">
             <div class="a-wrap">
               <div class="a-section-head">
                 <p class="a-section-kicker">THREE PILLARS</p>
@@ -3087,60 +3277,8 @@
             </div>
           </section>
 
-          <!-- A Mid-Page Balanced Portrait & Company Philosophy Spread -->
-          <section class="a-section" id="company-a">
-            <div class="a-wrap">
-              <div class="a-section-head">
-                <p class="a-section-kicker">ABOUT US</p>
-                <h2 class="a-h2">株式会社WorkAsHobbyについて</h2>
-              </div>
-              <div class="a-editorial-spread">
-                <figure class="a-portrait-frame">
-                  <div class="a-portrait-mat">
-                    <img src="../images/wah/representative-portrait.png" alt="株式会社WorkAsHobby 代表取締役 小泉 頌二郎" class="a-portrait-img" width="356" height="356">
-                  </div>
-                  <figcaption class="a-portrait-sign">
-                    <span class="a-portrait-role">株式会社WorkAsHobby 代表取締役</span>
-                    <span class="a-portrait-name">小泉 頌二郎</span>
-                  </figcaption>
-                </figure>
-
-                <div class="a-company-body">
-                  <p class="a-stance-lead">
-                    普段お使いの業務ツールと元資料を起点に、売上と利益に効く業務から動くAIの仕組みを一緒に実装します。社外送信や契約の最終判断は必ず人が確認する安全設計を徹底し、担当者が自走できる仕組みまで伴走しています。
-                  </p>
-                  <p class="a-career-note">
-                    大手企業からスタートアップまでパートナー営業・新規事業開発・事業オペレーションに従事し、2023年に株式会社WorkAsHobbyを創業。
-                  </p>
-                  <dl class="a-company-dl">
-                    <div class="a-company-row">
-                      <dt>社名</dt>
-                      <dd>株式会社WorkAsHobby</dd>
-                    </div>
-                    <div class="a-company-row">
-                      <dt>代表者</dt>
-                      <dd>代表取締役 小泉 頌二郎</dd>
-                    </div>
-                    <div class="a-company-row">
-                      <dt>創業</dt>
-                      <dd>2023年</dd>
-                    </div>
-                    <div class="a-company-row">
-                      <dt>所在地</dt>
-                      <dd>東京都品川区西五反田八丁目1番13号 5階</dd>
-                    </div>
-                    <div class="a-company-row">
-                      <dt>主な支援</dt>
-                      <dd><span class="jp-phrase">AIの右腕（AI業務実装・社内定着支援）</span> ／ <span class="jp-phrase">営業組織づくり・研修</span> ／ <span class="jp-phrase">副業人材マッチング・BPO</span></dd>
-                    </div>
-                  </dl>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <!-- A Published Case Studies (Vertical Hairline Dossier) -->
-          <section class="a-section a-section--tint a-section--cases" id="cases-a">
+          <!-- A Section 3: Published Case Studies (3 Companies) -->
+          <section class="a-section" id="cases-a" data-section="cases">
             <div class="a-wrap">
               <div class="a-section-head">
                 <p class="a-section-kicker">CASE STUDIES</p>
@@ -3208,13 +3346,13 @@
                       <div>
                         <p class="a-metric-label">LP・営業資料の制作期間</p>
                         <p class="a-metric-value">1ヶ月〜1ヶ月半 → <span class="a-metric-em">1週間未満</span></p>
-                        <p class="a-metric-sub">合計110万円（税込）の外注制作の大部分を社内完結</p>
+                        <p class="a-metric-sub">合計110万円（税込）の外注制作の大部分を自社で完結</p>
                       </div>
                     </div>
                   </div>
                   <div class="a-case-detail">
                     <p class="a-case-built">
-                      <strong>実装した仕組み：</strong>自社のノウハウを学習させたAIによるLP・営業資料の社内制作フロー（仕事の進め方や相性に合わせたAI・仕組みの設計）。
+                      <strong>実装した仕組み：</strong>自社のノウハウを学習させたAIによるLP・営業資料の自社制作フロー（仕事の進め方や相性に合わせたAI・仕組みの設計）。
                     </p>
                     <blockquote class="a-quote">
                       「私たちの仕事の進め方や相性に合わせて、使うAIや仕組みを提案してもらえるのがありがたいです。制作の負担が減り、コンセプトづくりやセールスの戦略に集中できるようになりました。」
@@ -3226,8 +3364,65 @@
             </div>
           </section>
 
-          <!-- A Closing & Footer -->
-          <footer class="a-closing">
+          <!-- A Section 4: About Us & Representative Portrait (Large Sharp 260x260 Square on PC) -->
+          <section class="a-section a-section--tint" id="about-a" data-section="about">
+            <div class="a-wrap">
+              <div class="a-section-head">
+                <p class="a-section-kicker">ABOUT US</p>
+                <h2 class="a-h2">株式会社WorkAsHobbyについて</h2>
+              </div>
+              <div class="a-about-layout">
+                <figure class="a-portrait-block">
+                  <div class="a-portrait-box">
+                    <img src="../images/wah/representative-portrait.png" alt="株式会社WorkAsHobby 代表取締役 小泉 頌二郎" class="a-portrait-img" width="356" height="356">
+                  </div>
+                  <figcaption class="a-portrait-sign">
+                    <span class="a-portrait-role">株式会社WorkAsHobby 代表取締役</span>
+                    <span class="a-portrait-name">小泉 頌二郎</span>
+                  </figcaption>
+                </figure>
+
+                <div class="a-about-editorial">
+                  <div class="a-about-narrative">
+                    <p class="a-stance-lead">
+                      WorkAsHobbyは、AI活用支援を主軸に、売上の拡大・コストの削減・時間の創出を目指す会社です。業務設計から実装、現場への定着、効果の確認まで支援します。
+                    </p>
+                    <div class="a-rep-block">
+                      <span class="a-rep-kicker">代表紹介｜代表取締役 小泉 頌二郎</span>
+                      <p class="a-career-note">
+                        大手企業からスタートアップまで、パートナー営業・新規事業開発・事業オペレーションに従事。個人の経験を、チームで使える仕組みへ変えることに取り組んできました。2023年にWorkAsHobbyを創業。営業と事業運営で培った業務の理解を土台に、現在はAI活用支援を主軸に事業を展開しています。AIを日々の仕事で動く仕組みにし、売上・コスト・時間の変化まで確かめることを大切にしています。
+                      </p>
+                    </div>
+                  </div>
+                  <dl class="a-company-dl">
+                    <div class="a-company-row">
+                      <dt>社名</dt>
+                      <dd>株式会社WorkAsHobby</dd>
+                    </div>
+                    <div class="a-company-row">
+                      <dt>代表者</dt>
+                      <dd>代表取締役 小泉 頌二郎</dd>
+                    </div>
+                    <div class="a-company-row">
+                      <dt>創業</dt>
+                      <dd>2023年</dd>
+                    </div>
+                    <div class="a-company-row">
+                      <dt>所在地</dt>
+                      <dd>東京都品川区西五反田八丁目1番13号 5階</dd>
+                    </div>
+                    <div class="a-company-row">
+                      <dt>主な支援</dt>
+                      <dd>AIの右腕（AI業務実装・現場定着支援） ／ 営業組織づくり・研修 ／ 副業人材マッチング・BPO</dd>
+                    </div>
+                  </dl>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- A Section 5: Closing Consultation & Footer -->
+          <footer class="a-closing" data-section="cta">
             <div class="a-wrap">
               <div class="a-closing-inner">
                 <h2 class="a-closing-h2"><span class="jp-phrase">まずは30分、</span><span class="jp-phrase">いまの業務を</span><span class="jp-phrase">お聞かせください。</span></h2>
@@ -3280,100 +3475,101 @@
             </div>
             <div class="diff-row">
               <span class="diff-key">写真の使い方</span>
-              <span class="diff-val">冒頭〜事例は数字と流れ図が主役・写真は末尾のみ</span>
+              <span class="diff-val">冒頭〜事例は数字と流れ図・会社紹介欄で濃紺枠の小ぶりな正方形写真</span>
             </div>
           </div>
           <a href="?view=b" class="opt-focus-btn" data-set-view="b">案Bを単独で大きく見る →</a>
         </div>
 
         <div class="opt-canvas theme-b">
-          <!-- B Dark Header -->
-          <div class="b-header">
-            <div class="b-wrap b-header-inner">
-              <div class="b-logo-box">
-                <img src="../images/wah/logo.png" alt="株式会社WorkAsHobby" class="b-logo-white" width="904" height="243">
-                <span class="b-status-tag">AIの右腕</span>
-              </div>
-              <div class="b-header-nav">
-                <div class="b-nav-links">
-                  <a href="#pillars-b">3つの進め方</a>
-                  <a href="#cases-b">導入事例</a>
-                  <a href="#company-b">会社紹介</a>
+          <!-- B Section 1: Dark Header + Dark Cockpit Hero -->
+          <div class="b-band-hero" data-section="hero">
+            <div class="b-header">
+              <div class="b-wrap b-header-inner">
+                <div class="b-logo-box">
+                  <img src="../images/wah/logo.png" alt="株式会社WorkAsHobby" class="b-logo-white" width="904" height="243">
+                  <span class="b-status-tag">AIの右腕</span>
                 </div>
-                <a href="https://workashobby.com/contact?service=ai" target="_blank" rel="noopener noreferrer" class="b-header-btn">無料相談を申し込む</a>
+                <div class="b-header-nav">
+                  <div class="b-nav-links">
+                    <a href="#pillars-b">3つの進め方</a>
+                    <a href="#cases-b">導入事例</a>
+                    <a href="#about-b">会社紹介</a>
+                  </div>
+                  <a href="https://workashobby.com/contact?service=ai" target="_blank" rel="noopener noreferrer" class="b-header-btn">無料相談を申し込む</a>
+                </div>
               </div>
             </div>
+
+            <section class="b-hero">
+              <div class="b-wrap">
+                <div class="b-hero-top">
+                  <div>
+                    <p class="b-kicker"><span class="b-kicker-bar" aria-hidden="true"></span>法人向けAI業務実装支援｜AIの右腕</p>
+                    <h2 class="b-h1"><span class="jp-phrase">本業の業績と、</span><span class="jp-phrase">利益構造を変える。</span></h2>
+                    <p class="b-lead">
+                      売上と利益に効く仕事を選び、AIを御社の業務に組み込む。生まれた時間とお金を、本業を伸ばすために活かす支援です。
+                    </p>
+                    <div class="b-actions">
+                      <a href="https://workashobby.com/contact?service=ai" target="_blank" rel="noopener noreferrer" class="b-btn-main">無料相談を申し込む</a>
+                      <a href="#cases-b" class="b-btn-sub">導入事例を見る</a>
+                    </div>
+                  </div>
+
+                  <div class="b-flow-panel" aria-label="業務実装の精密フロー図">
+                    <div class="b-flow-panel-head">
+                      <span>業務実装フロー</span>
+                      <span>4 STEP</span>
+                    </div>
+                    <div class="b-flow-grid">
+                      <div class="b-flow-node">
+                        <p class="b-flow-idx">01 / 起点</p>
+                        <p class="b-flow-ttl">「これ、AIで<wbr>できない？」</p>
+                      </div>
+                      <div class="b-flow-node">
+                        <p class="b-flow-idx">02 / 選定</p>
+                        <p class="b-flow-ttl">見極め<wbr>（利益に効く業務）</p>
+                      </div>
+                      <div class="b-flow-node">
+                        <p class="b-flow-idx">03 / 構築</p>
+                        <p class="b-flow-ttl">実装<wbr>（判断基準を組込む）</p>
+                      </div>
+                      <div class="b-flow-node">
+                        <p class="b-flow-idx">04 / 定着</p>
+                        <p class="b-flow-ttl">現場定着<wbr>（効果確認まで伴走）</p>
+                      </div>
+                    </div>
+                    <div class="b-flow-result">
+                      <span class="b-flow-result-tag">成果</span>
+                      <span>時間とお金が、本業に回る</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Immediate Published KPI Strip -->
+                <div class="b-kpi-strip" aria-label="公開実績の要点">
+                  <div class="b-kpi-cell">
+                    <p class="b-kpi-label">営業まわりの外注体制（ADDICT ONE様）</p>
+                    <p class="b-kpi-num">約15名<span class="b-arrow">→</span>約2名</p>
+                    <p class="b-kpi-sub">同業務範囲の固定費を約1/10へ圧縮</p>
+                  </div>
+                  <div class="b-kpi-cell">
+                    <p class="b-kpi-label">店舗の売上・稼働率確認（SUGGEST様）</p>
+                    <p class="b-kpi-num">毎日約1時間<span class="b-arrow">→</span>1日5〜10分</p>
+                    <p class="b-kpi-sub">経営管理ダッシュボードを構築</p>
+                  </div>
+                  <div class="b-kpi-cell">
+                    <p class="b-kpi-label">LP・営業資料の制作期間（リアライザ様）</p>
+                    <p class="b-kpi-num">1ヶ月以上<span class="b-arrow">→</span>1週間未満</p>
+                    <p class="b-kpi-sub">外注費110万円（税込）の制作を自社完結</p>
+                  </div>
+                </div>
+              </div>
+            </section>
           </div>
 
-          <!-- B Dark Cockpit Hero (Numbers & Flow Diagram Only, Zero Portrait) -->
-          <section class="b-hero">
-            <div class="b-wrap">
-              <div class="b-hero-top">
-                <div>
-                  <p class="b-kicker"><span class="b-kicker-bar" aria-hidden="true"></span>法人向けAI業務実装支援｜AIの右腕</p>
-                  <h2 class="b-h1"><span class="jp-phrase">本業の業績と、</span><span class="jp-phrase">利益構造を変える。</span></h2>
-                  <p class="b-lead">
-                    売上と利益に効く仕事を選び、AIを御社の業務に組み込む。生まれた時間とお金を、本業を伸ばすために活かす支援です。
-                  </p>
-                  <div class="b-actions">
-                    <a href="https://workashobby.com/contact?service=ai" target="_blank" rel="noopener noreferrer" class="b-btn-main">無料相談を申し込む</a>
-                    <a href="#cases-b" class="b-btn-sub">導入事例を見る</a>
-                  </div>
-                </div>
-
-                <div class="b-flow-panel" aria-label="業務実装の精密フロー図">
-                  <div class="b-flow-panel-head">
-                    <span>業務実装フロー</span>
-                    <span>4 STEP</span>
-                  </div>
-                  <div class="b-flow-grid">
-                    <div class="b-flow-node">
-                      <p class="b-flow-idx">01 / 起点</p>
-                      <p class="b-flow-ttl">「これ、AIで<wbr>できない？」</p>
-                    </div>
-                    <div class="b-flow-node">
-                      <p class="b-flow-idx">02 / 選定</p>
-                      <p class="b-flow-ttl">見極め<wbr>（利益に効く業務）</p>
-                    </div>
-                    <div class="b-flow-node">
-                      <p class="b-flow-idx">03 / 構築</p>
-                      <p class="b-flow-ttl">実装<wbr>（判断基準を組込む）</p>
-                    </div>
-                    <div class="b-flow-node">
-                      <p class="b-flow-idx">04 / 自走</p>
-                      <p class="b-flow-ttl">現場定着<wbr>（人確認つき運用）</p>
-                    </div>
-                  </div>
-                  <div class="b-flow-result">
-                    <span class="b-flow-result-tag">成果</span>
-                    <span>時間とお金が、本業に回る</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Immediate Published KPI Strip -->
-              <div class="b-kpi-strip" aria-label="公開実績の要点">
-                <div class="b-kpi-cell">
-                  <p class="b-kpi-label">営業まわりの外注体制（ADDICT ONE様）</p>
-                  <p class="b-kpi-num">約15名<span class="b-arrow">→</span>約2名</p>
-                  <p class="b-kpi-sub">同業務範囲の固定費を約1/10へ圧縮</p>
-                </div>
-                <div class="b-kpi-cell">
-                  <p class="b-kpi-label">店舗の売上・稼働率確認（SUGGEST様）</p>
-                  <p class="b-kpi-num">毎日約1時間<span class="b-arrow">→</span>1日5〜10分</p>
-                  <p class="b-kpi-sub">経営管理ダッシュボードを構築</p>
-                </div>
-                <div class="b-kpi-cell">
-                  <p class="b-kpi-label">LP・営業資料の制作期間（リアライザ様）</p>
-                  <p class="b-kpi-num">1ヶ月以上<span class="b-arrow">→</span>1週間未満</p>
-                  <p class="b-kpi-sub">外注費110万円（税込）の制作を社内完結</p>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <!-- B 3 Pillars (Crisp White Cut) -->
-          <section class="b-section" id="pillars-b">
+          <!-- B Section 2: 3 Pillars -->
+          <section class="b-section" id="pillars-b" data-section="pillars">
             <div class="b-wrap">
               <div class="b-section-head">
                 <p class="b-section-kicker">01 — CORE ARCHITECTURE</p>
@@ -3381,27 +3577,21 @@
               </div>
               <ol class="b-pillars">
                 <li class="b-pillar">
-                  <div class="b-pillar-top">
-                    <span class="b-pillar-num">STEP 01</span>
-                  </div>
+                  <span class="b-pillar-num">STEP 01</span>
                   <h3 class="b-pillar-title">事業の課題から、変える仕事を決める。</h3>
                   <p class="b-pillar-body">
                     事業会社で業務を運営・改善してきた経験をもとに、本業を伸ばすために先にAIを組み込む仕事を見極めます。
                   </p>
                 </li>
                 <li class="b-pillar">
-                  <div class="b-pillar-top">
-                    <span class="b-pillar-num">STEP 02</span>
-                  </div>
+                  <span class="b-pillar-num">STEP 02</span>
                   <h3 class="b-pillar-title">AIを教える。御社の仕事に実装する。</h3>
                   <p class="b-pillar-body">
                     社長の判断基準や会社のルールを社員が日々使えるAIに組み込み、外注費と手作業を減らして本業へ時間と投資余力を生み出します。
                   </p>
                 </li>
                 <li class="b-pillar">
-                  <div class="b-pillar-top">
-                    <span class="b-pillar-num">STEP 03</span>
-                  </div>
+                  <span class="b-pillar-num">STEP 03</span>
                   <h3 class="b-pillar-title">御社の専門性を、より多く、よりよく、より広く届ける。</h3>
                   <p class="b-pillar-body">
                     業務効率化を土台に、提供できる数と質を引き上げ、本業の売上・利益率・提供力の向上を目指します。
@@ -3411,8 +3601,8 @@
             </div>
           </section>
 
-          <!-- B Published Case Studies (High-Contrast Metric Scorecards) -->
-          <section class="b-section b-section--tint" id="cases-b">
+          <!-- B Section 3: Published Case Studies (High-Contrast Metric Scorecards) -->
+          <section class="b-section b-section--tint" id="cases-b" data-section="cases">
             <div class="b-wrap">
               <div class="b-section-head">
                 <p class="b-section-kicker">02 — VERIFIED IMPACT</p>
@@ -3478,12 +3668,12 @@
                     <div class="b-case-kpi-box">
                       <span class="b-case-kpi-label">LP・営業資料の制作期間</span>
                       <p class="b-case-kpi-main">1ヶ月〜1ヶ月半<span class="b-arrow">→</span>1週間未満</p>
-                      <p class="b-case-kpi-sub">合計110万円（税込）の外注制作の大部分を社内完結</p>
+                      <p class="b-case-kpi-sub">合計110万円（税込）の外注制作の大部分を自社で完結</p>
                     </div>
                   </div>
                   <div class="b-case-body">
                     <p class="b-case-built">
-                      <strong>実装した仕組み：</strong>自社のノウハウを学習させたAIによるLP・営業資料の社内制作フロー（仕事の進め方や相性に合わせたAI・仕組みの設計）。
+                      <strong>実装した仕組み：</strong>自社のノウハウを学習させたAIによるLP・営業資料の自社制作フロー（仕事の進め方や相性に合わせたAI・仕組みの設計）。
                     </p>
                     <blockquote class="b-quote">
                       「私たちの仕事の進め方や相性に合わせて、使うAIや仕組みを提案してもらえるのがありがたいです。制作の負担が減り、コンセプトづくりやセールスの戦略に集中できるようになりました。」
@@ -3495,27 +3685,31 @@
             </div>
           </section>
 
-          <!-- B Company Profile & Representative (Portrait Strictly Scoped at Bottom!) -->
-          <section class="b-section b-section--company" id="company-b">
+          <!-- B Section 4: Company Profile & Compact Navy-Accented Square Portrait (128x128 PC, 4px radius) -->
+          <section class="b-section" id="about-b" data-section="about">
             <div class="b-wrap">
               <div class="b-section-head">
                 <p class="b-section-kicker">03 — COMPANY PROFILE</p>
                 <h2 class="b-h2">株式会社WorkAsHobbyについて</h2>
               </div>
               <div class="b-company-grid">
-                <div>
+                <div class="b-company-left">
                   <p class="b-company-stance">
-                    普段お使いの業務ツールと元資料を起点に、売上と利益に効く業務から動くAIの仕組みを一緒に実装します。社外送信や契約の最終判断は必ず人が確認する安全設計を徹底し、担当者が自走できる仕組みまで伴走しています。
+                    WorkAsHobbyは、AI活用支援を主軸に、売上の拡大・コストの削減・時間の創出を目指す会社です。業務設計から実装、現場への定着、効果の確認まで支援します。
                   </p>
                   <div class="b-rep-panel">
-                    <img src="../images/wah/representative-portrait.png" alt="株式会社WorkAsHobby 代表取締役 小泉 頌二郎" class="b-rep-photo" width="356" height="356">
-                    <div class="b-rep-info">
-                      <span class="b-rep-role">代表取締役</span>
-                      <p class="b-rep-name">小泉 頌二郎</p>
-                      <p class="b-rep-career">
-                        大手企業からスタートアップまでパートナー営業・新規事業開発・事業オペレーションに従事し、2023年に株式会社WorkAsHobbyを創業。
-                      </p>
+                    <div class="b-rep-top">
+                      <div class="b-rep-photo-box">
+                        <img src="../images/wah/representative-portrait.png" alt="株式会社WorkAsHobby 代表取締役 小泉 頌二郎" class="b-rep-photo" width="356" height="356">
+                      </div>
+                      <div class="b-rep-head">
+                        <span class="b-rep-role">代表取締役</span>
+                        <p class="b-rep-name">小泉 頌二郎</p>
+                      </div>
                     </div>
+                    <p class="b-rep-career">
+                      大手企業からスタートアップまで、パートナー営業・新規事業開発・事業オペレーションに従事。個人の経験を、チームで使える仕組みへ変えることに取り組んできました。2023年にWorkAsHobbyを創業。営業と事業運営で培った業務の理解を土台に、現在はAI活用支援を主軸に事業を展開しています。AIを日々の仕事で動く仕組みにし、売上・コスト・時間の変化まで確かめることを大切にしています。
+                    </p>
                   </div>
                 </div>
                 <dl class="b-spec-dl">
@@ -3537,15 +3731,15 @@
                   </div>
                   <div class="b-spec-row">
                     <dt>主な支援</dt>
-                    <dd><span class="jp-phrase">AIの右腕（AI業務実装・社内定着支援）</span> ／ <span class="jp-phrase">営業組織づくり・研修</span> ／ <span class="jp-phrase">副業人材マッチング・BPO</span></dd>
+                    <dd>AIの右腕（AI業務実装・現場定着支援） ／ 営業組織づくり・研修 ／ 副業人材マッチング・BPO</dd>
                   </div>
                 </dl>
               </div>
             </div>
           </section>
 
-          <!-- B Closing & Footer -->
-          <footer class="b-closing">
+          <!-- B Section 5: Closing Consultation & Footer -->
+          <footer class="b-closing" data-section="cta">
             <div class="b-wrap">
               <div class="b-closing-top">
                 <div>
@@ -3568,15 +3762,15 @@
       <!-- ===================================================================
            OPTION C COLUMN
            =================================================================== -->
-      <article class="opt-column" data-option="c" aria-label="案C：生成りと墨・深緑の現場実装パートナー">
+      <article class="opt-column" data-option="c" aria-label="案C：生成りと墨・深緑の現場実務パートナー">
         <div class="opt-summary">
           <div class="opt-summary-top">
             <div class="opt-summary-title-wrap">
               <span class="opt-badge opt-badge--c">案C</span>
-              <h2 class="opt-name">生成りと墨・深緑の現場実装パートナー</h2>
+              <h2 class="opt-name">生成りと墨・深緑の現場実務パートナー</h2>
             </div>
           </div>
-          <p class="opt-impression">温かな生成り紙面と代表写真・2段対比カードで、現場に入って一緒に手を動かす実直さと体温を伝える構成。</p>
+          <p class="opt-impression">温かな生成り紙面と導入前後の2段対比カードで、現場に入って一緒に手を動かす実直さと体温を伝える構成。</p>
           <div class="diff-list" aria-label="案Cの4つの特徴">
             <div class="diff-row">
               <span class="diff-key">色</span>
@@ -3592,7 +3786,7 @@
             </div>
             <div class="diff-row">
               <span class="diff-key">余白</span>
-              <span class="diff-val">落ち着いた区切りと控えめな角丸で読みやすい</span>
+              <span class="diff-val">落ち着いた区切りと控えめな角丸・2列対比で読みやすい</span>
             </div>
             <div class="diff-row">
               <span class="diff-key">書体</span>
@@ -3600,89 +3794,124 @@
             </div>
             <div class="diff-row">
               <span class="diff-key">写真の使い方</span>
-              <span class="diff-val">冒頭から代表写真を大きく配置＋2段対比の事例カード</span>
+              <span class="diff-val">冒頭は導入前後の変化と伴走4手順・会社紹介欄で温かな角丸カードの中サイズ写真</span>
             </div>
           </div>
           <a href="?view=c" class="opt-focus-btn" data-set-view="c">案Cを単独で大きく見る →</a>
         </div>
 
         <div class="opt-canvas theme-c">
-          <!-- C Warm Header -->
-          <div class="c-header">
-            <div class="c-wrap c-header-inner">
-              <div class="c-logo-box">
-                <img src="../images/wah/logo.png" alt="株式会社WorkAsHobby" class="c-logo-img" width="904" height="243">
-                <span class="c-header-pill">AIの右腕</span>
-              </div>
-              <div class="c-header-nav">
-                <div class="c-nav-links">
-                  <a href="#pillars-c">3つの進め方</a>
-                  <a href="#cases-c">導入事例</a>
-                  <a href="#company-c">会社紹介</a>
+          <!-- C Section 1: Warm Header + Warm Hero (Before/After Summary Card + 4-Step Companion Card, NO Portrait) -->
+          <div class="c-band-hero" data-section="hero">
+            <div class="c-header">
+              <div class="c-wrap c-header-inner">
+                <div class="c-logo-box">
+                  <img src="../images/wah/logo.png" alt="株式会社WorkAsHobby" class="c-logo-img" width="904" height="243">
+                  <span class="c-header-pill">AIの右腕</span>
                 </div>
-                <a href="https://workashobby.com/contact?service=ai" target="_blank" rel="noopener noreferrer" class="c-header-btn">無料相談を申し込む</a>
+                <div class="c-header-nav">
+                  <div class="c-nav-links">
+                    <a href="#pillars-c">3つの進め方</a>
+                    <a href="#cases-c">導入事例</a>
+                    <a href="#about-c">会社紹介</a>
+                  </div>
+                  <a href="https://workashobby.com/contact?service=ai" target="_blank" rel="noopener noreferrer" class="c-header-btn">無料相談を申し込む</a>
+                </div>
               </div>
             </div>
+
+            <section class="c-hero">
+              <div class="c-wrap c-hero-grid">
+                <div>
+                  <span class="c-pill">法人向けAI業務実装支援｜AIの右腕</span>
+                  <h2 class="c-h1"><span class="jp-phrase">本業の業績と、</span><span class="jp-phrase">利益構造を変える。</span></h2>
+                  <p class="c-lead">
+                    売上と利益に効く仕事を選び、AIを御社の業務に組み込む。生まれた時間とお金を、本業を伸ばすために活かす支援です。
+                  </p>
+                  <div class="c-actions">
+                    <a href="https://workashobby.com/contact?service=ai" target="_blank" rel="noopener noreferrer" class="c-btn-main">無料相談を申し込む</a>
+                    <a href="#cases-c" class="c-btn-sub">導入事例を見る</a>
+                  </div>
+                </div>
+
+                <div class="c-hero-stack">
+                  <div class="c-shift-card" aria-label="公開3社の導入前後の現場変化">
+                    <div class="c-shift-head">
+                      <span class="c-shift-title">導入前 → 導入後｜現場の変化</span>
+                      <span class="c-shift-badge">公開実績3社</span>
+                    </div>
+                    <ul class="c-shift-list">
+                      <li class="c-shift-row">
+                        <div class="c-shift-meta">
+                          <span class="c-shift-client">株式会社ADDICT ONE様</span>
+                          <span>営業まわりの外注体制</span>
+                        </div>
+                        <div class="c-shift-pair">
+                          <span class="c-shift-before">約15名</span>
+                          <span class="c-shift-arrow" aria-hidden="true">→</span>
+                          <span class="c-shift-after">約2名（固定費 約1/10）</span>
+                        </div>
+                      </li>
+                      <li class="c-shift-row">
+                        <div class="c-shift-meta">
+                          <span class="c-shift-client">SUGGEST株式会社様</span>
+                          <span>店舗の売上・稼働率確認</span>
+                        </div>
+                        <div class="c-shift-pair">
+                          <span class="c-shift-before">毎日約1時間</span>
+                          <span class="c-shift-arrow" aria-hidden="true">→</span>
+                          <span class="c-shift-after">1日5〜10分</span>
+                        </div>
+                      </li>
+                      <li class="c-shift-row">
+                        <div class="c-shift-meta">
+                          <span class="c-shift-client">株式会社リアライザ様</span>
+                          <span>LP・営業資料の制作期間</span>
+                        </div>
+                        <div class="c-shift-pair">
+                          <span class="c-shift-before">1ヶ月以上</span>
+                          <span class="c-shift-arrow" aria-hidden="true">→</span>
+                          <span class="c-shift-after">1週間未満</span>
+                        </div>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div class="c-step-card" aria-label="現場と一緒に進める4ステップ伴走">
+                    <div class="c-step-head">
+                      <span>現場と一緒に進める4ステップ伴走</span>
+                      <span>AIの右腕</span>
+                    </div>
+                    <ol class="c-step-grid">
+                      <li class="c-step-item">
+                        <p class="c-step-no">STEP 01</p>
+                        <p class="c-step-name">「これ、AIで<wbr>できない？」</p>
+                      </li>
+                      <li class="c-step-item">
+                        <p class="c-step-no">STEP 02</p>
+                        <p class="c-step-name">売上・利益に効く<wbr>見極め</p>
+                      </li>
+                      <li class="c-step-item">
+                        <p class="c-step-no">STEP 03</p>
+                        <p class="c-step-name">御社の仕事へ<wbr>実装</p>
+                      </li>
+                      <li class="c-step-item">
+                        <p class="c-step-no">STEP 04</p>
+                        <p class="c-step-name">現場定着・<wbr>効果の確認</p>
+                      </li>
+                    </ol>
+                    <div class="c-step-goal">
+                      <span class="c-step-goal-badge">目指す状態</span>
+                      <span>時間とお金が、本業に回る状態をつくります</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
           </div>
 
-          <!-- C Human-Led Warm Hero (Large Representative Portrait Right Up Front!) -->
-          <section class="c-hero">
-            <div class="c-wrap c-hero-grid">
-              <div>
-                <span class="c-pill">法人向けAI業務実装支援｜AIの右腕</span>
-                <h2 class="c-h1"><span class="jp-phrase">本業の業績と、</span><span class="jp-phrase">利益構造を変える。</span></h2>
-                <p class="c-lead">
-                  売上と利益に効く仕事を選び、AIを御社の業務に組み込む。生まれた時間とお金を、本業を伸ばすために活かす支援です。
-                </p>
-                <div class="c-actions">
-                  <a href="https://workashobby.com/contact?service=ai" target="_blank" rel="noopener noreferrer" class="c-btn-main">無料相談を申し込む</a>
-                  <a href="#cases-c" class="c-btn-sub">導入事例を見る</a>
-                </div>
-              </div>
-
-              <figure class="c-hero-visual">
-                <div class="c-hero-photo-wrap">
-                  <img src="../images/wah/representative-portrait.png" alt="株式会社WorkAsHobby 代表取締役 小泉 頌二郎" class="c-hero-photo" width="356" height="356">
-                </div>
-                <figcaption class="c-hero-partner-bar">
-                  <span class="c-hero-partner-tag"><span class="jp-phrase">株式会社WorkAsHobby</span> <span class="jp-phrase">代表取締役 小泉 頌二郎</span></span>
-                  <span class="c-hero-partner-line">社長と現場の隣に入り、普段の資料から動くAIの仕組みを一緒に実装します。</span>
-                </figcaption>
-              </figure>
-            </div>
-          </section>
-
-          <!-- C Deep Forest Workflow Strip -->
-          <section class="c-flow-band" aria-label="現場伴走の流れ">
-            <div class="c-wrap">
-              <p class="c-flow-head">現場と一緒に進める4つの流れ</p>
-              <ol class="c-flow-list">
-                <li class="c-flow-item">
-                  <p class="c-flow-step-no">STEP 01</p>
-                  <p class="c-flow-step-name">「これ、AIで<wbr>できない？」</p>
-                </li>
-                <li class="c-flow-item">
-                  <p class="c-flow-step-no">STEP 02</p>
-                  <p class="c-flow-step-name">売上・利益に効く<wbr>見極め</p>
-                </li>
-                <li class="c-flow-item">
-                  <p class="c-flow-step-no">STEP 03</p>
-                  <p class="c-flow-step-name">御社の仕事へ<wbr>実装</p>
-                </li>
-                <li class="c-flow-item">
-                  <p class="c-flow-step-no">STEP 04</p>
-                  <p class="c-flow-step-name">確認手順ごと<wbr>現場定着</p>
-                </li>
-              </ol>
-              <div class="c-flow-goal">
-                <span class="c-flow-goal-badge">ゴール</span>
-                <span>時間とお金が、本業に回る状態をつくります</span>
-              </div>
-            </div>
-          </section>
-
-          <!-- C 3 Pillars -->
-          <section class="c-section c-section--tint" id="pillars-c">
+          <!-- C Section 2: 3 Pillars -->
+          <section class="c-section c-section--tint" id="pillars-c" data-section="pillars">
             <div class="c-wrap">
               <div class="c-section-head">
                 <span class="c-section-kicker">3つの進め方</span>
@@ -3714,8 +3943,8 @@
             </div>
           </section>
 
-          <!-- C Published Case Studies (Generous 2-Tier Before/After Comparison Cards) -->
-          <section class="c-section" id="cases-c">
+          <!-- C Section 3: Published Case Studies (2-Tier Before/After Comparison Cards) -->
+          <section class="c-section" id="cases-c" data-section="cases">
             <div class="c-wrap">
               <div class="c-section-head">
                 <span class="c-section-kicker">導入事例</span>
@@ -3791,8 +4020,8 @@
                     </div>
                     <div class="c-tier-after">
                       <span class="c-tier-tag">導入後｜自社ノウハウ学習AI</span>
-                      <p class="c-tier-num">1週間未満・社内完結</p>
-                      <p class="c-tier-note">制作の大部分を社内で回せる体制へ</p>
+                      <p class="c-tier-num">1週間未満・自社完結</p>
+                      <p class="c-tier-note">制作の大部分を自社で回せる体制へ</p>
                     </div>
                   </div>
                   <div class="c-case-content">
@@ -3801,7 +4030,7 @@
                       <span class="c-case-person">CMO顧問 佐々木 邦暢様</span>
                     </div>
                     <p class="c-case-built">
-                      <strong>実装した仕組み：</strong>自社のノウハウを学習させたAIによるLP・営業資料の社内制作フロー（仕事の進め方や相性に合わせたAI・仕組みの設計）。
+                      <strong>実装した仕組み：</strong>自社のノウハウを学習させたAIによるLP・営業資料の自社制作フロー（仕事の進め方や相性に合わせたAI・仕組みの設計）。
                     </p>
                     <blockquote class="c-quote">
                       「私たちの仕事の進め方や相性に合わせて、使うAIや仕組みを提案してもらえるのがありがたいです。制作の負担が減り、コンセプトづくりやセールスの戦略に集中できるようになりました。」
@@ -3813,52 +4042,64 @@
             </div>
           </section>
 
-          <!-- C Company Introduction Card (Career & Overview Cleanly Placed Here) -->
-          <section class="c-section c-section--tint c-section--company" id="company-c">
+          <!-- C Section 4: Company Introduction Card & Warm Rounded 180x180 Square Portrait (12px radius) -->
+          <section class="c-section c-section--tint" id="about-c" data-section="about">
             <div class="c-wrap">
               <div class="c-section-head">
                 <span class="c-section-kicker">会社紹介</span>
                 <h2 class="c-h2">株式会社WorkAsHobbyについて</h2>
               </div>
               <div class="c-company-card">
-                <div class="c-company-intro">
+                <div class="c-company-top">
                   <img src="../images/wah/logo.png" alt="株式会社WorkAsHobby" class="c-company-logo" width="904" height="243">
                   <p class="c-company-stance">
-                    普段お使いの業務ツールと元資料を起点に、売上と利益に効く業務から動くAIの仕組みを一緒に実装します。社外送信や契約の最終判断は必ず人が確認する安全設計を徹底し、担当者が自走できる仕組みまで伴走しています。
+                    WorkAsHobbyは、AI活用支援を主軸に、売上の拡大・コストの削減・時間の創出を目指す会社です。業務設計から実装、現場への定着、効果の確認まで支援します。
                   </p>
-                  <div class="c-company-career">
-                    <strong>代表プロフィール（小泉 頌二郎）</strong>
-                    大手企業からスタートアップまでパートナー営業・新規事業開発・事業オペレーションに従事し、2023年に株式会社WorkAsHobbyを創業。
-                  </div>
                 </div>
-                <dl class="c-company-dl">
-                  <div class="c-company-row">
-                    <dt>社名</dt>
-                    <dd>株式会社WorkAsHobby</dd>
+                <div class="c-company-body-grid">
+                  <div class="c-rep-card">
+                    <div class="c-rep-header">
+                      <div class="c-rep-photo-box">
+                        <img src="../images/wah/representative-portrait.png" alt="株式会社WorkAsHobby 代表取締役 小泉 頌二郎" class="c-rep-photo" width="356" height="356">
+                      </div>
+                      <div class="c-rep-meta">
+                        <span class="c-rep-badge">代表取締役</span>
+                        <p class="c-rep-name">小泉 頌二郎</p>
+                      </div>
+                    </div>
+                    <p class="c-rep-bio">
+                      大手企業からスタートアップまで、パートナー営業・新規事業開発・事業オペレーションに従事。個人の経験を、チームで使える仕組みへ変えることに取り組んできました。2023年にWorkAsHobbyを創業。営業と事業運営で培った業務の理解を土台に、現在はAI活用支援を主軸に事業を展開しています。AIを日々の仕事で動く仕組みにし、売上・コスト・時間の変化まで確かめることを大切にしています。
+                    </p>
                   </div>
-                  <div class="c-company-row">
-                    <dt>代表者</dt>
-                    <dd>代表取締役 小泉 頌二郎</dd>
-                  </div>
-                  <div class="c-company-row">
-                    <dt>創業</dt>
-                    <dd>2023年</dd>
-                  </div>
-                  <div class="c-company-row">
-                    <dt>所在地</dt>
-                    <dd>東京都品川区西五反田八丁目1番13号 5階</dd>
-                  </div>
-                  <div class="c-company-row">
-                    <dt>主な支援</dt>
-                    <dd><span class="jp-phrase">AIの右腕（AI業務実装・社内定着支援）</span> ／ <span class="jp-phrase">営業組織づくり・研修</span> ／ <span class="jp-phrase">副業人材マッチング・BPO</span></dd>
-                  </div>
-                </dl>
+                  <dl class="c-company-dl">
+                    <div class="c-company-row">
+                      <dt>社名</dt>
+                      <dd>株式会社WorkAsHobby</dd>
+                    </div>
+                    <div class="c-company-row">
+                      <dt>代表者</dt>
+                      <dd>代表取締役 小泉 頌二郎</dd>
+                    </div>
+                    <div class="c-company-row">
+                      <dt>創業</dt>
+                      <dd>2023年</dd>
+                    </div>
+                    <div class="c-company-row">
+                      <dt>所在地</dt>
+                      <dd>東京都品川区西五反田八丁目1番13号 5階</dd>
+                    </div>
+                    <div class="c-company-row">
+                      <dt>主な支援</dt>
+                      <dd>AIの右腕（AI業務実装・現場定着支援） ／ 営業組織づくり・研修 ／ 副業人材マッチング・BPO</dd>
+                    </div>
+                  </dl>
+                </div>
               </div>
             </div>
           </section>
 
-          <!-- C Closing & Footer -->
-          <footer class="c-closing">
+          <!-- C Section 5: Closing Consultation & Footer -->
+          <footer class="c-closing" data-section="cta">
             <div class="c-wrap">
               <div class="c-closing-card">
                 <div>
