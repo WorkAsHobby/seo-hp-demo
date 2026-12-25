@@ -1,0 +1,5498 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0C1017">
+  <title>AIの右腕｜本業の業績と、利益構造を変える。（仕上がり水準見本）｜株式会社WorkAsHobby</title>
+  <meta name="description" content="売上と利益に効く仕事を選び、AIを御社の業務に組み込む「AIの右腕」（株式会社WorkAsHobby）の支援内容・導入事例8社・進め方・サービスと料金・よくある質問・会社紹介のご案内です。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230C1017'/%3E%3Cpath d='M6.5 10h3.4l2.4 8.2L14.8 10h1.4l2.5 8.2L21.1 10h3.4l-4.2 12h-2.5L15.5 14.9 13.2 22h-2.5L6.5 10z' fill='%23FFFFFF'/%3E%3Crect x='6.5' y='24.5' width='18' height='2' fill='%232BB3D9'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Shippori+Mincho:wght@500;600;700&display=swap">
+  <style>
+    :root {
+      --color-primary: #121822;
+      --color-accent: #1A7593;
+      --color-accent-bright: #2BB3D9;
+      --color-surface-light: #FFFFFF;
+      --color-surface-tint: #F5F7FA;
+      --color-surface-dark: #0C1017;
+      --color-surface-dark-2: #121822;
+      --color-surface-dark-3: #18202D;
+      --color-surface-footer: #080B10;
+      --color-action: #C94D28;
+      --color-action-hover: #A83B1B;
+      --color-action-soft: #FDF3EF;
+      --color-action-light: #FF9F7A;
+      --color-text-primary: #121720;
+      --color-text-muted: #4A5568;
+      --color-text-on-dark: #FFFFFF;
+      --color-text-muted-on-dark: #B8C4D4;
+      --color-text-on-action: #FFFFFF;
+      --color-border-subtle: #DDE3EC;
+      --color-border-strong: #BFC9D8;
+      --color-border-on-dark: #222B3B;
+      --color-positive: #156B45;
+      --font-ja-heading: 'Shippori Mincho', 'Noto Sans JP', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+      --font-ja-body: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-num: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+      --container-max: 1200px;
+      --gutter-x: clamp(20px, 4vw, 48px);
+      --section-y-pc: 96px;
+      --section-y-sp: 52px;
+      --radius-sm: 2px;
+      --radius-md: 4px;
+      --radius-lg: 8px;
+      --tap-min: 44px;
+      --action-min: 52px;
+      --shadow-card: 0 1px 2px rgba(12, 16, 23, 0.04);
+      --shadow-elevated: 0 14px 36px rgba(12, 16, 23, 0.10);
+      --ease-quiet: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      background-color: var(--color-surface-light);
+      color: var(--color-text-primary);
+      font-family: var(--font-ja-body);
+      font-size: 16px;
+      line-height: 1.8;
+      letter-spacing: 0.01em;
+      font-feature-settings: "palt";
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: clip;
+    }
+
+    h1, h2, h3, h4, p, figure, blockquote, dl, dd, ul, ol {
+      margin: 0;
+    }
+
+    ul, ol {
+      padding: 0;
+      list-style: none;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--color-accent-bright);
+      outline-offset: 3px;
+      border-radius: var(--radius-sm);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link:focus {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 200;
+      width: auto;
+      height: auto;
+      min-height: var(--tap-min);
+      margin: 0;
+      padding: 10px 18px;
+      overflow: visible;
+      clip: auto;
+      display: inline-flex;
+      align-items: center;
+      background: var(--color-primary);
+      color: var(--color-text-on-dark);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-accent-bright);
+    }
+
+    .wrap {
+      width: min(100% - 2 * var(--gutter-x), var(--container-max));
+      margin-inline: auto;
+    }
+
+    .num {
+      font-family: var(--font-num);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ============================================================
+       Top Benchmark Notice Strip
+       ============================================================ */
+    .bm-notice-bar {
+      background-color: var(--color-surface-footer);
+      color: var(--color-text-muted-on-dark);
+      border-bottom: 1px solid var(--color-border-on-dark);
+      font-size: 12.5px;
+      line-height: 1.45;
+      letter-spacing: 0.03em;
+    }
+
+    .bm-notice-inner {
+      min-height: 36px;
+      padding-block: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-align: center;
+    }
+
+    .bm-notice-mark {
+      width: 6px;
+      height: 6px;
+      flex: 0 0 6px;
+      background-color: var(--color-accent-bright);
+      border-radius: 1px;
+    }
+
+    .bm-notice-strong {
+      color: var(--color-text-on-dark);
+      font-weight: 600;
+    }
+
+    /* ============================================================
+       Sticky Architectural Header (Pure White for Official Logo)
+       ============================================================ */
+    .bm-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--color-border-subtle);
+    }
+
+    .bm-header-inner {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .bm-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-height: var(--tap-min);
+      padding-block: 4px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .bm-logo img {
+      height: 34px;
+      width: auto;
+      display: block;
+    }
+
+    .bm-logo-sep {
+      width: 1px;
+      height: 20px;
+      background-color: var(--color-border-strong);
+      flex-shrink: 0;
+    }
+
+    .bm-logo-service {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--color-primary);
+      white-space: nowrap;
+    }
+
+    .bm-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .bm-nav a {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      min-height: var(--tap-min);
+      padding: 0 11px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--color-text-primary);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 180ms var(--ease-quiet);
+    }
+
+    .bm-nav a::after {
+      content: "";
+      position: absolute;
+      left: 11px;
+      right: 11px;
+      bottom: 8px;
+      height: 1.5px;
+      background-color: var(--color-accent);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 220ms var(--ease-quiet);
+    }
+
+    .bm-nav a:hover {
+      color: var(--color-accent);
+    }
+
+    .bm-nav a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .bm-nav-divider {
+      width: 1px;
+      height: 16px;
+      margin-inline: 6px;
+      background-color: var(--color-border-subtle);
+      flex-shrink: 0;
+    }
+
+    .bm-nav a.bm-nav-sub {
+      color: var(--color-text-muted);
+    }
+
+    .bm-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .bm-btn-header-sub {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: var(--tap-min);
+      padding: 0 16px;
+      border: 1px solid var(--color-border-strong);
+      border-radius: var(--radius-md);
+      background: var(--color-surface-light);
+      color: var(--color-primary);
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: border-color 180ms var(--ease-quiet), background-color 180ms var(--ease-quiet), transform 180ms var(--ease-quiet);
+    }
+
+    .bm-btn-header-sub:hover {
+      border-color: var(--color-primary);
+      background-color: var(--color-surface-tint);
+      transform: translateY(-1px);
+    }
+
+    .bm-btn-header-main {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: var(--tap-min);
+      padding: 0 18px;
+      border: 1px solid var(--color-action);
+      border-radius: var(--radius-md);
+      background: var(--color-action);
+      color: var(--color-text-on-action);
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 180ms var(--ease-quiet), border-color 180ms var(--ease-quiet), transform 180ms var(--ease-quiet);
+    }
+
+    .bm-btn-header-main:hover {
+      background: var(--color-action-hover);
+      border-color: var(--color-action-hover);
+      transform: translateY(-1px);
+    }
+
+    .bm-menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: var(--tap-min);
+      height: var(--tap-min);
+      padding: 0;
+      border: 1px solid var(--color-border-strong);
+      border-radius: var(--radius-md);
+      background: var(--color-surface-light);
+      color: var(--color-primary);
+      cursor: pointer;
+    }
+
+    .bm-mobile-drawer {
+      display: none;
+      background: var(--color-surface-light);
+      border-top: 1px solid var(--color-border-subtle);
+      border-bottom: 1px solid var(--color-border-subtle);
+      box-shadow: var(--shadow-elevated);
+    }
+
+    .bm-mobile-drawer.is-open {
+      display: block;
+    }
+
+    .bm-mobile-drawer-inner {
+      padding-block: 20px 24px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .bm-mobile-group-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--color-text-muted);
+      margin-bottom: 6px;
+    }
+
+    .bm-mobile-links {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px 12px;
+    }
+
+    .bm-mobile-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: var(--tap-min);
+      padding: 6px 0;
+      border-bottom: 1px solid var(--color-border-subtle);
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--color-text-primary);
+      text-decoration: none;
+    }
+
+    .bm-mobile-actions {
+      display: grid;
+      gap: 10px;
+      padding-top: 4px;
+    }
+
+    /* ============================================================
+       Shared Buttons, Links & Section Rhythm
+       ============================================================ */
+    .bm-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: var(--action-min);
+      padding: 0 28px;
+      border: 1px solid var(--color-action);
+      border-radius: var(--radius-md);
+      background-color: var(--color-action);
+      color: var(--color-text-on-action);
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 180ms var(--ease-quiet), border-color 180ms var(--ease-quiet), transform 180ms var(--ease-quiet);
+    }
+
+    .bm-btn-primary:hover {
+      background-color: var(--color-action-hover);
+      border-color: var(--color-action-hover);
+      transform: translateY(-2px);
+    }
+
+    .bm-btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .bm-btn-primary svg,
+    .bm-inline-link svg,
+    .bm-card-link svg {
+      transition: transform 200ms var(--ease-quiet);
+      flex-shrink: 0;
+    }
+
+    .bm-btn-primary:hover svg,
+    .bm-inline-link:hover svg,
+    .bm-card-link:hover svg {
+      transform: translateX(3px);
+    }
+
+    .bm-btn-outline-dark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: var(--action-min);
+      padding: 0 24px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: var(--radius-md);
+      background-color: rgba(255, 255, 255, 0.03);
+      color: var(--color-text-on-dark);
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: border-color 180ms var(--ease-quiet), background-color 180ms var(--ease-quiet), transform 180ms var(--ease-quiet);
+    }
+
+    .bm-btn-outline-dark:hover {
+      border-color: var(--color-accent-bright);
+      background-color: rgba(43, 179, 217, 0.09);
+      transform: translateY(-2px);
+    }
+
+    .bm-inline-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: var(--tap-min);
+      color: var(--color-accent);
+      font-size: 14.5px;
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: color 180ms var(--ease-quiet), border-color 180ms var(--ease-quiet);
+    }
+
+    .bm-inline-link:hover {
+      color: var(--color-primary);
+    }
+
+    .bm-inline-link span {
+      border-bottom: 1px solid rgba(26, 117, 147, 0.35);
+      padding-bottom: 1px;
+    }
+
+    .bm-inline-link:hover span {
+      border-bottom-color: var(--color-primary);
+    }
+
+    .bm-section {
+      scroll-margin-top: 76px;
+      padding-block: var(--section-y-pc);
+    }
+
+    .bm-section-light {
+      background-color: var(--color-surface-light);
+      color: var(--color-text-primary);
+    }
+
+    .bm-section-tint {
+      background-color: var(--color-surface-tint);
+      color: var(--color-text-primary);
+      border-top: 1px solid var(--color-border-subtle);
+      border-bottom: 1px solid var(--color-border-subtle);
+    }
+
+    .bm-section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: 24px 56px;
+      align-items: end;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--color-border-subtle);
+      margin-bottom: 48px;
+    }
+
+    .bm-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-family: var(--font-num), var(--font-ja-body);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      color: var(--color-accent);
+    }
+
+    .bm-eyebrow::before {
+      content: "";
+      width: 22px;
+      height: 1.5px;
+      background-color: var(--color-accent);
+      flex-shrink: 0;
+    }
+
+    .bm-h2 {
+      font-family: var(--font-ja-heading);
+      font-size: clamp(26px, 2.7vw, 36px);
+      font-weight: 700;
+      line-height: 1.32;
+      letter-spacing: -0.01em;
+      color: var(--color-primary);
+      text-wrap: balance;
+      word-break: auto-phrase;
+    }
+
+    .bm-h2 span {
+      display: inline-block;
+    }
+
+    .bm-lead {
+      font-size: 15.5px;
+      line-height: 1.85;
+      color: var(--color-text-muted);
+    }
+
+    .bm-lead-col {
+      display: grid;
+      gap: 6px;
+      justify-items: start;
+    }
+
+    /* ============================================================
+       Section 1: Hero + Architectural Flow Diagram + 4-Metric Strip
+       ============================================================ */
+    .bm-hero {
+      position: relative;
+      background-color: var(--color-surface-dark);
+      color: var(--color-text-on-dark);
+      background-image:
+        radial-gradient(ellipse 65% 55% at 86% 12%, rgba(43, 179, 217, 0.08), transparent 68%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.024) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.024) 1px, transparent 1px);
+      background-size: 100% 100%, 72px 72px, 72px 72px;
+      min-height: calc(100vh - 108px);
+      display: flex;
+      align-items: center;
+      padding-block: 42px 36px;
+      border-bottom: 1px solid var(--color-border-on-dark);
+    }
+
+    .bm-hero-shell {
+      display: grid;
+      gap: 34px;
+    }
+
+    .bm-hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+      gap: 44px;
+      align-items: center;
+    }
+
+    .bm-hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--color-accent-bright);
+    }
+
+    .bm-hero-eyebrow-rule {
+      width: 28px;
+      height: 1.5px;
+      background-color: var(--color-accent-bright);
+    }
+
+    .bm-hero-eyebrow-sub {
+      color: var(--color-text-muted-on-dark);
+      font-weight: 500;
+      padding-left: 12px;
+      border-left: 1px solid var(--color-border-on-dark);
+    }
+
+    .bm-h1 {
+      font-family: var(--font-ja-heading);
+      font-size: clamp(32px, 3.6vw, 50px);
+      font-weight: 700;
+      line-height: 1.24;
+      letter-spacing: -0.015em;
+      color: var(--color-text-on-dark);
+      margin-bottom: 22px;
+      text-wrap: balance;
+      word-break: auto-phrase;
+    }
+
+    .bm-h1 span {
+      display: block;
+    }
+
+    .bm-hero-lead {
+      font-size: 16px;
+      line-height: 1.85;
+      color: var(--color-text-muted-on-dark);
+      max-width: 31em;
+      margin-bottom: 28px;
+      word-break: auto-phrase;
+    }
+
+    .bm-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .bm-hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 22px;
+      font-size: 13px;
+      color: var(--color-text-muted-on-dark);
+    }
+
+    .bm-hero-reassurance {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bm-hero-reassurance::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 1px;
+      background-color: var(--color-accent-bright);
+      flex-shrink: 0;
+    }
+
+    .bm-hero-doc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: var(--tap-min);
+      color: var(--color-text-on-dark);
+      font-size: 13.5px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: color 180ms var(--ease-quiet);
+    }
+
+    .bm-hero-doc-link span {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.34);
+      padding-bottom: 1px;
+    }
+
+    .bm-hero-doc-link:hover {
+      color: var(--color-accent-bright);
+    }
+
+    .bm-hero-doc-link:hover span {
+      border-bottom-color: var(--color-accent-bright);
+    }
+
+    /* Architectural Hero Diagram Panel */
+    .bm-diagram-panel {
+      background-color: var(--color-surface-dark-2);
+      border: 1px solid var(--color-border-on-dark);
+      border-top: 2px solid var(--color-accent-bright);
+      border-radius: var(--radius-md);
+      padding: 24px 26px 22px;
+      min-width: 0;
+    }
+
+    .bm-diagram-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--color-border-on-dark);
+    }
+
+    .bm-diagram-cue-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--color-text-muted-on-dark);
+      margin-bottom: 4px;
+    }
+
+    .bm-diagram-quote {
+      font-family: var(--font-ja-heading);
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--color-text-on-dark);
+      letter-spacing: 0.01em;
+    }
+
+    .bm-diagram-tag {
+      font-family: var(--font-num);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--color-accent-bright);
+      border: 1px solid rgba(43, 179, 217, 0.35);
+      padding: 4px 9px;
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .bm-diagram-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .bm-diagram-svg-sp {
+      display: none;
+    }
+
+    .bm-diagram-outcome {
+      margin-top: 12px;
+      padding: 14px 16px;
+      background-color: var(--color-surface-dark);
+      border: 1px solid rgba(201, 77, 40, 0.45);
+      border-left: 3px solid var(--color-action);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .bm-outcome-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      background: rgba(43, 179, 217, 0.08);
+      border: 1px solid rgba(43, 179, 217, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .bm-outcome-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--color-text-on-dark);
+      line-height: 1.4;
+    }
+
+    .bm-outcome-sub {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--color-action-light);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    /* 4-Metric Proof Strip (Architectural Hairline Ledger) */
+    .bm-hero-metrics {
+      border-top: 1px solid var(--color-border-on-dark);
+      padding-top: 22px;
+    }
+
+    .bm-hero-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border: 1px solid var(--color-border-on-dark);
+      background-color: rgba(18, 24, 34, 0.72);
+    }
+
+    .bm-hero-metric-cell {
+      padding: 16px 18px;
+      border-right: 1px solid var(--color-border-on-dark);
+      display: grid;
+      gap: 5px;
+      align-content: start;
+      min-width: 0;
+    }
+
+    .bm-hero-metric-cell:last-child {
+      border-right: none;
+    }
+
+    .bm-hero-metric-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--color-text-muted-on-dark);
+      letter-spacing: 0.02em;
+    }
+
+    .bm-hero-metric-value {
+      font-family: var(--font-num), var(--font-ja-body);
+      font-variant-numeric: tabular-nums;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--color-text-on-dark);
+      line-height: 1.35;
+      white-space: nowrap;
+    }
+
+    .bm-hero-metric-value .arrow {
+      color: var(--color-accent-bright);
+      margin-inline: 2px;
+    }
+
+    .bm-hero-metric-detail {
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--color-text-muted-on-dark);
+    }
+
+    .bm-hero-metric-industry {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--color-accent-bright);
+      margin-top: 2px;
+    }
+
+    .bm-hero-metrics-note {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--color-text-muted-on-dark);
+      line-height: 1.55;
+    }
+
+    /* ============================================================
+       Section 2: Support Pillars (Borderless Architectural Columns)
+                  + 4 Safety Standards
+       ============================================================ */
+    .bm-pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+      border-top: 2px solid var(--color-primary);
+      border-bottom: 1px solid var(--color-border-subtle);
+      margin-bottom: 56px;
+    }
+
+    .bm-pillar {
+      padding: 36px 32px 38px;
+      border-right: 1px solid var(--color-border-subtle);
+      display: grid;
+      gap: 14px;
+      align-content: start;
+      min-width: 0;
+    }
+
+    .bm-pillar:first-child {
+      padding-left: 0;
+    }
+
+    .bm-pillar:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    .bm-pillar-num {
+      font-family: var(--font-num);
+      font-variant-numeric: tabular-nums;
+      font-size: 36px;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: var(--color-accent);
+    }
+
+    .bm-pillar-cue {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-text-muted);
+      line-height: 1.55;
+    }
+
+    .bm-pillar h3 {
+      font-family: var(--font-ja-heading);
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.42;
+      color: var(--color-primary);
+      text-wrap: balance;
+      word-break: auto-phrase;
+    }
+
+    .bm-pillar h3 span {
+      display: block;
+    }
+
+    .bm-pillar-desc {
+      font-size: 15px;
+      line-height: 1.85;
+      color: var(--color-text-muted);
+    }
+
+    /* Safety Standards Specification Panel */
+    .bm-safety-band {
+      background-color: var(--color-surface-tint);
+      border: 1px solid var(--color-border-subtle);
+      border-left: 4px solid var(--color-primary);
+      padding: 36px 38px;
+    }
+
+    .bm-safety-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      padding-bottom: 24px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--color-border-subtle);
+    }
+
+    .bm-safety-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .bm-safety-icon {
+      width: 24px;
+      height: 24px;
+      color: var(--color-accent);
+      flex-shrink: 0;
+    }
+
+    .bm-safety-title {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--color-primary);
+      line-height: 1.4;
+    }
+
+    .bm-safety-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px 28px;
+    }
+
+    .bm-safety-item {
+      display: grid;
+      gap: 8px;
+      align-content: start;
+      min-width: 0;
+    }
+
+    .bm-safety-num {
+      font-family: var(--font-num);
+      font-variant-numeric: tabular-nums;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--color-accent);
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--color-border-subtle);
+    }
+
+    .bm-safety-item h4 {
+      font-size: 15.5px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--color-primary);
+    }
+
+    .bm-safety-item p {
+      font-size: 13.8px;
+      line-height: 1.75;
+      color: var(--color-text-muted);
+    }
+
+    /* ============================================================
+       Section 3: Case Studies — 8 Companies
+                  (3 Named Feature Plates + 5 Anonymized Industry Ledger)
+       ============================================================ */
+    .bm-cases-tier-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 24px;
+      margin-bottom: 24px;
+    }
+
+    .bm-cases-tier-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--color-primary);
+    }
+
+    .bm-tier-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 1px;
+      background-color: var(--color-primary);
+      flex-shrink: 0;
+    }
+
+    .bm-tier-dot-anon {
+      background-color: var(--color-accent);
+    }
+
+    .bm-cases-tier-note {
+      font-size: 13px;
+      color: var(--color-text-muted);
+      line-height: 1.65;
+    }
+
+    .bm-cases-stack {
+      display: grid;
+      gap: 28px;
+    }
+
+    /* Featured Case Plate (Cases 01, 02, 03, and 04) */
+    .bm-case-plate {
+      background-color: var(--color-surface-light);
+      border: 1px solid var(--color-border-subtle);
+      border-top: 3px solid var(--color-primary);
+      box-shadow: var(--shadow-card);
+    }
+
+    .bm-case-plate-anon {
+      border-top-color: var(--color-accent);
+    }
+
+    .bm-case-plate-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 20px;
+      padding: 16px 32px;
+      background-color: var(--color-surface-light);
+      border-bottom: 1px solid var(--color-border-subtle);
+    }
+
+    .bm-case-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .bm-case-num {
+      font-family: var(--font-num);
+      font-variant-numeric: tabular-nums;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--color-primary);
+    }
+
+    .bm-stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      border-radius: var(--radius-sm);
+    }
+
+    .bm-stamp-named {
+      background-color: var(--color-primary);
+      color: var(--color-text-on-dark);
+    }
+
+    .bm-stamp-named::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      background-color: var(--color-accent-bright);
+    }
+
+    .bm-stamp-anon {
+      background-color: var(--color-surface-tint);
+      color: var(--color-text-primary);
+      border: 1px solid var(--color-border-strong);
+    }
+
+    .bm-case-client {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--color-primary);
+    }
+
+    .bm-case-person {
+      font-weight: 500;
+      color: var(--color-text-muted);
+    }
+
+    .bm-case-industry {
+      font-size: 12.5px;
+      color: var(--color-text-muted);
+    }
+
+    .bm-case-plate-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: 36px;
+      padding: 30px 32px 32px;
+      align-items: start;
+    }
+
+    .bm-case-narrative {
+      display: grid;
+      gap: 22px;
+      min-width: 0;
+    }
+
+    .bm-case-headline {
+      font-family: var(--font-ja-heading);
+      font-size: clamp(19px, 1.8vw, 23px);
+      font-weight: 700;
+      line-height: 1.44;
+      color: var(--color-primary);
+      text-wrap: balance;
+      word-break: auto-phrase;
+    }
+
+    /* Metric Rail */
+    .bm-metrics-rail {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      border: 1px solid var(--color-border-subtle);
+      background-color: var(--color-surface-tint);
+    }
+
+    .bm-metric-box {
+      padding: 13px 16px;
+      border-right: 1px solid var(--color-border-subtle);
+      display: grid;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .bm-metric-box:last-child {
+      border-right: none;
+    }
+
+    .bm-metric-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--color-text-muted);
+    }
+
+    .bm-metric-val {
+      font-family: var(--font-num), var(--font-ja-body);
+      font-variant-numeric: tabular-nums;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--color-primary);
+      line-height: 1.4;
+    }
+
+    .bm-metric-before {
+      color: var(--color-text-muted);
+      font-weight: 500;
+    }
+
+    .bm-metric-arrow {
+      color: var(--color-accent);
+      margin-inline: 4px;
+    }
+
+    .bm-metric-after {
+      color: var(--color-action);
+      font-weight: 700;
+      display: inline-block;
+    }
+
+    .bm-metric-sub {
+      font-size: 11.5px;
+      color: var(--color-text-muted);
+    }
+
+    /* Case Details DL */
+    .bm-case-dl {
+      display: grid;
+      gap: 16px;
+    }
+
+    .bm-case-dl-row {
+      display: grid;
+      gap: 5px;
+      padding-top: 14px;
+      border-top: 1px solid var(--color-border-subtle);
+    }
+
+    .bm-case-dl-row:first-child {
+      padding-top: 0;
+      border-top: none;
+    }
+
+    .bm-case-dl dt {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--color-text-muted);
+    }
+
+    .bm-case-dl dt.is-accent {
+      color: var(--color-accent);
+    }
+
+    .bm-case-dl dt.is-impact {
+      color: var(--color-primary);
+    }
+
+    .bm-case-dl dd {
+      font-size: 14.5px;
+      line-height: 1.78;
+      color: var(--color-text-primary);
+    }
+
+    .bm-outcome-list {
+      display: grid;
+      gap: 6px;
+    }
+
+    .bm-outcome-list li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 14.5px;
+      line-height: 1.7;
+      word-break: auto-phrase;
+    }
+
+    .bm-outcome-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.72em;
+      width: 6px;
+      height: 1.5px;
+      background-color: var(--color-accent);
+    }
+
+    .bm-case-visual-col {
+      display: grid;
+      gap: 20px;
+      min-width: 0;
+    }
+
+    .bm-case-diagram-figure {
+      display: grid;
+      gap: 8px;
+    }
+
+    .bm-case-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-border-on-dark);
+    }
+
+    .bm-case-diagram-caption {
+      font-size: 12px;
+      color: var(--color-text-muted);
+      line-height: 1.5;
+    }
+
+    .bm-quote-plate {
+      background-color: var(--color-surface-tint);
+      border-left: 3px solid var(--color-accent);
+      padding: 18px 20px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .bm-quote-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--color-accent);
+    }
+
+    .bm-quote-text {
+      font-family: var(--font-ja-heading);
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--color-primary);
+    }
+
+    .bm-quote-meta {
+      display: grid;
+      gap: 2px;
+      font-size: 12px;
+      color: var(--color-text-muted);
+      line-height: 1.55;
+    }
+
+    .bm-anon-note {
+      color: var(--color-text-muted);
+      font-weight: 500;
+    }
+
+    /* Tier 2: Anonymized Industry Ledger (5 Companies) */
+    .bm-cases-tier-anon {
+      margin-top: 56px;
+      padding-top: 48px;
+      border-top: 1px solid var(--color-border-strong);
+    }
+
+    .bm-ledger-grid {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      background-color: var(--color-surface-light);
+      border: 1px solid var(--color-border-subtle);
+    }
+
+    .bm-ledger-cell {
+      padding: 28px 30px;
+      border-right: 1px solid var(--color-border-subtle);
+      border-bottom: 1px solid var(--color-border-subtle);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      min-width: 0;
+    }
+
+    .bm-ledger-cell:nth-child(2n) {
+      border-right: none;
+    }
+
+    .bm-ledger-cell:nth-last-child(-n+2) {
+      border-bottom: none;
+    }
+
+    .bm-ledger-top {
+      display: grid;
+      gap: 16px;
+    }
+
+    .bm-ledger-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--color-border-subtle);
+    }
+
+    .bm-ledger-headline {
+      font-family: var(--font-ja-heading);
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.48;
+      color: var(--color-primary);
+      text-wrap: balance;
+      word-break: auto-phrase;
+    }
+
+    .bm-cases-foot {
+      margin-top: 32px;
+      padding-top: 22px;
+      border-top: 1px solid var(--color-border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      font-size: 14px;
+      color: var(--color-text-muted);
+    }
+
+    /* ============================================================
+       Section 4: Target Companies, 3 Barriers & Executive Voices
+       ============================================================ */
+    .bm-audience-split {
+      display: grid;
+      grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+      gap: 40px 60px;
+      align-items: start;
+      margin-bottom: 52px;
+    }
+
+    .bm-audience-sticky {
+      position: sticky;
+      top: 96px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .bm-barriers-list {
+      border-top: 2px solid var(--color-primary);
+    }
+
+    .bm-barrier-row {
+      display: grid;
+      grid-template-columns: 88px minmax(0, 1fr);
+      gap: 12px 24px;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--color-border-subtle);
+      align-items: start;
+    }
+
+    .bm-barrier-index {
+      display: grid;
+      gap: 6px;
+    }
+
+    .bm-barrier-num {
+      font-family: var(--font-num);
+      font-variant-numeric: tabular-nums;
+      font-size: 28px;
+      font-weight: 600;
+      line-height: 1;
+      color: var(--color-accent);
+    }
+
+    .bm-barrier-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--color-primary);
+    }
+
+    .bm-barrier-body {
+      display: grid;
+      gap: 8px;
+    }
+
+    .bm-barrier-body h3 {
+      font-size: 18.5px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--color-primary);
+    }
+
+    .bm-barrier-body p {
+      font-size: 15px;
+      line-height: 1.82;
+      color: var(--color-text-muted);
+    }
+
+    /* Executive Voices Distillation Strip */
+    .bm-voices-strip {
+      border-top: 1px solid var(--color-border-subtle);
+      border-bottom: 1px solid var(--color-border-subtle);
+      padding-block: 36px;
+      margin-bottom: 44px;
+    }
+
+    .bm-voices-strip-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 20px;
+      margin-bottom: 24px;
+    }
+
+    .bm-voices-strip-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--color-primary);
+      letter-spacing: 0.04em;
+    }
+
+    .bm-voices-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+    }
+
+    .bm-voice-col {
+      padding: 4px 28px;
+      border-right: 1px solid var(--color-border-subtle);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .bm-voice-col:first-child {
+      padding-left: 0;
+    }
+
+    .bm-voice-col:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    .bm-voice-col blockquote {
+      font-family: var(--font-ja-heading);
+      font-size: 15.5px;
+      line-height: 1.78;
+      color: var(--color-primary);
+    }
+
+    .bm-voice-col figcaption {
+      font-size: 12.5px;
+      color: var(--color-text-muted);
+      font-weight: 600;
+    }
+
+    /* Obsidian Manifesto Banner */
+    .bm-manifesto {
+      background-color: var(--color-surface-dark);
+      color: var(--color-text-on-dark);
+      border-left: 4px solid var(--color-accent-bright);
+      padding: 40px 44px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) auto;
+      gap: 28px 40px;
+      align-items: center;
+    }
+
+    .bm-manifesto-brand {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--color-accent-bright);
+      margin-bottom: 8px;
+    }
+
+    .bm-manifesto-title {
+      font-family: var(--font-ja-heading);
+      font-size: clamp(22px, 2.3vw, 30px);
+      font-weight: 700;
+      line-height: 1.38;
+      color: var(--color-text-on-dark);
+      margin-bottom: 10px;
+      text-wrap: balance;
+      word-break: auto-phrase;
+    }
+
+    .bm-manifesto-sub {
+      font-size: 14.5px;
+      line-height: 1.8;
+      color: var(--color-text-muted-on-dark);
+    }
+
+    .bm-manifesto-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    /* ============================================================
+       Section 5: Process (4-Step Engineering Schedule)
+       ============================================================ */
+    .bm-process-table {
+      border: 1px solid var(--color-border-subtle);
+      background-color: var(--color-surface-light);
+    }
+
+    .bm-process-head {
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1.2fr) minmax(0, 0.95fr);
+      gap: 24px;
+      padding: 14px 32px;
+      background-color: var(--color-primary);
+      color: var(--color-text-on-dark);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .bm-process-step {
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1.2fr) minmax(0, 0.95fr);
+      gap: 24px;
+      padding: 30px 32px;
+      border-bottom: 1px solid var(--color-border-subtle);
+      align-items: start;
+    }
+
+    .bm-process-step:last-child {
+      border-bottom: none;
+    }
+
+    .bm-process-rail {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .bm-process-node {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1.5px solid var(--color-primary);
+      background-color: var(--color-surface-light);
+      color: var(--color-primary);
+      font-family: var(--font-num);
+      font-variant-numeric: tabular-nums;
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .bm-process-step:last-child .bm-process-node {
+      background-color: var(--color-primary);
+      color: var(--color-text-on-dark);
+    }
+
+    .bm-process-step-label {
+      font-family: var(--font-num);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--color-text-muted);
+    }
+
+    .bm-process-main {
+      display: grid;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .bm-process-tag {
+      display: inline-block;
+      width: fit-content;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--color-accent);
+      letter-spacing: 0.04em;
+    }
+
+    .bm-process-title {
+      font-family: var(--font-ja-heading);
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--color-primary);
+    }
+
+    .bm-process-desc {
+      font-size: 14.5px;
+      line-height: 1.8;
+      color: var(--color-text-muted);
+    }
+
+    .bm-process-verify {
+      background-color: var(--color-surface-tint);
+      border-left: 2.5px solid var(--color-accent);
+      padding: 16px 20px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .bm-process-verify-label {
+      display: none;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--color-accent);
+    }
+
+    .bm-process-verify-text {
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.75;
+      color: var(--color-primary);
+    }
+
+    /* ============================================================
+       Section 6A: Services (3 Domains)
+       ============================================================ */
+    .bm-services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 32px;
+    }
+
+    .bm-service-col {
+      border-top: 2px solid var(--color-primary);
+      border-bottom: 1px solid var(--color-border-subtle);
+      padding-block: 28px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      min-width: 0;
+    }
+
+    .bm-service-top {
+      display: grid;
+      gap: 14px;
+    }
+
+    .bm-service-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .bm-service-tag {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--color-accent);
+    }
+
+    .bm-service-num {
+      font-family: var(--font-num);
+      font-variant-numeric: tabular-nums;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--color-text-muted);
+    }
+
+    .bm-service-col h3 {
+      font-family: var(--font-ja-heading);
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.48;
+      color: var(--color-primary);
+      text-wrap: balance;
+      word-break: auto-phrase;
+    }
+
+    .bm-service-summary {
+      font-size: 14.5px;
+      line-height: 1.82;
+      color: var(--color-text-muted);
+    }
+
+    .bm-deliverables {
+      display: grid;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--color-border-subtle);
+    }
+
+    .bm-deliverables li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 13.8px;
+      font-weight: 500;
+      color: var(--color-primary);
+      line-height: 1.55;
+    }
+
+    .bm-deliverables svg {
+      color: var(--color-accent);
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+
+    .bm-card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: var(--tap-min);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--color-primary);
+      text-decoration: none;
+      transition: color 180ms var(--ease-quiet);
+    }
+
+    .bm-card-link:hover {
+      color: var(--color-accent);
+    }
+
+    /* ============================================================
+       Section 6B: Standard Pricing Plans
+       ============================================================ */
+    .bm-plans-group {
+      display: grid;
+      gap: 24px;
+    }
+
+    .bm-plans-group + .bm-plans-group {
+      margin-top: 52px;
+    }
+
+    .bm-plans-group-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 24px;
+    }
+
+    .bm-plans-group-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--color-primary);
+    }
+
+    .bm-plans-group-note {
+      font-size: 13.5px;
+      color: var(--color-text-muted);
+    }
+
+    .bm-monthly-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    .bm-plan-plate {
+      background-color: var(--color-surface-light);
+      border: 1px solid var(--color-border-subtle);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      box-shadow: var(--shadow-card);
+    }
+
+    .bm-plan-head {
+      padding: 26px 32px 22px;
+      border-bottom: 1px solid var(--color-border-subtle);
+      border-top: 3px solid var(--color-accent);
+    }
+
+    .bm-plan-plate-pro .bm-plan-head {
+      background-color: var(--color-surface-dark);
+      color: var(--color-text-on-dark);
+      border-top-color: var(--color-action);
+      border-bottom-color: var(--color-border-on-dark);
+    }
+
+    .bm-plan-term {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--color-accent);
+      margin-bottom: 8px;
+    }
+
+    .bm-plan-plate-pro .bm-plan-term {
+      color: var(--color-accent-bright);
+    }
+
+    .bm-plan-name {
+      font-family: var(--font-ja-heading);
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--color-primary);
+      margin-bottom: 6px;
+    }
+
+    .bm-plan-plate-pro .bm-plan-name {
+      color: var(--color-text-on-dark);
+    }
+
+    .bm-plan-fit {
+      font-size: 13.8px;
+      color: var(--color-text-muted);
+      line-height: 1.6;
+    }
+
+    .bm-plan-plate-pro .bm-plan-fit {
+      color: var(--color-text-muted-on-dark);
+    }
+
+    .bm-plan-body {
+      padding: 26px 32px 30px;
+      display: grid;
+      gap: 22px;
+      flex: 1;
+      align-content: start;
+    }
+
+    .bm-price-block {
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--color-border-subtle);
+    }
+
+    .bm-price-caption {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--color-text-muted);
+      margin-bottom: 6px;
+    }
+
+    .bm-price-main {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px;
+      color: var(--color-primary);
+      line-height: 1.15;
+    }
+
+    .bm-price-prefix {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .bm-price-num {
+      font-family: var(--font-num);
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(32px, 3vw, 40px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .bm-price-unit {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .bm-price-tax {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-text-muted);
+    }
+
+    .bm-price-sub {
+      font-size: 13px;
+      color: var(--color-text-muted);
+      margin-top: 4px;
+    }
+
+    .bm-setup-row {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--color-border-subtle);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 14px;
+    }
+
+    .bm-setup-key {
+      color: var(--color-text-muted);
+      font-weight: 600;
+    }
+
+    .bm-setup-val {
+      font-family: var(--font-num), var(--font-ja-body);
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      color: var(--color-primary);
+    }
+
+    .bm-initial-box {
+      display: grid;
+      gap: 10px;
+    }
+
+    .bm-initial-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--color-primary);
+    }
+
+    .bm-initial-cases {
+      display: grid;
+      gap: 10px;
+    }
+
+    .bm-initial-case {
+      background-color: var(--color-surface-tint);
+      border: 1px solid var(--color-border-subtle);
+      padding: 12px 15px;
+      display: grid;
+      gap: 4px;
+    }
+
+    .bm-initial-case-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 4px 12px;
+    }
+
+    .bm-initial-date {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--color-text-primary);
+    }
+
+    .bm-initial-amount {
+      font-family: var(--font-num), var(--font-ja-body);
+      font-variant-numeric: tabular-nums;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--color-primary);
+    }
+
+    .bm-initial-amount span {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--color-text-muted);
+    }
+
+    .bm-initial-detail {
+      font-size: 12.5px;
+      color: var(--color-text-muted);
+      line-height: 1.55;
+    }
+
+    .bm-plan-support {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--color-primary);
+      padding-top: 14px;
+      border-top: 1px solid var(--color-border-subtle);
+      line-height: 1.7;
+    }
+
+    /* Monthly Common Rules */
+    .bm-rules-table {
+      background-color: var(--color-surface-light);
+      border: 1px solid var(--color-border-subtle);
+      padding: 26px 32px;
+    }
+
+    .bm-rules-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: 16px;
+    }
+
+    .bm-rules-dl {
+      display: grid;
+    }
+
+    .bm-rules-row {
+      display: grid;
+      grid-template-columns: 200px minmax(0, 1fr);
+      gap: 8px 28px;
+      padding: 13px 0;
+      border-top: 1px solid var(--color-border-subtle);
+      font-size: 14px;
+      line-height: 1.75;
+    }
+
+    .bm-rules-row dt {
+      font-weight: 700;
+      color: var(--color-primary);
+    }
+
+    .bm-rules-row dd {
+      color: var(--color-text-muted);
+    }
+
+    /* Lump-sum & Annual Ledger */
+    .bm-alt-ledger {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      background-color: var(--color-surface-light);
+      border: 1px solid var(--color-border-subtle);
+    }
+
+    .bm-alt-col {
+      padding: 28px 30px;
+      border-right: 1px solid var(--color-border-subtle);
+      display: grid;
+      gap: 14px;
+      align-content: start;
+      min-width: 0;
+    }
+
+    .bm-alt-col:last-child {
+      border-right: none;
+    }
+
+    .bm-alt-badge {
+      display: inline-block;
+      width: fit-content;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 3px 9px;
+      border-radius: var(--radius-sm);
+      background-color: var(--color-surface-tint);
+      color: var(--color-primary);
+      border: 1px solid var(--color-border-subtle);
+    }
+
+    .bm-alt-badge-accent {
+      background-color: var(--color-action-soft);
+      color: var(--color-action);
+      border-color: rgba(201, 77, 40, 0.3);
+    }
+
+    .bm-alt-title {
+      font-family: var(--font-ja-heading);
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--color-primary);
+    }
+
+    .bm-alt-prices {
+      display: grid;
+      gap: 10px;
+      padding-block: 12px;
+      border-top: 1px solid var(--color-border-subtle);
+      border-bottom: 1px solid var(--color-border-subtle);
+    }
+
+    .bm-alt-price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .bm-alt-key {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--color-text-muted);
+    }
+
+    .bm-alt-val {
+      font-family: var(--font-num), var(--font-ja-body);
+      font-variant-numeric: tabular-nums;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--color-primary);
+    }
+
+    .bm-alt-val span {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--color-text-muted);
+    }
+
+    .bm-alt-cond {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-accent);
+    }
+
+    .bm-alt-desc {
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--color-text-muted);
+    }
+
+    /* ============================================================
+       Section 7: Other Businesses (Full-Width Directory Rows)
+       ============================================================ */
+    .bm-other-list {
+      border-top: 2px solid var(--color-primary);
+    }
+
+    .bm-other-row {
+      display: grid;
+      grid-template-columns: 104px 104px minmax(0, 0.85fr) minmax(0, 1.35fr);
+      gap: 12px 28px;
+      padding: 30px 0;
+      border-bottom: 1px solid var(--color-border-subtle);
+      align-items: baseline;
+    }
+
+    .bm-other-num {
+      font-family: var(--font-num);
+      font-variant-numeric: tabular-nums;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--color-accent);
+    }
+
+    .bm-other-target {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--color-text-muted);
+      padding: 3px 10px;
+      border: 1px solid var(--color-border-subtle);
+      border-radius: var(--radius-sm);
+      width: fit-content;
+    }
+
+    .bm-other-title {
+      font-family: var(--font-ja-heading);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--color-primary);
+      line-height: 1.4;
+    }
+
+    .bm-other-desc {
+      font-size: 15px;
+      line-height: 1.82;
+      color: var(--color-text-muted);
+    }
+
+    /* ============================================================
+       Section 8: FAQ (Sticky Left + Hairline Ruled Q&A Ledger)
+       ============================================================ */
+    .bm-faq-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+      gap: 40px 60px;
+      align-items: start;
+    }
+
+    .bm-faq-side {
+      position: sticky;
+      top: 96px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .bm-faq-list {
+      background-color: var(--color-surface-light);
+      border: 1px solid var(--color-border-subtle);
+      border-top: 2px solid var(--color-primary);
+    }
+
+    .bm-faq-entry {
+      padding: 26px 32px;
+      border-bottom: 1px solid var(--color-border-subtle);
+      display: grid;
+      gap: 10px;
+    }
+
+    .bm-faq-entry:last-child {
+      border-bottom: none;
+    }
+
+    .bm-faq-q-row {
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr);
+      gap: 12px;
+      align-items: baseline;
+    }
+
+    .bm-faq-q-mark {
+      font-family: var(--font-num);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--color-accent);
+    }
+
+    .bm-faq-q {
+      font-size: 16.5px;
+      font-weight: 700;
+      line-height: 1.55;
+      color: var(--color-primary);
+    }
+
+    .bm-faq-a {
+      padding-left: 40px;
+      font-size: 14.8px;
+      line-height: 1.85;
+      color: var(--color-text-muted);
+    }
+
+    /* ============================================================
+       Section 9: Practical Columns (3-Column Editorial Shelf)
+       ============================================================ */
+    .bm-column-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 32px;
+    }
+
+    .bm-column-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 26px 0 22px;
+      border-top: 2px solid var(--color-primary);
+      border-bottom: 1px solid var(--color-border-subtle);
+      text-decoration: none;
+      min-height: var(--tap-min);
+      transition: border-top-color 200ms var(--ease-quiet), transform 200ms var(--ease-quiet);
+    }
+
+    .bm-column-card:hover {
+      border-top-color: var(--color-accent);
+      transform: translateY(-2px);
+    }
+
+    .bm-column-top {
+      display: grid;
+      gap: 14px;
+    }
+
+    .bm-column-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    .bm-column-cat {
+      font-weight: 700;
+      color: var(--color-accent);
+      letter-spacing: 0.04em;
+    }
+
+    .bm-column-date {
+      font-family: var(--font-num);
+      font-variant-numeric: tabular-nums;
+      color: var(--color-text-muted);
+      font-weight: 500;
+    }
+
+    .bm-column-title {
+      font-family: var(--font-ja-heading);
+      font-size: 18.5px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--color-primary);
+      transition: color 180ms var(--ease-quiet);
+    }
+
+    .bm-column-card:hover .bm-column-title {
+      color: var(--color-accent);
+    }
+
+    .bm-column-lead {
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--color-text-muted);
+    }
+
+    .bm-column-read {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--color-primary);
+    }
+
+    .bm-column-card:hover .bm-column-read svg {
+      transform: translateX(3px);
+    }
+
+    .bm-column-read svg {
+      transition: transform 200ms var(--ease-quiet);
+    }
+
+    /* ============================================================
+       Section 10: Company Introduction (株式会社WorkAsHobbyについて)
+       ============================================================ */
+    .bm-company-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+      gap: 32px;
+      margin-bottom: 32px;
+      align-items: stretch;
+    }
+
+    .bm-values-panel {
+      background-color: var(--color-surface-light);
+      border: 1px solid var(--color-border-subtle);
+      padding: 32px 34px;
+      display: grid;
+      gap: 20px;
+      align-content: start;
+    }
+
+    .bm-company-subhead {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--color-accent);
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--color-border-subtle);
+    }
+
+    .bm-values-list {
+      display: grid;
+    }
+
+    .bm-value-row {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      gap: 16px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--color-border-subtle);
+      align-items: start;
+    }
+
+    .bm-value-row:first-child {
+      padding-top: 4px;
+    }
+
+    .bm-value-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .bm-value-num {
+      font-family: var(--font-num);
+      font-variant-numeric: tabular-nums;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--color-accent);
+      line-height: 1.3;
+    }
+
+    .bm-value-body h4 {
+      font-family: var(--font-ja-heading);
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: 6px;
+    }
+
+    .bm-value-body p {
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--color-text-muted);
+    }
+
+    .bm-rep-panel {
+      background-color: var(--color-surface-light);
+      border: 1px solid var(--color-border-subtle);
+      border-top: 3px solid var(--color-primary);
+      padding: 32px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .bm-rep-top {
+      display: grid;
+      gap: 20px;
+    }
+
+    .bm-rep-profile {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .bm-rep-photo {
+      width: 96px;
+      height: 96px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-border-subtle);
+      filter: grayscale(16%) contrast(1.03);
+      flex-shrink: 0;
+    }
+
+    .bm-rep-org {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--color-text-muted);
+    }
+
+    .bm-rep-name {
+      font-family: var(--font-ja-heading);
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-top: 2px;
+    }
+
+    .bm-rep-en {
+      font-family: var(--font-num);
+      font-size: 12.5px;
+      color: var(--color-text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .bm-rep-founded {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--color-accent);
+    }
+
+    .bm-rep-bio {
+      font-size: 14.5px;
+      line-height: 1.85;
+      color: var(--color-text-muted);
+    }
+
+    .bm-company-ledger {
+      background-color: var(--color-surface-light);
+      border: 1px solid var(--color-border-subtle);
+      padding: 32px 34px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .bm-company-dl {
+      display: grid;
+    }
+
+    .bm-company-dl-row {
+      display: grid;
+      grid-template-columns: 180px minmax(0, 1fr);
+      gap: 8px 28px;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--color-border-subtle);
+      align-items: baseline;
+      font-size: 14.5px;
+      line-height: 1.75;
+    }
+
+    .bm-company-dl-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .bm-company-dl-row dt {
+      font-weight: 700;
+      color: var(--color-primary);
+    }
+
+    .bm-company-dl-row dd {
+      color: var(--color-text-primary);
+    }
+
+    .bm-company-links-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 24px;
+      align-items: center;
+    }
+
+    /* ============================================================
+       Section 11: Contact Closing + Application Flow + Rich Footer
+       ============================================================ */
+    .bm-contact-section {
+      position: relative;
+      background-color: var(--color-surface-dark);
+      color: var(--color-text-on-dark);
+      padding-block: 96px 84px;
+      scroll-margin-top: 76px;
+      border-top: 2px solid var(--color-accent-bright);
+    }
+
+    .bm-contact-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      gap: 40px 56px;
+      align-items: center;
+      padding-bottom: 64px;
+      border-bottom: 1px solid var(--color-border-on-dark);
+    }
+
+    .bm-contact-cue {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--color-accent-bright);
+      letter-spacing: 0.04em;
+      margin-bottom: 16px;
+    }
+
+    .bm-contact-cue::before {
+      content: "";
+      width: 24px;
+      height: 1.5px;
+      background-color: var(--color-accent-bright);
+    }
+
+    .bm-contact-h2 {
+      font-family: var(--font-ja-heading);
+      font-size: clamp(28px, 3vw, 40px);
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--color-text-on-dark);
+      margin-bottom: 18px;
+      text-wrap: balance;
+      word-break: auto-phrase;
+    }
+
+    .bm-contact-lead {
+      font-size: 16px;
+      line-height: 1.85;
+      color: var(--color-text-muted-on-dark);
+      margin-bottom: 24px;
+    }
+
+    .bm-reassurance-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+    }
+
+    .bm-reassurance-list li {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-text-on-dark);
+      padding: 6px 14px;
+      border: 1px solid var(--color-border-on-dark);
+      background-color: rgba(255, 255, 255, 0.03);
+      border-radius: var(--radius-sm);
+    }
+
+    .bm-contact-box {
+      background-color: var(--color-surface-dark-2);
+      border: 1px solid var(--color-border-on-dark);
+      border-top: 3px solid var(--color-action);
+      padding: 34px 32px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .bm-contact-box .bm-btn-primary,
+    .bm-contact-box .bm-btn-outline-dark {
+      width: 100%;
+    }
+
+    .bm-contact-note {
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--color-text-muted-on-dark);
+      padding-top: 4px;
+    }
+
+    .bm-contact-form-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: var(--tap-min);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--color-accent-bright);
+      text-decoration: none;
+    }
+
+    .bm-contact-form-link span {
+      border-bottom: 1px solid rgba(43, 179, 217, 0.45);
+      padding-bottom: 1px;
+    }
+
+    .bm-contact-form-link:hover {
+      color: var(--color-text-on-dark);
+    }
+
+    /* Application Flow */
+    .bm-flow-block {
+      padding-top: 52px;
+      display: grid;
+      gap: 28px;
+    }
+
+    .bm-flow-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 24px;
+    }
+
+    .bm-flow-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--color-accent-bright);
+      margin-bottom: 6px;
+    }
+
+    .bm-flow-h3 {
+      font-family: var(--font-ja-heading);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--color-text-on-dark);
+    }
+
+    .bm-flow-steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border: 1px solid var(--color-border-on-dark);
+      background-color: rgba(18, 24, 34, 0.65);
+    }
+
+    .bm-flow-step {
+      padding: 26px 28px;
+      border-right: 1px solid var(--color-border-on-dark);
+      display: grid;
+      gap: 10px;
+      align-content: start;
+      min-width: 0;
+    }
+
+    .bm-flow-step:last-child {
+      border-right: none;
+    }
+
+    .bm-flow-num {
+      font-family: var(--font-num);
+      font-variant-numeric: tabular-nums;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--color-accent-bright);
+    }
+
+    .bm-flow-step h4 {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--color-text-on-dark);
+    }
+
+    .bm-flow-step p {
+      font-size: 14px;
+      line-height: 1.78;
+      color: var(--color-text-muted-on-dark);
+    }
+
+    /* Rich Footer */
+    .bm-footer {
+      background-color: var(--color-surface-footer);
+      color: var(--color-text-muted-on-dark);
+      border-top: 1px solid var(--color-border-on-dark);
+    }
+
+    .bm-footer-main {
+      padding-block: 64px 44px;
+    }
+
+    .bm-footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 1.18fr);
+      gap: 44px 60px;
+      padding-bottom: 44px;
+      border-bottom: 1px solid var(--color-border-on-dark);
+    }
+
+    .bm-footer-brand-col {
+      display: grid;
+      gap: 12px;
+      align-content: start;
+    }
+
+    .bm-footer-brand-name {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-num), var(--font-ja-body);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--color-text-on-dark);
+      letter-spacing: 0.02em;
+    }
+
+    .bm-footer-brand-tag {
+      font-family: var(--font-ja-body);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--color-accent-bright);
+      border: 1px solid rgba(43, 179, 217, 0.35);
+      padding: 2px 9px;
+      border-radius: var(--radius-sm);
+    }
+
+    .bm-footer-tagline {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-text-on-dark);
+    }
+
+    .bm-footer-about-h {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--color-text-on-dark);
+      margin-top: 6px;
+    }
+
+    .bm-footer-about-body {
+      font-size: 12.5px;
+      line-height: 1.8;
+      color: var(--color-text-muted-on-dark);
+    }
+
+    .bm-footer-address {
+      font-size: 12.5px;
+      color: var(--color-text-muted-on-dark);
+      margin-top: 4px;
+    }
+
+    .bm-footer-nav {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px 24px;
+    }
+
+    .bm-footer-col h3 {
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--color-text-on-dark);
+      padding-bottom: 10px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid var(--color-border-on-dark);
+    }
+
+    .bm-footer-col ul {
+      display: grid;
+      gap: 0;
+    }
+
+    .bm-footer-col a {
+      display: inline-flex;
+      align-items: center;
+      min-height: var(--tap-min);
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--color-text-muted-on-dark);
+      text-decoration: none;
+      transition: color 180ms var(--ease-quiet);
+    }
+
+    .bm-footer-col a:hover {
+      color: var(--color-text-on-dark);
+    }
+
+    .bm-footer-bottom {
+      padding-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      font-size: 12.5px;
+    }
+
+    .bm-footer-bottom-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 24px;
+    }
+
+    .bm-footer-bottom-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: var(--tap-min);
+      color: var(--color-text-muted-on-dark);
+      text-decoration: none;
+      transition: color 180ms var(--ease-quiet);
+    }
+
+    .bm-footer-bottom-links a:hover {
+      color: var(--color-text-on-dark);
+    }
+
+    /* ============================================================
+       Adaptive Breakpoints (Tablet & Mobile 390px Zero Overflow)
+       ============================================================ */
+    @media (max-width: 1120px) {
+      .bm-nav {
+        display: none;
+      }
+
+      .bm-menu-toggle {
+        display: inline-flex;
+      }
+
+      .bm-hero {
+        min-height: auto;
+        padding-block: 48px 44px;
+      }
+
+      .bm-hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 32px;
+      }
+
+      .bm-hero-metrics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .bm-hero-metric-cell:nth-child(2) {
+        border-right: none;
+      }
+
+      .bm-hero-metric-cell:nth-child(1),
+      .bm-hero-metric-cell:nth-child(2) {
+        border-bottom: 1px solid var(--color-border-on-dark);
+      }
+
+      .bm-case-plate-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .bm-audience-split,
+      .bm-faq-layout,
+      .bm-company-top,
+      .bm-contact-top,
+      .bm-footer-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .bm-audience-sticky,
+      .bm-faq-side {
+        position: static;
+      }
+
+      .bm-safety-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .bm-other-row {
+        grid-template-columns: 80px 92px minmax(0, 1fr);
+      }
+
+      .bm-other-desc {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .bm-section {
+        padding-block: var(--section-y-sp);
+      }
+
+      .bm-section-head {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+        padding-bottom: 24px;
+        margin-bottom: 32px;
+      }
+
+      .bm-pillars-grid,
+      .bm-voices-grid,
+      .bm-services-grid,
+      .bm-monthly-grid,
+      .bm-alt-ledger,
+      .bm-column-grid,
+      .bm-ledger-grid,
+      .bm-flow-steps,
+      .bm-footer-nav {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .bm-pillar,
+      .bm-voice-col,
+      .bm-alt-col,
+      .bm-ledger-cell,
+      .bm-flow-step {
+        padding-inline: 0;
+        border-right: none;
+        border-bottom: 1px solid var(--color-border-subtle);
+      }
+
+      .bm-pillar:last-child,
+      .bm-voice-col:last-child,
+      .bm-alt-col:last-child,
+      .bm-ledger-cell:last-child,
+      .bm-flow-step:last-child {
+        border-bottom: none;
+      }
+
+      .bm-alt-col,
+      .bm-ledger-cell {
+        padding: 24px 22px;
+      }
+
+      .bm-flow-step {
+        padding: 22px 20px;
+        border-bottom-color: var(--color-border-on-dark);
+      }
+
+      .bm-manifesto {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 28px 24px;
+      }
+
+      .bm-process-head {
+        display: none;
+      }
+
+      .bm-process-step {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+        padding: 24px 22px;
+      }
+
+      .bm-process-verify-label {
+        display: block;
+      }
+
+      .bm-rules-row,
+      .bm-company-dl-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 4px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      body {
+        font-size: 15px;
+        line-height: 1.72;
+      }
+
+      .bm-section {
+        padding-block: 44px;
+      }
+
+      .bm-section-head {
+        gap: 12px;
+        padding-bottom: 18px;
+        margin-bottom: 24px;
+      }
+
+      .bm-notice-inner {
+        font-size: 11.5px;
+        justify-content: flex-start;
+        text-align: left;
+      }
+
+      .bm-header-inner {
+        min-height: 60px;
+        gap: 10px;
+      }
+
+      .bm-logo {
+        gap: 8px;
+      }
+
+      .bm-logo img {
+        height: 24px;
+      }
+
+      .bm-logo-sep {
+        height: 16px;
+      }
+
+      .bm-logo-service {
+        font-size: 12px;
+      }
+
+      .bm-btn-header-sub {
+        display: none;
+      }
+
+      .bm-btn-header-main {
+        padding: 0 14px;
+        font-size: 12.5px;
+      }
+
+      .bm-h1 {
+        font-size: 30px;
+        margin-bottom: 14px;
+      }
+
+      .bm-h2 {
+        font-size: 23px;
+      }
+
+      .bm-hero {
+        padding-block: 28px 28px;
+      }
+
+      .bm-hero-shell {
+        gap: 24px;
+      }
+
+      .bm-hero-grid {
+        gap: 24px;
+      }
+
+      .bm-hero-eyebrow {
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+
+      .bm-hero-eyebrow-sub {
+        padding-left: 0;
+        border-left: none;
+      }
+
+      .bm-hero-lead {
+        font-size: 15px;
+        line-height: 1.75;
+        margin-bottom: 20px;
+      }
+
+      .bm-hero-actions,
+      .bm-manifesto-actions {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        width: 100%;
+        gap: 10px;
+      }
+
+      .bm-btn-primary,
+      .bm-btn-outline-dark {
+        width: 100%;
+        padding-inline: 18px;
+      }
+
+      .bm-diagram-panel {
+        padding: 16px 15px;
+      }
+
+      .bm-diagram-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        padding-bottom: 12px;
+        margin-bottom: 12px;
+      }
+
+      .bm-diagram-quote {
+        font-size: 17px;
+      }
+
+      .bm-diagram-svg-pc {
+        display: none;
+      }
+
+      .bm-diagram-svg-sp {
+        display: block;
+      }
+
+      .bm-hero-metrics {
+        padding-top: 16px;
+      }
+
+      .bm-hero-metrics-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .bm-hero-metric-cell {
+        border-right: none;
+        border-bottom: 1px solid var(--color-border-on-dark);
+        padding: 13px 15px;
+        gap: 3px;
+      }
+
+      .bm-hero-metric-value {
+        white-space: normal;
+        font-size: 16px;
+      }
+
+      .bm-hero-metric-cell:last-child {
+        border-bottom: none;
+      }
+
+      .bm-pillars-grid {
+        margin-bottom: 32px;
+      }
+
+      .bm-pillar {
+        padding: 20px 0;
+        gap: 10px;
+      }
+
+      .bm-pillar-num {
+        font-size: 28px;
+      }
+
+      .bm-safety-band {
+        padding: 20px 18px;
+      }
+
+      .bm-safety-head {
+        padding-bottom: 16px;
+        margin-bottom: 18px;
+      }
+
+      .bm-safety-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+      }
+
+      .bm-cases-stack {
+        gap: 18px;
+      }
+
+      .bm-cases-tier-head {
+        margin-bottom: 16px;
+      }
+
+      .bm-cases-tier-anon {
+        margin-top: 32px;
+        padding-top: 28px;
+      }
+
+      .bm-case-plate-bar {
+        padding: 12px 16px;
+        gap: 6px;
+      }
+
+      .bm-case-plate-grid {
+        padding: 16px 16px 18px;
+        gap: 16px;
+      }
+
+      .bm-case-narrative {
+        gap: 14px;
+      }
+
+      .bm-case-headline {
+        font-size: 17.5px;
+        line-height: 1.45;
+      }
+
+      .bm-metrics-rail {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .bm-metric-box {
+        padding: 10px 13px;
+        border-right: none;
+        border-bottom: 1px solid var(--color-border-subtle);
+      }
+
+      .bm-metric-box:last-child {
+        border-bottom: none;
+      }
+
+      .bm-case-dl {
+        gap: 10px;
+      }
+
+      .bm-case-dl-row {
+        padding-top: 10px;
+        gap: 3px;
+      }
+
+      .bm-case-dl dd,
+      .bm-outcome-list li {
+        font-size: 13.8px;
+        line-height: 1.66;
+      }
+
+      .bm-case-visual-col {
+        gap: 14px;
+      }
+
+      .bm-quote-plate {
+        padding: 14px 16px;
+        gap: 6px;
+      }
+
+      .bm-quote-text {
+        font-size: 13.8px;
+        line-height: 1.68;
+      }
+
+      .bm-ledger-grid {
+        margin-top: 16px;
+      }
+
+      .bm-ledger-cell {
+        padding: 18px 16px;
+        gap: 14px;
+      }
+
+      .bm-ledger-top {
+        gap: 12px;
+      }
+
+      .bm-ledger-headline {
+        font-size: 16.5px;
+      }
+
+      .bm-cases-foot {
+        margin-top: 20px;
+        padding-top: 16px;
+      }
+
+      .bm-audience-split {
+        gap: 24px;
+        margin-bottom: 32px;
+      }
+
+      .bm-barrier-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+        padding: 18px 0;
+      }
+
+      .bm-barrier-index {
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+      }
+
+      .bm-voices-strip {
+        padding-block: 24px;
+        margin-bottom: 28px;
+      }
+
+      .bm-voice-col {
+        padding-block: 14px;
+      }
+
+      .bm-manifesto {
+        padding: 24px 18px;
+        gap: 18px;
+      }
+
+      .bm-process-step {
+        padding: 18px 16px;
+        gap: 10px;
+      }
+
+      .bm-services-grid {
+        gap: 18px;
+      }
+
+      .bm-service-col {
+        padding-block: 20px 14px;
+        gap: 16px;
+      }
+
+      .bm-plans-group {
+        gap: 16px;
+      }
+
+      .bm-plans-group + .bm-plans-group {
+        margin-top: 32px;
+      }
+
+      .bm-monthly-grid {
+        gap: 18px;
+      }
+
+      .bm-plan-head {
+        padding: 18px 18px 16px;
+      }
+
+      .bm-plan-body {
+        padding: 18px 18px 20px;
+        gap: 14px;
+      }
+
+      .bm-rules-table {
+        padding: 18px;
+      }
+
+      .bm-alt-col {
+        padding: 18px;
+        gap: 10px;
+      }
+
+      .bm-other-row {
+        grid-template-columns: auto auto;
+        gap: 6px 12px;
+        padding: 20px 0;
+      }
+
+      .bm-other-title,
+      .bm-other-desc {
+        grid-column: 1 / -1;
+      }
+
+      .bm-faq-layout {
+        gap: 20px;
+      }
+
+      .bm-faq-entry {
+        padding: 16px 16px;
+        gap: 6px;
+      }
+
+      .bm-faq-a {
+        padding-left: 0;
+        font-size: 14px;
+        line-height: 1.7;
+      }
+
+      .bm-column-grid {
+        gap: 16px;
+      }
+
+      .bm-column-card {
+        padding: 18px 0 14px;
+        gap: 12px;
+      }
+
+      .bm-company-top {
+        gap: 18px;
+        margin-bottom: 18px;
+      }
+
+      .bm-values-panel,
+      .bm-rep-panel,
+      .bm-company-ledger {
+        padding: 20px 18px;
+      }
+
+      .bm-value-row {
+        padding: 12px 0;
+        gap: 12px;
+      }
+
+      .bm-company-dl-row {
+        padding: 10px 0;
+      }
+
+      .bm-rep-profile {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .bm-contact-section {
+        padding-block: 48px 44px;
+      }
+
+      .bm-contact-top {
+        gap: 24px;
+        padding-bottom: 36px;
+      }
+
+      .bm-contact-box {
+        padding: 22px 18px;
+      }
+
+      .bm-flow-block {
+        padding-top: 32px;
+        gap: 18px;
+      }
+
+      .bm-flow-step {
+        padding: 16px 16px;
+        gap: 6px;
+      }
+
+      .bm-footer-main {
+        padding-block: 36px 28px;
+      }
+
+      .bm-footer-grid {
+        gap: 28px;
+        padding-bottom: 28px;
+      }
+
+      .bm-footer-nav {
+        gap: 18px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">本文へ移動</a>
+
+  <!-- 控えめな1行案内帯 -->
+  <div class="bm-notice-bar" role="note" aria-label="見本ページのご案内">
+    <div class="wrap bm-notice-inner">
+      <span class="bm-notice-mark" aria-hidden="true"></span>
+      <p><span class="bm-notice-strong">デザイン仕上がり水準の見本</span>｜現在の下書き内容に、デザインの決まりを適用した完成イメージです</p>
+    </div>
+  </div>
+
+  <!-- ヘッダー・グローバルナビ -->
+  <header class="bm-header">
+    <div class="wrap bm-header-inner">
+      <a class="bm-logo" href="#top" aria-label="WorkAsHobby AIの右腕 ページの先頭へ">
+        <img src="../images/wah/logo.png" alt="WorkAsHobby" width="904" height="243" decoding="async">
+        <span class="bm-logo-sep" aria-hidden="true"></span>
+        <span class="bm-logo-service">AIの右腕</span>
+      </a>
+
+      <nav class="bm-nav" aria-label="ページ内およびサイト案内">
+        <a href="#strengths">支援内容</a>
+        <a href="#cases">導入事例</a>
+        <a href="#process">進め方</a>
+        <a href="#plans">サービス・料金</a>
+        <a href="#faq">よくある質問</a>
+        <a href="#company">会社紹介</a>
+        <span class="bm-nav-divider" aria-hidden="true"></span>
+        <a class="bm-nav-sub" href="../column/">コラム</a>
+        <a class="bm-nav-sub" href="../company/">会社概要</a>
+      </nav>
+
+      <div class="bm-header-actions">
+        <a class="bm-btn-header-sub" href="../download/">資料請求</a>
+        <a class="bm-btn-header-main" href="#contact">無料相談</a>
+        <button
+          type="button"
+          class="bm-menu-toggle"
+          id="bm-menu-btn"
+          aria-label="メニューを開く"
+          aria-expanded="false"
+          aria-controls="bm-mobile-drawer"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="bm-mobile-drawer" class="bm-mobile-drawer" hidden>
+      <nav class="wrap bm-mobile-drawer-inner" aria-label="モバイル用ナビゲーション">
+        <div>
+          <p class="bm-mobile-group-label">ページ内のご案内</p>
+          <div class="bm-mobile-links">
+            <a href="#strengths">支援内容</a>
+            <a href="#cases">導入事例（全8社）</a>
+            <a href="#audience">対象となる企業</a>
+            <a href="#process">支援の進め方</a>
+            <a href="#services">提供サービス</a>
+            <a href="#plans">標準料金プラン</a>
+            <a href="#faq">よくある質問</a>
+            <a href="#company">会社紹介</a>
+          </div>
+        </div>
+        <div>
+          <p class="bm-mobile-group-label">関連ページ</p>
+          <div class="bm-mobile-links">
+            <a href="../column/">実務コラム</a>
+            <a href="../company/">会社概要</a>
+            <a href="../service/">サービス一覧</a>
+            <a href="../download/">サービス紹介資料</a>
+          </div>
+        </div>
+        <div class="bm-mobile-actions">
+          <a class="bm-btn-primary" href="#contact">無料相談を申し込む</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ============================================================
+         区切り①：ヒーロー＋導入図解＋実績数字サマリー帯
+         ============================================================ -->
+    <section class="bm-hero" aria-labelledby="hero-heading">
+      <div class="wrap bm-hero-shell">
+        <div class="bm-hero-grid">
+          <div class="bm-hero-copy">
+            <p class="bm-hero-eyebrow">
+              <span class="bm-hero-eyebrow-rule" aria-hidden="true"></span>
+              <span>AIの右腕</span>
+              <span class="bm-hero-eyebrow-sub">法人AI業務実装・定着伴走</span>
+            </p>
+            <h1 id="hero-heading" class="bm-h1">
+              <span>本業の業績と、</span>
+              <span>利益構造を変える。</span>
+            </h1>
+            <p class="bm-hero-lead">
+              売上と利益に効く仕事を選び、AIを御社の業務に組み込む。生まれた時間とお金を、本業を伸ばすために活かす支援です。
+            </p>
+            <div class="bm-hero-actions">
+              <a class="bm-btn-primary" href="#contact">
+                <span>無料相談を申し込む</span>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+              <a class="bm-btn-outline-dark" href="#cases">
+                <span>導入事例8社を見る</span>
+              </a>
+            </div>
+            <div class="bm-hero-meta-row">
+              <span class="bm-hero-reassurance">初回30分無料・1営業日以内にご返信・しつこい営業なし</span>
+              <a class="bm-hero-doc-link" href="../download/">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                <span>サービス紹介資料を見る</span>
+              </a>
+            </div>
+          </div>
+
+          <figure class="bm-diagram-panel" aria-labelledby="hero-diagram-title" aria-describedby="hero-diagram-desc">
+            <figcaption id="hero-diagram-title" class="sr-only">AIの右腕 業務変革の流れ図解</figcaption>
+            <p id="hero-diagram-desc" class="sr-only">
+              経営者のひとこと「これ、AIでできない？」を起点に、散らばった仕事を見極め・実装・現場定着の一つの流れに組み替え、時間とお金が本業に回り売上・利益構造につながる仕組みを示しています。
+            </p>
+
+            <div class="bm-diagram-header">
+              <div>
+                <p class="bm-diagram-cue-label">経営者のひとことから始まる</p>
+                <blockquote class="bm-diagram-quote">「これ、AIでできない？」</blockquote>
+              </div>
+              <span class="bm-diagram-tag">WORKFLOW</span>
+            </div>
+
+            <!-- PC Flow SVG -->
+            <svg class="bm-diagram-svg bm-diagram-svg-pc" viewBox="0 0 480 188" role="img" aria-labelledby="svg-hero-pc-t svg-hero-pc-d">
+              <title id="svg-hero-pc-t">散らばった仕事が一つの流れへ組み替わる図解</title>
+              <desc id="svg-hero-pc-d">散らばった複数の仕事が合流点で一つの流れにまとまり、見極め、実装、現場定着を経て、時間とお金が本業に回る出口へつながる。</desc>
+              <defs>
+                <linearGradient id="bm-flow-exit-pc" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#2BB3D9"/>
+                  <stop offset="100%" stop-color="#C94D28"/>
+                </linearGradient>
+                <marker id="bm-arr-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#2BB3D9"/>
+                </marker>
+                <marker id="bm-arr-coral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#C94D28"/>
+                </marker>
+              </defs>
+
+              <text x="4" y="24" fill="#B8C4D4" font-size="11.5" font-weight="600" font-family="'Noto Sans JP', sans-serif">散らばった仕事</text>
+
+              <path d="M 48 44 C 94 44, 114 78, 144 88" fill="none" stroke="rgba(184,196,212,0.34)" stroke-width="1.2" stroke-dasharray="3 3"/>
+              <path d="M 102 64 C 122 64, 128 82, 144 89" fill="none" stroke="rgba(184,196,212,0.4)" stroke-width="1.2" stroke-dasharray="3 3"/>
+              <path d="M 56 91 C 96 91, 116 91, 143 91" fill="none" stroke="rgba(184,196,212,0.45)" stroke-width="1.2" stroke-dasharray="3 3"/>
+              <path d="M 104 116 C 124 116, 128 99, 144 93" fill="none" stroke="rgba(184,196,212,0.4)" stroke-width="1.2" stroke-dasharray="3 3"/>
+              <path d="M 60 138 C 98 138, 116 102, 144 95" fill="none" stroke="rgba(184,196,212,0.34)" stroke-width="1.2" stroke-dasharray="3 3"/>
+
+              <rect x="4" y="37" width="44" height="14" rx="2" fill="#0C1017" stroke="rgba(184,196,212,0.35)" stroke-width="1" stroke-dasharray="3 2"/>
+              <rect x="58" y="57" width="44" height="14" rx="2" fill="#0C1017" stroke="rgba(184,196,212,0.4)" stroke-width="1" stroke-dasharray="3 2"/>
+              <rect x="10" y="84" width="46" height="14" rx="2" fill="#0C1017" stroke="rgba(184,196,212,0.42)" stroke-width="1" stroke-dasharray="3 2"/>
+              <rect x="60" y="109" width="44" height="14" rx="2" fill="#0C1017" stroke="rgba(184,196,212,0.38)" stroke-width="1" stroke-dasharray="3 2"/>
+              <rect x="14" y="131" width="46" height="14" rx="2" fill="#0C1017" stroke="rgba(184,196,212,0.34)" stroke-width="1" stroke-dasharray="3 2"/>
+
+              <circle cx="150" cy="91" r="12" fill="rgba(43,179,217,0.16)"/>
+              <circle cx="150" cy="91" r="4.5" fill="#2BB3D9"/>
+
+              <text x="322" y="48" text-anchor="middle" fill="#2BB3D9" font-size="11.5" font-weight="700" font-family="'Noto Sans JP', sans-serif">一つの流れに組み替える</text>
+
+              <line x1="156" y1="91" x2="176" y2="91" stroke="#2BB3D9" stroke-width="2" marker-end="url(#bm-arr-cyan)"/>
+
+              <rect x="180" y="69" width="78" height="44" rx="4" fill="#0C1017" stroke="#2BB3D9" stroke-width="1.5"/>
+              <text x="219" y="96" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="700" font-family="'Noto Sans JP', sans-serif">見極め</text>
+
+              <line x1="258" y1="91" x2="278" y2="91" stroke="#2BB3D9" stroke-width="2" marker-end="url(#bm-arr-cyan)"/>
+
+              <rect x="282" y="69" width="68" height="44" rx="4" fill="#0C1017" stroke="#2BB3D9" stroke-width="1.5"/>
+              <text x="316" y="96" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="700" font-family="'Noto Sans JP', sans-serif">実装</text>
+
+              <line x1="350" y1="91" x2="370" y2="91" stroke="#2BB3D9" stroke-width="2" marker-end="url(#bm-arr-cyan)"/>
+
+              <rect x="374" y="69" width="102" height="44" rx="4" fill="rgba(26,117,147,0.34)" stroke="#2BB3D9" stroke-width="1.8"/>
+              <text x="425" y="96" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="700" font-family="'Noto Sans JP', sans-serif">現場定着</text>
+
+              <path d="M 425 113 V 146 Q 425 156 415 156 H 250 Q 240 156 240 166 V 178" fill="none" stroke="url(#bm-flow-exit-pc)" stroke-width="2.2" stroke-linecap="round" marker-end="url(#bm-arr-coral)"/>
+            </svg>
+
+            <!-- SP Flow SVG -->
+            <svg class="bm-diagram-svg bm-diagram-svg-sp" viewBox="0 0 320 238" role="img" aria-labelledby="svg-hero-sp-t svg-hero-sp-d">
+              <title id="svg-hero-sp-t">散らばった仕事が一つの流れへ組み替わる図解</title>
+              <desc id="svg-hero-sp-d">散らばった複数の仕事が合流点で一つの流れにまとまり、見極め、実装、現場定着を経て、時間とお金が本業に回る出口へつながる。</desc>
+              <defs>
+                <linearGradient id="bm-flow-exit-sp" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#2BB3D9"/>
+                  <stop offset="100%" stop-color="#C94D28"/>
+                </linearGradient>
+                <marker id="bm-arr-cyan-sp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#2BB3D9"/>
+                </marker>
+                <marker id="bm-arr-coral-sp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#C94D28"/>
+                </marker>
+              </defs>
+
+              <text x="160" y="18" text-anchor="middle" fill="#B8C4D4" font-size="11.5" font-weight="600" font-family="'Noto Sans JP', sans-serif">散らばった仕事</text>
+
+              <path d="M 40 42 C 40 72, 124 72, 154 91" fill="none" stroke="rgba(184,196,212,0.34)" stroke-width="1.2" stroke-dasharray="3 3"/>
+              <path d="M 104 58 C 104 78, 136 80, 155 91" fill="none" stroke="rgba(184,196,212,0.4)" stroke-width="1.2" stroke-dasharray="3 3"/>
+              <path d="M 160 42 V 88" fill="none" stroke="rgba(184,196,212,0.44)" stroke-width="1.2" stroke-dasharray="3 3"/>
+              <path d="M 216 58 C 216 78, 184 80, 165 91" fill="none" stroke="rgba(184,196,212,0.4)" stroke-width="1.2" stroke-dasharray="3 3"/>
+              <path d="M 280 42 C 280 72, 196 72, 166 91" fill="none" stroke="rgba(184,196,212,0.34)" stroke-width="1.2" stroke-dasharray="3 3"/>
+
+              <rect x="18" y="29" width="44" height="13" rx="2" fill="#0C1017" stroke="rgba(184,196,212,0.35)" stroke-width="1" stroke-dasharray="3 2"/>
+              <rect x="80" y="45" width="48" height="13" rx="2" fill="#0C1017" stroke="rgba(184,196,212,0.4)" stroke-width="1" stroke-dasharray="3 2"/>
+              <rect x="138" y="29" width="44" height="13" rx="2" fill="#0C1017" stroke="rgba(184,196,212,0.42)" stroke-width="1" stroke-dasharray="3 2"/>
+              <rect x="192" y="45" width="48" height="13" rx="2" fill="#0C1017" stroke="rgba(184,196,212,0.38)" stroke-width="1" stroke-dasharray="3 2"/>
+              <rect x="258" y="29" width="44" height="13" rx="2" fill="#0C1017" stroke="rgba(184,196,212,0.34)" stroke-width="1" stroke-dasharray="3 2"/>
+
+              <circle cx="160" cy="94" r="11" fill="rgba(43,179,217,0.16)"/>
+              <circle cx="160" cy="94" r="4.5" fill="#2BB3D9"/>
+              <line x1="160" y1="100" x2="160" y2="117" stroke="#2BB3D9" stroke-width="2" marker-end="url(#bm-arr-cyan-sp)"/>
+              <text x="160" y="136" text-anchor="middle" fill="#2BB3D9" font-size="11.5" font-weight="700" font-family="'Noto Sans JP', sans-serif">一つの流れに組み替える</text>
+
+              <rect x="8" y="148" width="78" height="40" rx="4" fill="#0C1017" stroke="#2BB3D9" stroke-width="1.5"/>
+              <text x="47" y="173" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="700" font-family="'Noto Sans JP', sans-serif">見極め</text>
+              <line x1="86" y1="168" x2="106" y2="168" stroke="#2BB3D9" stroke-width="2" marker-end="url(#bm-arr-cyan-sp)"/>
+
+              <rect x="110" y="148" width="68" height="40" rx="4" fill="#0C1017" stroke="#2BB3D9" stroke-width="1.5"/>
+              <text x="144" y="173" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="700" font-family="'Noto Sans JP', sans-serif">実装</text>
+              <line x1="178" y1="168" x2="198" y2="168" stroke="#2BB3D9" stroke-width="2" marker-end="url(#bm-arr-cyan-sp)"/>
+
+              <rect x="202" y="148" width="110" height="40" rx="4" fill="rgba(26,117,147,0.34)" stroke="#2BB3D9" stroke-width="1.8"/>
+              <text x="257" y="173" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="700" font-family="'Noto Sans JP', sans-serif">現場定着</text>
+
+              <path d="M 257 188 V 202 Q 257 210 249 210 H 168 Q 160 210 160 218 V 229" fill="none" stroke="url(#bm-flow-exit-sp)" stroke-width="2.2" stroke-linecap="round" marker-end="url(#bm-arr-coral-sp)"/>
+            </svg>
+
+            <div class="bm-diagram-outcome">
+              <div class="bm-outcome-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 28 28" fill="none">
+                  <path d="M 22.8 14 A 8.8 8.8 0 1 1 19.6 7.2" stroke="#2BB3D9" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M 19.8 3.8 L 20.6 7.8 L 16.6 8.3" stroke="#2BB3D9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M 14 9.6 V 14.2 L 17.4 16.4" stroke="#FF9F7A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div>
+                <p class="bm-outcome-title">時間とお金が、本業に回る</p>
+                <p class="bm-outcome-sub">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  <span>本業の売上・利益構造へつながる</span>
+                </p>
+              </div>
+            </div>
+          </figure>
+        </div>
+
+        <!-- 実績数字サマリー帯（4指標・ご本人申告） -->
+        <div class="bm-hero-metrics">
+          <div class="bm-hero-metrics-grid">
+            <div class="bm-hero-metric-cell">
+              <p class="bm-hero-metric-label">営業まわりの外注体制</p>
+              <p class="bm-hero-metric-value">約15名 <span class="arrow">→</span> 約2名</p>
+              <p class="bm-hero-metric-detail">同業務の固定費を約1/10へ圧縮</p>
+              <p class="bm-hero-metric-industry">SNSマーケティング支援</p>
+            </div>
+            <div class="bm-hero-metric-cell">
+              <p class="bm-hero-metric-label">店舗の経営数字確認</p>
+              <p class="bm-hero-metric-value">毎日約1時間 <span class="arrow">→</span> 5〜10分</p>
+              <p class="bm-hero-metric-detail">経営管理ダッシュボード導入（3か月時点）</p>
+              <p class="bm-hero-metric-industry">店舗事業・Web広告代理店</p>
+            </div>
+            <div class="bm-hero-metric-cell">
+              <p class="bm-hero-metric-label">LP・営業資料の制作期間</p>
+              <p class="bm-hero-metric-value">1ヶ月以上 <span class="arrow">→</span> 1週間未満</p>
+              <p class="bm-hero-metric-detail">外注費110万円→月数万円で社内完結</p>
+              <p class="bm-hero-metric-industry">広告・マーケティング支援</p>
+            </div>
+            <div class="bm-hero-metric-cell">
+              <p class="bm-hero-metric-label">3か月分の広告レポート更新</p>
+              <p class="bm-hero-metric-value">20〜30時間 <span class="arrow">→</span> 30分〜1時間</p>
+              <p class="bm-hero-metric-detail">複数媒体の自動更新フローを構築</p>
+              <p class="bm-hero-metric-industry">Web広告運用事業</p>
+            </div>
+          </div>
+          <p class="bm-hero-metrics-note">
+            ※上記はいずれも導入企業ご本人申告の事例実績です。効果は対象業務の範囲・現行体制により異なります。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         区切り②：支援の3本柱＋安全設計の4基準
+         ============================================================ -->
+    <section id="strengths" class="bm-section bm-section-light" aria-labelledby="strengths-heading">
+      <div class="wrap">
+        <div class="bm-section-head">
+          <div>
+            <p class="bm-eyebrow">01 / SUPPORT PILLARS — 支援の3本柱</p>
+            <h2 id="strengths-heading" class="bm-h2"><span>本業を伸ばす</span><span>ための支援</span></h2>
+          </div>
+          <p class="bm-lead">
+            経営者の迷いを受け止め、どの仕事を変え、その先で何に力を使うかを一緒に設計します。助言や座学で終わらせず、現場で毎日回る仕組みまで組み込みます。
+          </p>
+        </div>
+
+        <div class="bm-pillars-grid">
+          <article class="bm-pillar">
+            <span class="bm-pillar-num" aria-hidden="true">01</span>
+            <p class="bm-pillar-cue">「何から始めればいいか分からない……」への答え</p>
+            <h3>売上と利益に効く仕事から。</h3>
+            <p class="bm-pillar-desc">
+              事業会社で業務を回し、直してきました。御社の仕事を伺い、売上と利益に効く業務を見極めます。
+            </p>
+          </article>
+
+          <article class="bm-pillar">
+            <span class="bm-pillar-num" aria-hidden="true">02</span>
+            <p class="bm-pillar-cue">「現場の業務は1つも変わっていない…」への答え</p>
+            <h3><span>AIを教える。</span><span>御社の仕事に実装する。</span></h3>
+            <p class="bm-pillar-desc">
+              AIを現場の仕事に組み込み、外注費と手作業を減らして、本業に時間とお金を回します。
+            </p>
+          </article>
+
+          <article class="bm-pillar">
+            <span class="bm-pillar-num" aria-hidden="true">03</span>
+            <p class="bm-pillar-cue">「社員を一人採用する前に」への答え</p>
+            <h3><span>御社の専門性を、</span><span>より多く、よりよく、より広く届ける。</span></h3>
+            <p class="bm-pillar-desc">
+              日々の実務にAIを組み込み、仕事の質を高め、受けられる仕事を広げる土台を整えます。
+            </p>
+          </article>
+        </div>
+
+        <div class="bm-safety-band">
+          <div class="bm-safety-head">
+            <div class="bm-safety-title-wrap">
+              <svg class="bm-safety-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              <h3 class="bm-safety-title">実務データを安心して扱うための4つの標準設計</h3>
+            </div>
+            <a class="bm-inline-link" href="../reason/">
+              <span>市場比較表・安全設計の詳細を見る</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </a>
+          </div>
+          <div class="bm-safety-grid">
+            <div class="bm-safety-item">
+              <span class="bm-safety-num">STANDARD 01</span>
+              <h4>現行業務と元資料の棚卸し</h4>
+              <p>普段お使いのチャット・シート・提案資料を起点に、売上や利益への影響が大きい業務から着手順位を決めます。</p>
+            </div>
+            <div class="bm-safety-item">
+              <span class="bm-safety-num">STANDARD 02</span>
+              <h4>AI学習オフとアカウント権限分離</h4>
+              <p>法人向けプランやAPIの学習オフ設定・データ保持方針を着手前に確認し、業務単位で参照範囲を分離します。</p>
+            </div>
+            <div class="bm-safety-item">
+              <span class="bm-safety-num">STANDARD 03</span>
+              <h4>社外送信・決裁前の人確認ゲート</h4>
+              <p>顧客への連絡や金額・契約の確定など誤りが許されない工程は、必ず担当者が内容を確認・承認する設計にします。</p>
+            </div>
+            <div class="bm-safety-item">
+              <span class="bm-safety-num">STANDARD 04</span>
+              <h4>手順書整備と現場での自走定着</h4>
+              <p>特定の担当者に依存しない操作手順書と確認チェック基準を残し、支援終了後も社内で回し続けられる状態へ整えます。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         区切り③：導入事例8社（実名3社を主役プレート＋伏せ字5社を業種別事例台帳）
+         ============================================================ -->
+    <section id="cases" class="bm-section bm-section-tint" aria-labelledby="cases-heading">
+      <div class="wrap">
+        <div class="bm-section-head">
+          <div>
+            <p class="bm-eyebrow">02 / CASE STUDIES — 導入事例（全8社）</p>
+            <h2 id="cases-heading" class="bm-h2"><span>実際に業務を組み替えた、</span><span>8社の導入事例</span></h2>
+          </div>
+          <p class="bm-lead">
+            導入前の困りごと、当社が作った実物、導入後の変化をご本人の言葉とあわせてまとめました。実名掲出の3社に加え、公開確認中の5社は業種・規模表記で掲載しています。
+          </p>
+        </div>
+
+        <!-- 実名掲載 3社（主役プレート） -->
+        <div class="bm-cases-tier-head">
+          <h3 class="bm-cases-tier-title"><span class="bm-tier-dot" aria-hidden="true"></span>実名掲載の導入事例（3社）</h3>
+          <p class="bm-cases-tier-note">公開インタビュー・公式LP掲載実績・ご本人体験記に基づく事例です（数値はいずれもご本人申告）。</p>
+        </div>
+
+        <div class="bm-cases-stack">
+          <!-- CASE 01: 株式会社ADDICT ONE -->
+          <article id="case-01" class="bm-case-plate">
+            <div class="bm-case-plate-bar">
+              <div class="bm-case-bar-left">
+                <span class="bm-case-num">CASE 01</span>
+                <span class="bm-stamp bm-stamp-named">実名導入事例</span>
+                <p class="bm-case-client">株式会社ADDICT ONE <span class="bm-case-person">｜代表取締役 亘理 修司様</span></p>
+              </div>
+              <p class="bm-case-industry">SNSマーケティング支援・TikTok運用代行（法人・複数外注体制）</p>
+            </div>
+
+            <div class="bm-case-plate-grid">
+              <div class="bm-case-narrative">
+                <h4 class="bm-case-headline">営業まわりの半自動化で外注体制を<span style="white-space:nowrap">約15名</span>から<span style="white-space:nowrap">約2名</span>へ、固定費を<span style="white-space:nowrap">約1/10</span>へ圧縮</h4>
+
+                <div class="bm-metrics-rail">
+                  <div class="bm-metric-box">
+                    <span class="bm-metric-label">営業まわりの外注体制</span>
+                    <span class="bm-metric-val"><span class="bm-metric-before">約15名</span><span class="bm-metric-arrow">→</span><span class="bm-metric-after">約2名</span></span>
+                  </div>
+                  <div class="bm-metric-box">
+                    <span class="bm-metric-label">同業務範囲の固定費</span>
+                    <span class="bm-metric-val"><span class="bm-metric-before">複数外注費</span><span class="bm-metric-arrow">→</span><span class="bm-metric-after">約1/10</span></span>
+                    <span class="bm-metric-sub">数万円台へ圧縮</span>
+                  </div>
+                  <div class="bm-metric-box">
+                    <span class="bm-metric-label">動画編集コスト</span>
+                    <span class="bm-metric-val"><span class="bm-metric-before">3,000円</span><span class="bm-metric-arrow">→</span><span class="bm-metric-after">500円</span></span>
+                  </div>
+                </div>
+
+                <dl class="bm-case-dl">
+                  <div class="bm-case-dl-row">
+                    <dt>導入前の困りごと</dt>
+                    <dd>「自社だけじゃうまくできなかったり、ツールを作ろうとしても形にならず時間がすごくかかっていた。6社ほど説明会や無料相談で話を聞いたが、『なんでもできます』という会社が多かった」</dd>
+                  </div>
+                  <div class="bm-case-dl-row">
+                    <dt class="is-accent">当社が作った実物</dt>
+                    <dd>営業まわりの自動リスト化・フォーム送信運用フロー（約5万社規模リスト管理）、TikTok分析・SEO支援、チャットでの随時伴走。</dd>
+                  </div>
+                  <div class="bm-case-dl-row">
+                    <dt class="is-impact">どう変わったか</dt>
+                    <dd>
+                      <ul class="bm-outcome-list">
+                        <li>営業まわりの外注体制を約15名から約2名へ縮小</li>
+                        <li>同業務範囲の固定費を約1/10（数万円台）へ圧縮</li>
+                        <li>動画編集コストを3,000円から500円へ改善</li>
+                        <li>集客・営業・CSの定常業務がほぼ半自動で動く状態へ移行</li>
+                      </ul>
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div class="bm-case-visual-col">
+                <figure class="bm-case-diagram-figure">
+                  <svg class="bm-case-svg" viewBox="0 0 460 284" role="img" aria-labelledby="diag-01-t diag-01-d">
+                    <title id="diag-01-t">営業リスト管理とフォーム送信半自動化フローのイメージ図</title>
+                    <desc id="diag-01-d">営業リスト収集から重複除外・条件整理、人の確認を挟むフォーム送信準備、運用結果の確認までを一貫化する抽象構成図。</desc>
+                    <rect x="0" y="0" width="460" height="284" fill="#0C1017"/>
+                    <rect x="0" y="0" width="460" height="36" fill="#121822"/>
+                    <line x1="0" y1="36" x2="460" y2="36" stroke="#222B3B"/>
+                    <rect x="16" y="14" width="8" height="8" rx="1" fill="#2BB3D9"/>
+                    <text x="32" y="22" fill="#FFFFFF" font-size="11" font-weight="600" font-family="'Noto Sans JP', sans-serif">構築した仕組み｜営業リスト管理・半自動運用フロー</text>
+
+                    <rect x="20" y="52" width="198" height="54" rx="4" fill="#121822" stroke="rgba(43,179,217,0.5)" stroke-width="1.1"/>
+                    <text x="32" y="72" fill="#2BB3D9" font-size="9.5" font-weight="700" font-family="'Inter', sans-serif">STEP 01 · AUTO</text>
+                    <text x="32" y="92" fill="#FFFFFF" font-size="12" font-weight="700" font-family="'Noto Sans JP', sans-serif">営業リスト収集・約5万社管理</text>
+
+                    <path d="M 220 79 H 238" stroke="#2BB3D9" stroke-width="1.6"/>
+                    <path d="M 234 74 L 240 79 L 234 84" fill="none" stroke="#2BB3D9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+                    <rect x="242" y="52" width="198" height="54" rx="4" fill="#121822" stroke="rgba(43,179,217,0.5)" stroke-width="1.1"/>
+                    <text x="254" y="72" fill="#2BB3D9" font-size="9.5" font-weight="700" font-family="'Inter', sans-serif">STEP 02 · CLEAN</text>
+                    <text x="254" y="92" fill="#FFFFFF" font-size="12" font-weight="700" font-family="'Noto Sans JP', sans-serif">重複除外・対象条件の自動整理</text>
+
+                    <path d="M 341 108 V 124 H 119 V 134" fill="none" stroke="rgba(184,196,212,0.34)" stroke-width="1.3" stroke-dasharray="3 3"/>
+
+                    <rect x="20" y="136" width="198" height="54" rx="4" fill="#1F1512" stroke="#C94D28" stroke-width="1.3"/>
+                    <text x="32" y="156" fill="#FF9F7A" font-size="9.5" font-weight="700" font-family="'Inter', sans-serif">STEP 03 · HUMAN CHECK</text>
+                    <text x="32" y="176" fill="#FFFFFF" font-size="12" font-weight="700" font-family="'Noto Sans JP', sans-serif">送信準備・担当者による確認</text>
+
+                    <path d="M 220 163 H 238" stroke="#C94D28" stroke-width="1.6"/>
+                    <path d="M 234 158 L 240 163 L 234 168" fill="none" stroke="#C94D28" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+                    <rect x="242" y="136" width="198" height="54" rx="4" fill="#111F26" stroke="#2BB3D9" stroke-width="1.3"/>
+                    <text x="254" y="156" fill="#2BB3D9" font-size="9.5" font-weight="700" font-family="'Inter', sans-serif">STEP 04 · OPS LOOP</text>
+                    <text x="254" y="176" fill="#FFFFFF" font-size="12" font-weight="700" font-family="'Noto Sans JP', sans-serif">集客・営業・CSの半自動運用</text>
+
+                    <rect x="20" y="208" width="420" height="56" rx="4" fill="#121822" stroke="#222B3B"/>
+                    <line x1="230" y1="218" x2="230" y2="254" stroke="#222B3B"/>
+                    <text x="36" y="229" fill="#B8C4D4" font-size="10.5" font-weight="600" font-family="'Noto Sans JP', sans-serif">営業まわりの外注体制</text>
+                    <text x="36" y="250" fill="#FFFFFF" font-size="14.5" font-weight="700" font-family="'Noto Sans JP', sans-serif">約15名 <tspan fill="#2BB3D9">→</tspan> 約2名</text>
+                    <text x="246" y="229" fill="#B8C4D4" font-size="10.5" font-weight="600" font-family="'Noto Sans JP', sans-serif">同業務の固定費（ご本人申告）</text>
+                    <text x="246" y="250" fill="#FF9F7A" font-size="14.5" font-weight="700" font-family="'Noto Sans JP', sans-serif">約1/10（数万円台）へ</text>
+                  </svg>
+                  <figcaption class="bm-case-diagram-caption">構築した仕組みのイメージ図（営業リスト管理〜確認つき送信運用フロー）</figcaption>
+                </figure>
+
+                <figure class="bm-quote-plate">
+                  <p class="bm-quote-label">ご本人の一言</p>
+                  <blockquote class="bm-quote-text">「『なんでもできます』ではなく、うちの会社のボトルネックや課題から汲み取って提案してくれる。今までAI顧問やAIコンサルに依頼して失敗した人こそ、一度相談してみてほしいです。」</blockquote>
+                  <figcaption class="bm-quote-meta">
+                    <span>出典：公開インタビュー動画・公式LP掲載実績（ご本人申告）</span>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+
+          <!-- CASE 02: SUGGEST株式会社 -->
+          <article id="case-02" class="bm-case-plate">
+            <div class="bm-case-plate-bar">
+              <div class="bm-case-bar-left">
+                <span class="bm-case-num">CASE 02</span>
+                <span class="bm-stamp bm-stamp-named">実名導入事例</span>
+                <p class="bm-case-client">SUGGEST株式会社 <span class="bm-case-person">｜代表取締役 小林 英樹様</span></p>
+              </div>
+              <p class="bm-case-industry">店舗事業（パーソナルジム・ピラティス・整体）＋Web広告代理店事業</p>
+            </div>
+
+            <div class="bm-case-plate-grid">
+              <div class="bm-case-narrative">
+                <h4 class="bm-case-headline">複数店舗の経営数字をダッシュボード化し、毎日の確認時間を約1時間から5〜10分へ短縮</h4>
+
+                <div class="bm-metrics-rail">
+                  <div class="bm-metric-box">
+                    <span class="bm-metric-label">売上・稼働率・費用の確認時間</span>
+                    <span class="bm-metric-val"><span class="bm-metric-before">毎日約1時間</span><span class="bm-metric-arrow">→</span><span class="bm-metric-after">5〜10分</span></span>
+                    <span class="bm-metric-sub">導入3か月時点</span>
+                  </div>
+                </div>
+
+                <dl class="bm-case-dl">
+                  <div class="bm-case-dl-row">
+                    <dt>導入前の困りごと</dt>
+                    <dd>「店舗組織でAIによる業務効率化が進まず、AI研修を探していたが、経営者も現場マネージャーもリソースが取れない。一般的な顧問だと『学んで終わり』になりやすいと感じていた」</dd>
+                  </div>
+                  <div class="bm-case-dl-row">
+                    <dt class="is-accent">当社が作った実物</dt>
+                    <dd>店舗の経営管理ダッシュボード（売上・稼働率・費用・体験来店/入会状況を一元集計）、新規体験通知Bot、あいまいな要望からの要件定義〜伴走実装。</dd>
+                  </div>
+                  <div class="bm-case-dl-row">
+                    <dt class="is-impact">どう変わったか</dt>
+                    <dd>
+                      <ul class="bm-outcome-list">
+                        <li>導入3か月時点で、店舗の売上・稼働率・費用の確認時間が毎日約1時間から5〜10分へ短縮</li>
+                        <li>新規体験の予約・来店状況がBotで自動通知される運用へ改善</li>
+                        <li>経営者の曖昧な構想から要件を言語化し、現場で動く仕組みまで実装</li>
+                      </ul>
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div class="bm-case-visual-col">
+                <figure class="bm-case-diagram-figure">
+                  <svg class="bm-case-svg" viewBox="0 0 460 284" role="img" aria-labelledby="diag-02-t diag-02-d">
+                    <title id="diag-02-t">複数店舗の経営管理ダッシュボードと体験通知Botのイメージ図</title>
+                    <desc id="diag-02-d">店舗別の売上・稼働率・費用・体験来店と入会状況を一元集計する抽象ダッシュボード画面と新規体験通知Botの構成図。</desc>
+                    <rect x="0" y="0" width="460" height="284" fill="#0C1017"/>
+                    <rect x="0" y="0" width="460" height="36" fill="#121822"/>
+                    <line x1="0" y1="36" x2="460" y2="36" stroke="#222B3B"/>
+                    <rect x="16" y="14" width="8" height="8" rx="1" fill="#2BB3D9"/>
+                    <text x="32" y="22" fill="#FFFFFF" font-size="11" font-weight="600" font-family="'Noto Sans JP', sans-serif">構築した仕組み｜店舗別 経営管理ダッシュボード（イメージ）</text>
+
+                    <rect x="20" y="50" width="132" height="56" rx="4" fill="#121822" stroke="#222B3B"/>
+                    <text x="32" y="70" fill="#B8C4D4" font-size="10" font-weight="600" font-family="'Noto Sans JP', sans-serif">店舗別 売上集計</text>
+                    <rect x="32" y="81" width="96" height="7" rx="2" fill="rgba(43,179,217,0.2)"/>
+                    <rect x="32" y="81" width="76" height="7" rx="2" fill="#2BB3D9"/>
+
+                    <rect x="164" y="50" width="132" height="56" rx="4" fill="#121822" stroke="#222B3B"/>
+                    <text x="176" y="70" fill="#B8C4D4" font-size="10" font-weight="600" font-family="'Noto Sans JP', sans-serif">稼働率・費用推移</text>
+                    <rect x="176" y="81" width="96" height="7" rx="2" fill="rgba(43,179,217,0.2)"/>
+                    <rect x="176" y="81" width="68" height="7" rx="2" fill="#1A7593"/>
+
+                    <rect x="308" y="50" width="132" height="56" rx="4" fill="#121822" stroke="rgba(201,77,40,0.5)"/>
+                    <text x="320" y="70" fill="#FF9F7A" font-size="10" font-weight="700" font-family="'Noto Sans JP', sans-serif">体験来店 / 入会状況</text>
+                    <rect x="320" y="81" width="96" height="7" rx="2" fill="rgba(201,77,40,0.22)"/>
+                    <rect x="320" y="81" width="80" height="7" rx="2" fill="#C94D28"/>
+
+                    <rect x="20" y="118" width="256" height="146" rx="4" fill="#121822" stroke="#222B3B"/>
+                    <text x="34" y="140" fill="#FFFFFF" font-size="11" font-weight="600" font-family="'Noto Sans JP', sans-serif">各店舗の日次・月次推移（自動集約）</text>
+                    <line x1="34" y1="234" x2="260" y2="234" stroke="#222B3B"/>
+                    <rect x="48" y="192" width="22" height="42" rx="2" fill="rgba(43,179,217,0.45)"/>
+                    <rect x="84" y="176" width="22" height="58" rx="2" fill="rgba(43,179,217,0.68)"/>
+                    <rect x="120" y="184" width="22" height="50" rx="2" fill="rgba(43,179,217,0.56)"/>
+                    <rect x="156" y="164" width="22" height="70" rx="2" fill="#2BB3D9"/>
+                    <rect x="192" y="170" width="22" height="64" rx="2" fill="rgba(201,77,40,0.82)"/>
+                    <rect x="228" y="156" width="22" height="78" rx="2" fill="#C94D28"/>
+                    <text x="34" y="252" fill="#B8C4D4" font-size="9.8" font-family="'Noto Sans JP', sans-serif">※画面構成の概念図（顧客実データは非表示）</text>
+
+                    <rect x="288" y="118" width="152" height="68" rx="4" fill="#111F26" stroke="rgba(43,179,217,0.5)"/>
+                    <text x="300" y="139" fill="#2BB3D9" font-size="9.5" font-weight="700" font-family="'Inter', sans-serif">BOT NOTIFICATION</text>
+                    <text x="300" y="158" fill="#FFFFFF" font-size="12" font-weight="700" font-family="'Noto Sans JP', sans-serif">新規体験の自動通知</text>
+                    <text x="300" y="175" fill="#B8C4D4" font-size="10" font-family="'Noto Sans JP', sans-serif">予約・来店を即時共有</text>
+
+                    <rect x="288" y="196" width="152" height="68" rx="4" fill="#1F1512" stroke="rgba(201,77,40,0.6)"/>
+                    <text x="300" y="216" fill="#FF9F7A" font-size="10" font-weight="700" font-family="'Noto Sans JP', sans-serif">毎日の確認時間</text>
+                    <text x="300" y="238" fill="#FFFFFF" font-size="13.5" font-weight="700" font-family="'Noto Sans JP', sans-serif">約1時間 → 5〜10分</text>
+                    <text x="300" y="254" fill="#B8C4D4" font-size="9.8" font-family="'Noto Sans JP', sans-serif">導入3か月時点・ご本人申告</text>
+                  </svg>
+                  <figcaption class="bm-case-diagram-caption">構築した仕組みのイメージ図（店舗別経営管理ダッシュボード＆体験通知Bot）</figcaption>
+                </figure>
+
+                <figure class="bm-quote-plate">
+                  <p class="bm-quote-label">ご本人の一言</p>
+                  <blockquote class="bm-quote-text">「一般的な顧問とは違って、担当者の方自身も手を動かしていただける。私がふわっと伝えたこともしっかり要件定義して進めてくださるので、不安がなく進められています。」</blockquote>
+                  <figcaption class="bm-quote-meta">
+                    <span>出典：導入インタビュー（導入3か月時点・ご本人了承済・ご本人申告）</span>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+
+          <!-- CASE 03: 株式会社リアライザ -->
+          <article id="case-03" class="bm-case-plate">
+            <div class="bm-case-plate-bar">
+              <div class="bm-case-bar-left">
+                <span class="bm-case-num">CASE 03</span>
+                <span class="bm-stamp bm-stamp-named">実名導入事例</span>
+                <p class="bm-case-client">株式会社リアライザ <span class="bm-case-person">｜CMO顧問 佐々木 邦暢様</span></p>
+              </div>
+              <p class="bm-case-industry">広告・マーケティング・営業支援（導入企業・CMO顧問）</p>
+            </div>
+
+            <div class="bm-case-plate-grid">
+              <div class="bm-case-narrative">
+                <h4 class="bm-case-headline">外注費110万円・1ヶ月以上かかったLP・営業資料制作を、1週間未満で社内完結できる体制へ</h4>
+
+                <div class="bm-metrics-rail">
+                  <div class="bm-metric-box">
+                    <span class="bm-metric-label">LP・営業資料の制作リードタイム</span>
+                    <span class="bm-metric-val"><span class="bm-metric-before">1ヶ月〜1ヶ月半</span><span class="bm-metric-arrow">→</span><span class="bm-metric-after">1週間未満</span></span>
+                  </div>
+                  <div class="bm-metric-box">
+                    <span class="bm-metric-label">LP・営業資料の外注費</span>
+                    <span class="bm-metric-val"><span class="bm-metric-before">合計110万円（税込）</span><span class="bm-metric-arrow">→</span><span class="bm-metric-after">月数万円のAI利用料</span></span>
+                    <span class="bm-metric-sub">社内完結体制へ移行</span>
+                  </div>
+                </div>
+
+                <dl class="bm-case-dl">
+                  <div class="bm-case-dl-row">
+                    <dt>導入前の困りごと</dt>
+                    <dd>「以前はLP制作と営業資料制作に合計110万円（税込）の外注費がかかり、完成まで1ヶ月〜1ヶ月半かかっていた。一般的なAIコンサルだと『実務では動いても本番環境で使えない』不安があった」</dd>
+                  </div>
+                  <div class="bm-case-dl-row">
+                    <dt class="is-accent">当社が作った実物</dt>
+                    <dd>自社ノウハウを学習させたLP・営業資料制作AIワークフロー、既存システムの保守・エラー対応AI自動化、スマホから完結できる業務指示動線。</dd>
+                  </div>
+                  <div class="bm-case-dl-row">
+                    <dt class="is-impact">どう変わったか</dt>
+                    <dd>
+                      <ul class="bm-outcome-list">
+                        <li>LP・営業資料の制作リードタイムを1ヶ月〜1ヶ月半から1週間未満へ短縮</li>
+                        <li>合計110万円（税込）かかっていた外注費を、月数万円のAI利用料で社内完結</li>
+                        <li>既存システムの保守・エラー対応にかかる保守費用も削減</li>
+                      </ul>
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div class="bm-case-visual-col">
+                <figure class="bm-case-diagram-figure">
+                  <svg class="bm-case-svg" viewBox="0 0 460 284" role="img" aria-labelledby="diag-03-t diag-03-d">
+                    <title id="diag-03-t">自社ノウハウ連携のLP・営業資料AI制作内製化フローのイメージ図</title>
+                    <desc id="diag-03-d">自社ノウハウ読込から構成・原稿生成、人による最終確認を経て1週間未満で社内完結する制作フローと、スマホ遠隔指示・保守自動化の構成図。</desc>
+                    <rect x="0" y="0" width="460" height="284" fill="#0C1017"/>
+                    <rect x="0" y="0" width="460" height="36" fill="#121822"/>
+                    <line x1="0" y1="36" x2="460" y2="36" stroke="#222B3B"/>
+                    <rect x="16" y="14" width="8" height="8" rx="1" fill="#2BB3D9"/>
+                    <text x="32" y="22" fill="#FFFFFF" font-size="11" font-weight="600" font-family="'Noto Sans JP', sans-serif">構築した仕組み｜LP・営業資料の社内AI制作フロー</text>
+
+                    <rect x="20" y="54" width="126" height="72" rx="4" fill="#121822" stroke="rgba(43,179,217,0.5)"/>
+                    <text x="32" y="74" fill="#2BB3D9" font-size="9.5" font-weight="700" font-family="'Inter', sans-serif">01 · INPUT</text>
+                    <text x="32" y="94" fill="#FFFFFF" font-size="11.8" font-weight="700" font-family="'Noto Sans JP', sans-serif">自社ノウハウ読込</text>
+                    <text x="32" y="112" fill="#B8C4D4" font-size="10" font-family="'Noto Sans JP', sans-serif">提案型・訴求軸を反映</text>
+
+                    <path d="M 148 90 H 163" stroke="#2BB3D9" stroke-width="1.6"/>
+                    <path d="M 159 85 L 165 90 L 159 95" fill="none" stroke="#2BB3D9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+                    <rect x="167" y="54" width="126" height="72" rx="4" fill="#121822" stroke="rgba(43,179,217,0.5)"/>
+                    <text x="179" y="74" fill="#2BB3D9" font-size="9.5" font-weight="700" font-family="'Inter', sans-serif">02 · GENERATE</text>
+                    <text x="179" y="94" fill="#FFFFFF" font-size="11.8" font-weight="700" font-family="'Noto Sans JP', sans-serif">構成・原稿を生成</text>
+                    <text x="179" y="112" fill="#B8C4D4" font-size="10" font-family="'Noto Sans JP', sans-serif">LP・営業資料を一貫作成</text>
+
+                    <path d="M 295 90 H 310" stroke="#C94D28" stroke-width="1.6"/>
+                    <path d="M 306 85 L 312 90 L 306 95" fill="none" stroke="#C94D28" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+                    <rect x="314" y="54" width="126" height="72" rx="4" fill="#1F1512" stroke="#C94D28" stroke-width="1.3"/>
+                    <text x="326" y="74" fill="#FF9F7A" font-size="9.5" font-weight="700" font-family="'Inter', sans-serif">03 · REVIEW</text>
+                    <text x="326" y="94" fill="#FFFFFF" font-size="11.8" font-weight="700" font-family="'Noto Sans JP', sans-serif">人の最終確認・仕上げ</text>
+                    <text x="326" y="112" fill="#B8C4D4" font-size="10" font-family="'Noto Sans JP', sans-serif">1週間未満で社内完結</text>
+
+                    <rect x="20" y="140" width="204" height="52" rx="4" fill="#121822" stroke="#222B3B"/>
+                    <text x="32" y="160" fill="#2BB3D9" font-size="10" font-weight="700" font-family="'Noto Sans JP', sans-serif">＋ 既存システム保守・エラー対応</text>
+                    <text x="32" y="179" fill="#FFFFFF" font-size="11.5" font-family="'Noto Sans JP', sans-serif">AI自動化により保守費用を削減</text>
+
+                    <rect x="236" y="140" width="204" height="52" rx="4" fill="#121822" stroke="#222B3B"/>
+                    <text x="248" y="160" fill="#2BB3D9" font-size="10" font-weight="700" font-family="'Noto Sans JP', sans-serif">＋ スマホ遠隔指示動線</text>
+                    <text x="248" y="179" fill="#FFFFFF" font-size="11.5" font-family="'Noto Sans JP', sans-serif">スマホから業務指示まで完結</text>
+
+                    <rect x="20" y="208" width="420" height="56" rx="4" fill="#121822" stroke="#222B3B"/>
+                    <line x1="216" y1="218" x2="216" y2="254" stroke="#222B3B"/>
+                    <text x="34" y="229" fill="#B8C4D4" font-size="10.5" font-weight="600" font-family="'Noto Sans JP', sans-serif">制作リードタイム</text>
+                    <text x="34" y="250" fill="#FFFFFF" font-size="14" font-weight="700" font-family="'Noto Sans JP', sans-serif">1ヶ月以上 <tspan fill="#2BB3D9">→</tspan> 1週間未満</text>
+                    <text x="226" y="229" fill="#B8C4D4" font-size="10.5" font-weight="600" font-family="'Noto Sans JP', sans-serif">外注費（LP・営業資料）</text>
+                    <text x="226" y="250" fill="#FF9F7A" font-size="12.5" font-weight="700" font-family="'Noto Sans JP', sans-serif">110万円 → 月数万円で社内完結</text>
+                  </svg>
+                  <figcaption class="bm-case-diagram-caption">構築した仕組みのイメージ図（自社ノウハウ連携LP・営業資料AI制作フロー）</figcaption>
+                </figure>
+
+                <figure class="bm-quote-plate">
+                  <p class="bm-quote-label">ご本人の一言</p>
+                  <blockquote class="bm-quote-text">「以前まで外注費として110万円かけていた制作が、月数万円のAI利用料だけで回せるようになったのは非常に感動的です。やり方を型にはめるのではなく、自社のやり方に合うAIと仕組みを提案してくれる安心感があります。」</blockquote>
+                  <figcaption class="bm-quote-meta">
+                    <span>出典：ご本人執筆体験記・公式LP掲載実績（ご本人申告）</span>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- 公開確認中 5社（業種別事例台帳） -->
+        <div class="bm-cases-tier-anon">
+          <div class="bm-cases-tier-head">
+            <h3 class="bm-cases-tier-title"><span class="bm-tier-dot bm-tier-dot-anon" aria-hidden="true"></span>公開確認中の導入事例（5社・業種別事例台帳）</h3>
+            <p class="bm-cases-tier-note">※以下の5社は社名・お名前を公開確認中のため業種・規模表記としています。記載の業務内容・変化はいずれも導入企業ご本人の発言・申告に基づきます。</p>
+          </div>
+
+          <!-- CASE 04: SNS運用代行会社（図解付き筆頭プレート） -->
+          <article id="case-04" class="bm-case-plate bm-case-plate-anon">
+            <div class="bm-case-plate-bar">
+              <div class="bm-case-bar-left">
+                <span class="bm-case-num">CASE 04</span>
+                <span class="bm-stamp bm-stamp-anon">公開確認中・業種表記</span>
+                <p class="bm-case-client">SNS運用代行会社</p>
+              </div>
+              <p class="bm-case-industry">TikTok運用代行（取引社数60社超→100社規模へ拡大中）</p>
+            </div>
+
+            <div class="bm-case-plate-grid">
+              <div class="bm-case-narrative">
+                <h4 class="bm-case-headline">毎朝Discord自動納期通知と投稿実績の自動収集で、人力作業を半分以上削減</h4>
+
+                <div class="bm-metrics-rail">
+                  <div class="bm-metric-box">
+                    <span class="bm-metric-label">進行管理・確認の人力作業</span>
+                    <span class="bm-metric-val"><span class="bm-metric-before">全件手作業</span><span class="bm-metric-arrow">→</span><span class="bm-metric-after">半分以上削減</span></span>
+                  </div>
+                  <div class="bm-metric-box">
+                    <span class="bm-metric-label">対応可能な取引規模</span>
+                    <span class="bm-metric-val"><span class="bm-metric-before">30〜40社で限界</span><span class="bm-metric-arrow">→</span><span class="bm-metric-after">60社超→100社目前</span></span>
+                    <span class="bm-metric-sub">少人数で回る体制へ</span>
+                  </div>
+                </div>
+
+                <dl class="bm-case-dl">
+                  <div class="bm-case-dl-row">
+                    <dt>導入前の困りごと</dt>
+                    <dd>取引先が30〜40社を超えたあたりから、人力での進行管理・納期追い・投稿確認に限界を感じていた。</dd>
+                  </div>
+                  <div class="bm-case-dl-row">
+                    <dt class="is-accent">当社が作った実物</dt>
+                    <dd>外部動画編集者への毎朝Discord自動納期通知システム、TikTok投稿実績の自動収集・管理ダッシュボード、投稿間隔アラート、動画編集フロー再設計。</dd>
+                  </div>
+                  <div class="bm-case-dl-row">
+                    <dt class="is-impact">どう変わったか</dt>
+                    <dd>
+                      <ul class="bm-outcome-list">
+                        <li>人力で行っていた進行管理・確認作業が確実に半分以上減少</li>
+                        <li>取引社数60社超・100社目前の拡大フェーズを少人数で回せる体制へ</li>
+                      </ul>
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div class="bm-case-visual-col">
+                <figure class="bm-case-diagram-figure">
+                  <svg class="bm-case-svg" viewBox="0 0 460 284" role="img" aria-labelledby="diag-04-t diag-04-d">
+                    <title id="diag-04-t">Discord自動納期通知とTikTok投稿実績自動収集フローのイメージ図</title>
+                    <desc id="diag-04-d">進行台帳から外部動画編集者への毎朝Discord自動納期通知と、TikTok投稿実績の自動収集・投稿間隔アラートを統合した構成図。</desc>
+                    <rect x="0" y="0" width="460" height="284" fill="#0C1017"/>
+                    <rect x="0" y="0" width="460" height="36" fill="#121822"/>
+                    <line x1="0" y1="36" x2="460" y2="36" stroke="#222B3B"/>
+                    <rect x="16" y="14" width="8" height="8" rx="1" fill="#2BB3D9"/>
+                    <text x="32" y="22" fill="#FFFFFF" font-size="11" font-weight="600" font-family="'Noto Sans JP', sans-serif">構築した仕組み｜Discord納期通知＆TikTok自動収集フロー</text>
+
+                    <rect x="20" y="64" width="122" height="118" rx="4" fill="#121822" stroke="rgba(43,179,217,0.5)"/>
+                    <text x="32" y="86" fill="#2BB3D9" font-size="9.5" font-weight="700" font-family="'Inter', sans-serif">DAILY JOB</text>
+                    <text x="32" y="108" fill="#FFFFFF" font-size="12" font-weight="700" font-family="'Noto Sans JP', sans-serif">進行台帳・</text>
+                    <text x="32" y="126" fill="#FFFFFF" font-size="12" font-weight="700" font-family="'Noto Sans JP', sans-serif">投稿予定を</text>
+                    <text x="32" y="144" fill="#FFFFFF" font-size="12" font-weight="700" font-family="'Noto Sans JP', sans-serif">毎朝自動取得</text>
+                    <text x="32" y="168" fill="#B8C4D4" font-size="10" font-family="'Noto Sans JP', sans-serif">60社超の案件対応</text>
+
+                    <path d="M 142 100 H 168" stroke="#2BB3D9" stroke-width="1.6"/>
+                    <path d="M 164 95 L 170 100 L 164 105" fill="none" stroke="#2BB3D9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M 142 152 H 168" stroke="#C94D28" stroke-width="1.6"/>
+                    <path d="M 164 147 L 170 152 L 164 157" fill="none" stroke="#C94D28" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+                    <rect x="174" y="56" width="266" height="58" rx="4" fill="#111F26" stroke="#2BB3D9" stroke-width="1.3"/>
+                    <text x="188" y="76" fill="#2BB3D9" font-size="9.5" font-weight="700" font-family="'Inter', sans-serif">DISCORD AUTO ALERT</text>
+                    <text x="188" y="96" fill="#FFFFFF" font-size="12" font-weight="700" font-family="'Noto Sans JP', sans-serif">外部動画編集者へ毎朝自動で納期通知</text>
+
+                    <rect x="174" y="126" width="266" height="64" rx="4" fill="#1F1512" stroke="#C94D28" stroke-width="1.3"/>
+                    <text x="188" y="146" fill="#FF9F7A" font-size="9.5" font-weight="700" font-family="'Inter', sans-serif">TIKTOK DASHBOARD &amp; ALERT</text>
+                    <text x="188" y="166" fill="#FFFFFF" font-size="12" font-weight="700" font-family="'Noto Sans JP', sans-serif">投稿実績の自動収集・投稿間隔アラート</text>
+                    <text x="188" y="182" fill="#B8C4D4" font-size="10" font-family="'Noto Sans JP', sans-serif">動画編集フロー再設計と一体で運用</text>
+
+                    <rect x="20" y="208" width="420" height="56" rx="4" fill="#121822" stroke="#222B3B"/>
+                    <line x1="220" y1="218" x2="220" y2="254" stroke="#222B3B"/>
+                    <text x="36" y="229" fill="#B8C4D4" font-size="10.5" font-weight="600" font-family="'Noto Sans JP', sans-serif">人力での進行管理作業</text>
+                    <text x="36" y="250" fill="#FFFFFF" font-size="14.5" font-weight="700" font-family="'Noto Sans JP', sans-serif">半分以上を削減</text>
+                    <text x="236" y="229" fill="#B8C4D4" font-size="10.5" font-weight="600" font-family="'Noto Sans JP', sans-serif">対応可能な取引社数</text>
+                    <text x="236" y="250" fill="#FF9F7A" font-size="14.5" font-weight="700" font-family="'Noto Sans JP', sans-serif">60社超 → 100社規模へ</text>
+                  </svg>
+                  <figcaption class="bm-case-diagram-caption">構築した仕組みのイメージ図（Discord毎朝納期通知＆TikTok実績自動収集）</figcaption>
+                </figure>
+
+                <figure class="bm-quote-plate">
+                  <p class="bm-quote-label">ご本人の一言</p>
+                  <blockquote class="bm-quote-text">「30〜40社あたりから人力では限界だったが、作業の半分以上がなくなって仕組みとして回りやすくなった。頻繁に連携を取りながら進めてくれるのが一番助かっています。」</blockquote>
+                  <figcaption class="bm-quote-meta">
+                    <span>出典：導入企業インタビュー記録（ご本人申告）</span>
+                    <span class="bm-anon-note">※社名・お名前は公開確認中のため業種表記としています。</span>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+
+          <!-- CASE 05〜08: 2x2 業種別事例台帳 -->
+          <div class="bm-ledger-grid">
+            <!-- CASE 05 -->
+            <article id="case-05" class="bm-ledger-cell">
+              <div class="bm-ledger-top">
+                <div class="bm-ledger-meta-bar">
+                  <span class="bm-case-num">CASE 05</span>
+                  <span class="bm-stamp bm-stamp-anon">公開確認中・業種表記</span>
+                </div>
+                <div>
+                  <p class="bm-case-client">マーケティング支援・スクール運営会社</p>
+                  <p class="bm-case-industry">マーケティング支援・オンラインスクール運営（法人）</p>
+                </div>
+                <h4 class="bm-ledger-headline">会員サイト構築とチーム個別伴走で、メンバー全員が現場でAI実装できる自走体制へ</h4>
+                <div class="bm-metrics-rail">
+                  <div class="bm-metric-box">
+                    <span class="bm-metric-label">社内のAI活用段階</span>
+                    <span class="bm-metric-val"><span class="bm-metric-before">チャット個人利用止まり</span><span class="bm-metric-arrow">→</span><span class="bm-metric-after">チーム全員が現場実装・自走</span></span>
+                  </div>
+                </div>
+                <dl class="bm-case-dl">
+                  <div class="bm-case-dl-row">
+                    <dt>導入前の困りごと</dt>
+                    <dd>LPや台本づくりでチャットとしてAIを使う段階にとどまり、「このままでは周囲に置いていかれる」と危機感を持っていた。開発なら数百万円・顧問なら月30万円のイメージで踏み出しにくかった。</dd>
+                  </div>
+                  <div class="bm-case-dl-row">
+                    <dt class="is-accent">当社が作った実物</dt>
+                    <dd>受講生が教材に沿ってAIに相談できる会員サイト構築・自社環境への引き渡し、セミナー申込データの自動転記、チームメンバーへの個別実装伴走。</dd>
+                  </div>
+                  <div class="bm-case-dl-row">
+                    <dt class="is-impact">どう変わったか</dt>
+                    <dd>
+                      <ul class="bm-outcome-list">
+                        <li>代表本人だけでなくチームメンバーが「知っている」から「現場で実装し、自分で考えて使いこなせる」状態へ自走化</li>
+                        <li>経営者がAI操作に追われず、意思決定・次の投資判断に時間を使える体制へ</li>
+                      </ul>
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+              <figure class="bm-quote-plate">
+                <p class="bm-quote-label">ご本人の一言</p>
+                <blockquote class="bm-quote-text">「僕が使いこなすというより、チームのメンバーが『知っている』ではなく『使える状態』になったのが一番大きい。意図を汲んでどんどん提案し、巻き取ってくれる推進力がすごい。」</blockquote>
+                <figcaption class="bm-quote-meta">
+                  <span>出典：導入企業インタビュー記録（ご本人発言）</span>
+                  <span class="bm-anon-note">※社名・お名前は公開確認中のため業種表記としています。</span>
+                </figcaption>
+              </figure>
+            </article>
+
+            <!-- CASE 06 -->
+            <article id="case-06" class="bm-ledger-cell">
+              <div class="bm-ledger-top">
+                <div class="bm-ledger-meta-bar">
+                  <span class="bm-case-num">CASE 06</span>
+                  <span class="bm-stamp bm-stamp-anon">公開確認中・業種表記</span>
+                </div>
+                <div>
+                  <p class="bm-case-client">Web広告運用事業（個人事業主）</p>
+                  <p class="bm-case-industry">複数案件のWeb広告運用支援（個人事業主）</p>
+                </div>
+                <h4 class="bm-ledger-headline">複数媒体・3か月分の広告レポート更新を約20〜30時間から30分〜1時間へ圧縮</h4>
+                <div class="bm-metrics-rail">
+                  <div class="bm-metric-box">
+                    <span class="bm-metric-label">3か月分の広告レポート更新</span>
+                    <span class="bm-metric-val"><span class="bm-metric-before">約20〜30時間</span><span class="bm-metric-arrow">→</span><span class="bm-metric-after">30分〜1時間</span></span>
+                  </div>
+                </div>
+                <dl class="bm-case-dl">
+                  <div class="bm-case-dl-row">
+                    <dt>導入前の困りごと</dt>
+                    <dd>複数案件の3か月分広告レポート更新や日々の集計・運用作業に膨大な手作業時間がかかり、独力では自動化までたどり着けなかった。</dd>
+                  </div>
+                  <div class="bm-case-dl-row">
+                    <dt class="is-accent">当社が作った実物</dt>
+                    <dd>複数媒体・3か月分の広告レポート自動更新フロー、朝までに集計・下準備が完了する自動化環境。</dd>
+                  </div>
+                  <div class="bm-case-dl-row">
+                    <dt class="is-impact">どう変わったか</dt>
+                    <dd>
+                      <ul class="bm-outcome-list">
+                        <li>初手で約20〜30時間かかっていた3か月分の広告レポート更新が30分〜1時間に短縮</li>
+                        <li>朝起きた時点で集計と下準備が終わっている業務環境を実現</li>
+                      </ul>
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+              <figure class="bm-quote-plate">
+                <p class="bm-quote-label">ご本人の一言</p>
+                <blockquote class="bm-quote-text">「朝起きたらある程度仕事が終わっている状態まで作れました。最初の初手で20〜30時間かかっていた作業が30分〜1時間になり、時間を大きく買えています。」</blockquote>
+                <figcaption class="bm-quote-meta">
+                  <span>出典：導入企業ヒアリング記録（ご本人申告）</span>
+                  <span class="bm-anon-note">※社名・お名前は公開確認中のため業種表記としています。</span>
+                </figcaption>
+              </figure>
+            </article>
+
+            <!-- CASE 07 -->
+            <article id="case-07" class="bm-ledger-cell">
+              <div class="bm-ledger-top">
+                <div class="bm-ledger-meta-bar">
+                  <span class="bm-case-num">CASE 07</span>
+                  <span class="bm-stamp bm-stamp-anon">公開確認中・業種表記</span>
+                </div>
+                <div>
+                  <p class="bm-case-client">Web広告代理店</p>
+                  <p class="bm-case-industry">Web広告運用・クリエイティブ制作代理店（法人）</p>
+                </div>
+                <h4 class="bm-ledger-headline">開発系AIエージェントを広告実務へ組み込み、コピー・制作・情報整理を少人数で運用</h4>
+                <div class="bm-metrics-rail">
+                  <div class="bm-metric-box">
+                    <span class="bm-metric-label">日々の代理店実務</span>
+                    <span class="bm-metric-val"><span class="bm-metric-before">属人的な手作業が蓄積</span><span class="bm-metric-arrow">→</span><span class="bm-metric-after">AIエージェント連携で少人数運用</span></span>
+                  </div>
+                </div>
+                <dl class="bm-case-dl">
+                  <div class="bm-case-dl-row">
+                    <dt>導入前の困りごと</dt>
+                    <dd>広告コピー検討・クリエイティブ制作・情報整理・入稿管理など、日々の代理店業務が属人的に積み上がっていた。</dd>
+                  </div>
+                  <div class="bm-case-dl-row">
+                    <dt class="is-accent">当社が作った実物</dt>
+                    <dd>開発系AIエージェントを日々の広告実務（コピー案・クリエイティブ構成・情報整理・タスク管理・Google分析連携）に組み込んだ社内業務フロー。</dd>
+                  </div>
+                  <div class="bm-case-dl-row">
+                    <dt class="is-impact">どう変わったか</dt>
+                    <dd>
+                      <ul class="bm-outcome-list">
+                        <li>日々の広告コピー検討・クリエイティブ制作・情報整理の自動化範囲が拡大</li>
+                        <li>少人数でも複数案件をスムーズに回せる実務体制へ移行</li>
+                      </ul>
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+              <figure class="bm-quote-plate">
+                <p class="bm-quote-label">ご本人の一言</p>
+                <blockquote class="bm-quote-text">「日々の実務でAIエージェントを使えるようになり、作業の進め方が大きく変わりました。使いこなせることが増えるにつれて、毎日の仕事がスムーズになっています。」</blockquote>
+                <figcaption class="bm-quote-meta">
+                  <span>出典：公式LP掲載実績・導入企業ヒアリング記録（ご本人申告）</span>
+                  <span class="bm-anon-note">※社名・お名前は公開確認中のため業種表記としています。</span>
+                </figcaption>
+              </figure>
+            </article>
+
+            <!-- CASE 08 -->
+            <article id="case-08" class="bm-ledger-cell">
+              <div class="bm-ledger-top">
+                <div class="bm-ledger-meta-bar">
+                  <span class="bm-case-num">CASE 08</span>
+                  <span class="bm-stamp bm-stamp-anon">公開確認中・業種表記</span>
+                </div>
+                <div>
+                  <p class="bm-case-client">ショート動画制作・SNS支援会社</p>
+                  <p class="bm-case-industry">ショート動画制作・SNS支援（法人）</p>
+                </div>
+                <h4 class="bm-ledger-headline">コードベース動画生成の社内化とスマホ遠隔指示で、外出先からも業務が進む体制へ</h4>
+                <div class="bm-metrics-rail">
+                  <div class="bm-metric-box">
+                    <span class="bm-metric-label">動画制作・現場業務の進め方</span>
+                    <span class="bm-metric-val"><span class="bm-metric-before">PC張り付きの手作業中心</span><span class="bm-metric-arrow">→</span><span class="bm-metric-after">動画制作社内完結＆スマホ遠隔指示</span></span>
+                  </div>
+                </div>
+                <dl class="bm-case-dl">
+                  <div class="bm-case-dl-row">
+                    <dt>導入前の困りごと</dt>
+                    <dd>動画制作・編集や現場の検品・資料作成が手作業中心で、PCの前に張り付かないと仕事が進まない状態だった。</dd>
+                  </div>
+                  <div class="bm-case-dl-row">
+                    <dt class="is-accent">当社が作った実物</dt>
+                    <dd>コードベース動画生成によるショート動画制作の社内化フロー、在庫検品アプリ、スマートフォンから遠隔で業務・資料作成を指示できるAI環境。</dd>
+                  </div>
+                  <div class="bm-case-dl-row">
+                    <dt class="is-impact">どう変わったか</dt>
+                    <dd>
+                      <ul class="bm-outcome-list">
+                        <li>ショート動画制作を社内で完結できる制作フローを確立</li>
+                        <li>移動中や外出先でもスマホから遠隔で仕事や資料作成が進む体制へ</li>
+                      </ul>
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+              <figure class="bm-quote-plate">
+                <p class="bm-quote-label">ご本人の一言</p>
+                <blockquote class="bm-quote-text">「ショート動画の制作も社内で回せるようになりました。スマホから作業を指示できるようになって、遠隔で仕事や資料作成が進むのが本当に快適です。」</blockquote>
+                <figcaption class="bm-quote-meta">
+                  <span>出典：導入企業ヒアリング記録（ご本人発言）</span>
+                  <span class="bm-anon-note">※社名・お名前は公開確認中のため業種表記としています。</span>
+                </figcaption>
+              </figure>
+            </article>
+          </div>
+        </div>
+
+        <div class="bm-cases-foot">
+          <p>実際のご支援内容は、各社の業務フロー・既存ツール・優先順位に合わせて初回ヒアリングで設計します。</p>
+          <a class="bm-inline-link" href="#contact">
+            <span>自社の業務で相談してみる</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         区切り④：対象となる企業・現場の3つの壁・お客様の声要点
+         ============================================================ -->
+    <section id="audience" class="bm-section bm-section-light" aria-labelledby="audience-heading">
+      <div class="wrap">
+        <div class="bm-audience-split">
+          <div class="bm-audience-sticky">
+            <p class="bm-eyebrow">03 / TARGET &amp; VOICES — 対象企業・お客様の声</p>
+            <h2 id="audience-heading" class="bm-h2"><span>本業を伸ばしたい</span><span>中小企業の経営者へ。</span></h2>
+            <p class="bm-lead">
+              ツール契約や単発研修だけでは現場の手順は変わりません。ご相談の多くは、中小企業の現場でよく起きる次の3つの壁から始まります。
+            </p>
+          </div>
+
+          <div class="bm-barriers-list">
+            <article class="bm-barrier-row">
+              <div class="bm-barrier-index">
+                <span class="bm-barrier-num">01</span>
+                <span class="bm-barrier-tag">定着の壁</span>
+              </div>
+              <div class="bm-barrier-body">
+                <h3>生成AIを契約・研修しても、個人利用で止まる</h3>
+                <p>一部のメンバーが調べ物や文章作成に使うだけで終わり、会社全体の業務フローや処理時間には変化が出ない。</p>
+              </div>
+            </article>
+
+            <article class="bm-barrier-row">
+              <div class="bm-barrier-index">
+                <span class="bm-barrier-num">02</span>
+                <span class="bm-barrier-tag">体制の壁</span>
+              </div>
+              <div class="bm-barrier-body">
+                <h3>現場のリソースが足りず「学んで終わり」になる</h3>
+                <p>経営者も現場責任者も通常業務で手一杯。助言だけの顧問や研修では、実際に手を動かして仕組みへ落とす担当がいない。</p>
+              </div>
+            </article>
+
+            <article class="bm-barrier-row">
+              <div class="bm-barrier-index">
+                <span class="bm-barrier-num">03</span>
+                <span class="bm-barrier-tag">コストの壁</span>
+              </div>
+              <div class="bm-barrier-body">
+                <h3>外注費や手作業が膨らみ、本業に時間を使えない</h3>
+                <p>リスト作成、集計、資料制作、進行確認に人手と固定費を取られ、商品磨きや顧客対応に十分な時間とお金を回せない。</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- お客様の声ハイライト -->
+        <div class="bm-voices-strip">
+          <div class="bm-voices-strip-head">
+            <h3 class="bm-voices-strip-title">導入企業から寄せられた評価の共通点</h3>
+            <a class="bm-inline-link" href="#cases">
+              <span>全8社の詳細と出典へ戻る</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+          <div class="bm-voices-grid">
+            <figure class="bm-voice-col">
+              <blockquote>「『なんでもできます』ではなく、うちの会社のボトルネックや課題から汲み取って提案してくれる。」</blockquote>
+              <figcaption>株式会社ADDICT ONE 代表取締役 亘理 修司様</figcaption>
+            </figure>
+            <figure class="bm-voice-col">
+              <blockquote>「一般的な顧問とは違って、担当者の方自身も手を動かしていただける。不安がなく進められています。」</blockquote>
+              <figcaption>SUGGEST株式会社 代表取締役 小林 英樹様</figcaption>
+            </figure>
+            <figure class="bm-voice-col">
+              <blockquote>「やり方を型にはめるのではなく、自社のやり方に合うAIと仕組みを提案してくれる安心感があります。」</blockquote>
+              <figcaption>株式会社リアライザ CMO顧問 佐々木 邦暢様</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- 濃炭ステートメント帯 -->
+        <aside class="bm-manifesto" aria-label="AIの右腕のご案内">
+          <div>
+            <p class="bm-manifesto-brand">AIの右腕</p>
+            <p class="bm-manifesto-title">次の事業に、時間とお金を回す。</p>
+            <p class="bm-manifesto-sub">本業を伸ばす経営者の隣で、優先業務の見極めから実装・現場定着まで手を動かして伴走します。</p>
+          </div>
+          <div class="bm-manifesto-actions">
+            <a class="bm-btn-primary" href="#contact">
+              <span>無料相談を申し込む</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a class="bm-btn-outline-dark" href="#process">
+              <span>支援の進め方を見る</span>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         区切り⑤：支援の進め方（4ステップ工程表）
+         ============================================================ -->
+    <section id="process" class="bm-section bm-section-tint" aria-labelledby="process-heading">
+      <div class="wrap">
+        <div class="bm-section-head">
+          <div>
+            <p class="bm-eyebrow">04 / PROCESS — ご相談から定着まで</p>
+            <h2 id="process-heading" class="bm-h2">支援の進め方</h2>
+          </div>
+          <p class="bm-lead">
+            初回30分の無料相談から、社内で使い続けられる状態まで。各段階で、次に進む前に経営者が確かめられることを明確にします。
+          </p>
+        </div>
+
+        <div class="bm-process-table">
+          <div class="bm-process-head" aria-hidden="true">
+            <span>段階</span>
+            <span>進めること</span>
+            <span>経営者が確かめられること</span>
+          </div>
+
+          <ol>
+            <li class="bm-process-step">
+              <div class="bm-process-rail">
+                <span class="bm-process-node">01</span>
+                <span class="bm-process-step-label">STEP 01</span>
+              </div>
+              <div class="bm-process-main">
+                <span class="bm-process-tag">初回30分無料</span>
+                <h3 class="bm-process-title">いまの仕事を話す</h3>
+                <p class="bm-process-desc">普段の業務や資料をもとに、現場の困りごとと変えたい業務の候補を整理します。</p>
+              </div>
+              <div class="bm-process-verify">
+                <p class="bm-process-verify-label">経営者が確かめられること</p>
+                <p class="bm-process-verify-text">どの場面に手作業や外注が集中し、何を変えたいかの全体像。</p>
+              </div>
+            </li>
+
+            <li class="bm-process-step">
+              <div class="bm-process-rail">
+                <span class="bm-process-node">02</span>
+                <span class="bm-process-step-label">STEP 02</span>
+              </div>
+              <div class="bm-process-main">
+                <span class="bm-process-tag">優先順位と判断境界</span>
+                <h3 class="bm-process-title">先に変える仕事を決める</h3>
+                <p class="bm-process-desc">売上・利益につながる業務を絞り込み、AIに任せる工程と人の判断箇所を揃えます。</p>
+              </div>
+              <div class="bm-process-verify">
+                <p class="bm-process-verify-label">経営者が確かめられること</p>
+                <p class="bm-process-verify-text">最初に着手する業務の優先順と、AIに任せる範囲・人が確認する境界。</p>
+              </div>
+            </li>
+
+            <li class="bm-process-step">
+              <div class="bm-process-rail">
+                <span class="bm-process-node">03</span>
+                <span class="bm-process-step-label">STEP 03</span>
+              </div>
+              <div class="bm-process-main">
+                <span class="bm-process-tag">人の確認承認・安全設計つき</span>
+                <h3 class="bm-process-title">いつもの業務で試す</h3>
+                <p class="bm-process-desc">学習オフ設定と確認承認ルールを整えたうえで御社の現場の仕事にAIを組み込み、日々の実務で動かしながら使いやすさを調整します。</p>
+              </div>
+              <div class="bm-process-verify">
+                <p class="bm-process-verify-label">経営者が確かめられること</p>
+                <p class="bm-process-verify-text">実際の仕事でどこまで使え、どこを直せばよいか。</p>
+              </div>
+            </li>
+
+            <li class="bm-process-step">
+              <div class="bm-process-rail">
+                <span class="bm-process-node">04</span>
+                <span class="bm-process-step-label">STEP 04</span>
+              </div>
+              <div class="bm-process-main">
+                <span class="bm-process-tag">手順書・社内自走</span>
+                <h3 class="bm-process-title">自社で使い続けられる形にする</h3>
+                <p class="bm-process-desc">日々の使い方と確認箇所を社内の手順書として整え、現場で回し続けられる形にします。</p>
+              </div>
+              <div class="bm-process-verify">
+                <p class="bm-process-verify-label">経営者が確かめられること</p>
+                <p class="bm-process-verify-text">特定の人に頼らず、社内に残る使い方と確認ルールで自走できる状態。</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         区切り⑥A：提供サービス（AIの右腕 3支援領域）
+         ============================================================ -->
+    <section id="services" class="bm-section bm-section-light" aria-labelledby="services-heading">
+      <div class="wrap">
+        <div class="bm-section-head">
+          <div>
+            <p class="bm-eyebrow">05 / SERVICES — 提供サービス</p>
+            <h2 id="services-heading" class="bm-h2"><span>AIの右腕｜</span><span>3つの支援領域</span></h2>
+          </div>
+          <div class="bm-lead-col">
+            <p class="bm-lead">
+              現場の棚卸しから実務テンプレート構築、複数ツールを横断する自動化、チーム全体の自走定着まで一貫して支援します。
+            </p>
+            <a class="bm-inline-link" href="../service/">
+              <span>サービス一覧・詳細ページを見る</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="bm-services-grid">
+          <article class="bm-service-col">
+            <div class="bm-service-top">
+              <div class="bm-service-meta">
+                <span class="bm-service-tag">主軸支援</span>
+                <span class="bm-service-num">01</span>
+              </div>
+              <h3>AI業務実装支援</h3>
+              <p class="bm-service-summary">普段お使いの資料・手順を棚卸しし、売上や利益に効く業務から実務テンプレート・業務連携・確認ルール・現場定着まで一貫伴走します。</p>
+              <ul class="bm-deliverables">
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>優先業務の整理・設計書</span></li>
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>実務テンプレート・ツール連携</span></li>
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>操作手順書・自走引継ぎ</span></li>
+              </ul>
+            </div>
+            <a class="bm-card-link" href="../service/ai/">
+              <span>詳しく見る</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </article>
+
+          <article class="bm-service-col">
+            <div class="bm-service-top">
+              <div class="bm-service-meta">
+                <span class="bm-service-tag">業務自動化</span>
+                <span class="bm-service-num">02</span>
+              </div>
+              <h3>AIエージェント・業務自動化システム構築</h3>
+              <p class="bm-service-summary">Chatwork・Slack・メール・スプレッドシート・CRM・広告データの定期取得・自動通知・集計・一次仕分けを、人の確認承認つきで安全に実装します。</p>
+              <ul class="bm-deliverables">
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>定期取得・自動通知フロー</span></li>
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>人の確認承認・例外停止設計</span></li>
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>監視・運用保守マニュアル</span></li>
+              </ul>
+            </div>
+            <a class="bm-card-link" href="../service/ai-agent/">
+              <span>詳しく見る</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </article>
+
+          <article class="bm-service-col">
+            <div class="bm-service-top">
+              <div class="bm-service-meta">
+                <span class="bm-service-tag">社内定着</span>
+                <span class="bm-service-num">03</span>
+              </div>
+              <h3>社内定着・実務スキル内製化支援</h3>
+              <p class="bm-service-summary">一般講座で終わらせず、自社の実務データを使ったプロンプト・スキル設計、情報管理ルール整備、チーム向け伴走演習で社内自走を立ち上げます。</p>
+              <ul class="bm-deliverables">
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>部門別・実務準拠スキル集</span></li>
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>判断境界・情報管理ルール</span></li>
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>推進担当者向け自走演習</span></li>
+              </ul>
+            </div>
+            <a class="bm-card-link" href="../service/ai-enablement/">
+              <span>詳しく見る</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         区切り⑥B：標準料金プラン
+         ============================================================ -->
+    <section id="plans" class="bm-section bm-section-tint" aria-labelledby="plans-heading">
+      <div class="wrap">
+        <div class="bm-section-head">
+          <div>
+            <p class="bm-eyebrow">06 / PRICING — 料金と支援プラン</p>
+            <h2 id="plans-heading" class="bm-h2">標準料金プラン</h2>
+          </div>
+          <p class="bm-lead">
+            現場をどこまで一緒に進めるかに合わせて選べる月払い2プランと、初期費用免除の6か月一括・年間プランをご用意しています。
+          </p>
+        </div>
+
+        <div class="bm-plans-group">
+          <div class="bm-plans-group-head">
+            <h3 class="bm-plans-group-title">月払いプラン</h3>
+            <p class="bm-plans-group-note">GMOサインで契約を締結した後、Stripeでお支払いいただきます。</p>
+          </div>
+
+          <div class="bm-monthly-grid">
+            <!-- スタンダードプラン -->
+            <article class="bm-plan-plate">
+              <div class="bm-plan-head">
+                <span class="bm-plan-term">基本6か月・定例 月2回以上</span>
+                <h4 class="bm-plan-name">スタンダードプラン</h4>
+                <p class="bm-plan-fit">優先度の高い業務からAIの型をつくりたい企業向け</p>
+              </div>
+              <div class="bm-plan-body">
+                <div class="bm-price-block">
+                  <p class="bm-price-caption">月額（開始月から）</p>
+                  <p class="bm-price-main">
+                    <span class="bm-price-prefix">月</span>
+                    <span class="bm-price-num">165,000</span>
+                    <span class="bm-price-unit">円</span>
+                    <span class="bm-price-tax">（税込）</span>
+                  </p>
+                  <p class="bm-price-sub num">月 150,000円（税抜）</p>
+                  <div class="bm-setup-row">
+                    <span class="bm-setup-key">初期費用</span>
+                    <span class="bm-setup-val">330,000円（税込）</span>
+                  </div>
+                </div>
+
+                <div class="bm-initial-box">
+                  <p class="bm-initial-title">申込み時のお支払い（署名日で2通り）</p>
+                  <div class="bm-initial-cases">
+                    <div class="bm-initial-case">
+                      <div class="bm-initial-case-head">
+                        <span class="bm-initial-date">署名日が1日〜15日（当月1日開始）</span>
+                        <span class="bm-initial-amount">495,000<span>円（税込）</span></span>
+                      </div>
+                      <p class="bm-initial-detail">初期費用 330,000円＋初月 165,000円</p>
+                    </div>
+                    <div class="bm-initial-case">
+                      <div class="bm-initial-case-head">
+                        <span class="bm-initial-date">署名日が16日〜月末（翌月1日開始）</span>
+                        <span class="bm-initial-amount">330,000<span>円（税込）</span></span>
+                      </div>
+                      <p class="bm-initial-detail">初期費用のみ。月額は翌月（開始月）から</p>
+                    </div>
+                  </div>
+                </div>
+
+                <p class="bm-plan-support">業務を整理し、AIを活用して1個以上の業務を型化します。</p>
+              </div>
+            </article>
+
+            <!-- プロプラン -->
+            <article class="bm-plan-plate bm-plan-plate-pro">
+              <div class="bm-plan-head">
+                <span class="bm-plan-term">基本6か月・定例 毎週</span>
+                <h4 class="bm-plan-name">プロプラン</h4>
+                <p class="bm-plan-fit">設計からワークフロー実装・現場定着まで密に進めたい企業向け</p>
+              </div>
+              <div class="bm-plan-body">
+                <div class="bm-price-block">
+                  <p class="bm-price-caption">月額（開始月から）</p>
+                  <p class="bm-price-main">
+                    <span class="bm-price-prefix">月</span>
+                    <span class="bm-price-num">330,000</span>
+                    <span class="bm-price-unit">円</span>
+                    <span class="bm-price-tax">（税込）</span>
+                  </p>
+                  <p class="bm-price-sub num">月 300,000円（税抜）</p>
+                  <div class="bm-setup-row">
+                    <span class="bm-setup-key">初期費用</span>
+                    <span class="bm-setup-val">330,000円（税込）</span>
+                  </div>
+                </div>
+
+                <div class="bm-initial-box">
+                  <p class="bm-initial-title">申込み時のお支払い（署名日で2通り）</p>
+                  <div class="bm-initial-cases">
+                    <div class="bm-initial-case">
+                      <div class="bm-initial-case-head">
+                        <span class="bm-initial-date">署名日が1日〜15日（当月1日開始）</span>
+                        <span class="bm-initial-amount">660,000<span>円（税込）</span></span>
+                      </div>
+                      <p class="bm-initial-detail">初期費用 330,000円＋初月 330,000円</p>
+                    </div>
+                    <div class="bm-initial-case">
+                      <div class="bm-initial-case-head">
+                        <span class="bm-initial-date">署名日が16日〜月末（翌月1日開始）</span>
+                        <span class="bm-initial-amount">330,000<span>円（税込）</span></span>
+                      </div>
+                      <p class="bm-initial-detail">初期費用のみ。月額は翌月（開始月）から</p>
+                    </div>
+                  </div>
+                </div>
+
+                <p class="bm-plan-support">業務へのAI活用を設計し、ワークフローの実装と現場への定着を支援します。</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="bm-rules-table">
+            <h4 class="bm-rules-title">月払いの共通条件</h4>
+            <dl class="bm-rules-dl">
+              <div class="bm-rules-row">
+                <dt>ご契約とお支払い</dt>
+                <dd>GMOサインで契約を締結した後、Stripeでお支払いいただきます。銀行振込をご希望の場合は、当社が案内する期日までにお振込みください（月額は各月、当社が案内する期日まで）。</dd>
+              </div>
+              <div class="bm-rules-row">
+                <dt>カード課金のタイミング</dt>
+                <dd>毎月1日に、最初の決済で登録したカードへ課金されます（日割りなし）。</dd>
+              </div>
+              <div class="bm-rules-row">
+                <dt>契約開始日と支援開始</dt>
+                <dd>署名日が1日〜15日の場合は当月1日、16日〜月末の場合は翌月1日が契約開始日となり、月額は開始月から発生します。実際の支援は、契約締結と入金・決済の確認後に開始します。</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="bm-plans-group">
+          <div class="bm-plans-group-head">
+            <h3 class="bm-plans-group-title">一括払い・年間プラン</h3>
+            <p class="bm-plans-group-note">一括払い・年間プランはいずれも銀行振込でのお支払いとなります。</p>
+          </div>
+
+          <div class="bm-alt-ledger">
+            <article class="bm-alt-col">
+              <span class="bm-alt-badge bm-alt-badge-accent">初期費用 330,000円免除</span>
+              <h4 class="bm-alt-title">6か月一括</h4>
+              <div class="bm-alt-prices">
+                <div class="bm-alt-price-row">
+                  <span class="bm-alt-key">スタンダード</span>
+                  <span class="bm-alt-val">990,000<span>円（税込）</span></span>
+                </div>
+                <div class="bm-alt-price-row">
+                  <span class="bm-alt-key">プロ</span>
+                  <span class="bm-alt-val">1,980,000<span>円（税込）</span></span>
+                </div>
+              </div>
+              <p class="bm-alt-cond">基本6か月・初期費用 330,000円免除・銀行振込</p>
+              <p class="bm-alt-desc">スタンダード／プロの6か月分をまとめて銀行振込でお支払いいただくプランです。</p>
+            </article>
+
+            <article class="bm-alt-col">
+              <span class="bm-alt-badge">年間契約・初期費用0円</span>
+              <h4 class="bm-alt-title">ライトプラン</h4>
+              <div class="bm-alt-prices">
+                <div class="bm-alt-price-row">
+                  <span class="bm-alt-key">年一括</span>
+                  <span class="bm-alt-val">660,000<span>円（税込）</span></span>
+                </div>
+              </div>
+              <p class="bm-alt-cond">初期費用0円・月1回30分・銀行振込</p>
+              <p class="bm-alt-desc">社内に実装担当者がいる企業向け。打合せと相談を通じてAI導入・業務改善の進め方を助言します（実装作業はお客様側で実施）。</p>
+            </article>
+
+            <article class="bm-alt-col">
+              <span class="bm-alt-badge">初期支援後の継続向け</span>
+              <h4 class="bm-alt-title">年間AI相談</h4>
+              <div class="bm-alt-prices">
+                <div class="bm-alt-price-row">
+                  <span class="bm-alt-key">ご対象</span>
+                  <span class="bm-alt-cond">初期支援後の継続相談（ご担当者5名まで）</span>
+                </div>
+              </div>
+              <p class="bm-alt-cond">年一括・銀行振込</p>
+              <p class="bm-alt-desc">初期支援を終えたあと、現場での活用を続けながら相談できる継続プランです。</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         区切り⑦：その他の事業（WorkAsHobbyの他事業）
+         ============================================================ -->
+    <section id="other-businesses" class="bm-section bm-section-light" aria-labelledby="other-biz-heading">
+      <div class="wrap">
+        <div class="bm-section-head">
+          <div>
+            <p class="bm-eyebrow">07 / OTHER BUSINESSES — その他の事業</p>
+            <h2 id="other-biz-heading" class="bm-h2">WorkAsHobbyの他事業</h2>
+          </div>
+          <p class="bm-lead">
+            主軸のAI活用支援（01 / 04）に加え、事業と人の次の一歩を支える3つの領域も展開しています。
+          </p>
+        </div>
+
+        <div class="bm-other-list">
+          <article class="bm-other-row">
+            <span class="bm-other-num">02 / 04</span>
+            <span class="bm-other-target">企業向け</span>
+            <h3 class="bm-other-title">営業組織づくり・研修</h3>
+            <p class="bm-other-desc">商談の進め方、営業管理、育成の運用を整理。手順書や研修を通じて、担当者の経験をチームで使える仕組みにします。</p>
+          </article>
+
+          <article class="bm-other-row">
+            <span class="bm-other-num">03 / 04</span>
+            <span class="bm-other-target">企業向け</span>
+            <h3 class="bm-other-title">副業人材マッチング・BPO</h3>
+            <p class="bm-other-desc">必要な人材像と任せたい業務を整理し、実務経験のある副業人材へつなぐ。人材マッチングと業務の支援で、チームの実行力を補います。</p>
+          </article>
+
+          <article class="bm-other-row">
+            <span class="bm-other-num">04 / 04</span>
+            <span class="bm-other-target">個人向け</span>
+            <h3 class="bm-other-title">副業支援プログラム</h3>
+            <p class="bm-other-desc">実務経験を会社の外で活かすための3か月プログラム。強みの整理、副業の設計、受注を目指した提案・面談を実践しながら学びます。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         区切り⑧：よくある質問（全6問）
+         ============================================================ -->
+    <section id="faq" class="bm-section bm-section-tint" aria-labelledby="faq-heading">
+      <div class="wrap">
+        <div class="bm-faq-layout">
+          <div class="bm-faq-side">
+            <p class="bm-eyebrow">08 / FAQ — ご契約前の確認</p>
+            <h2 id="faq-heading" class="bm-h2">よくある質問</h2>
+            <p class="bm-lead">
+              ご相談・体制・セキュリティ・ご契約条件について、検討時によくいただくご質問をまとめました。
+            </p>
+          </div>
+
+          <div class="bm-faq-list">
+            <article class="bm-faq-entry">
+              <div class="bm-faq-q-row">
+                <span class="bm-faq-q-mark" aria-hidden="true">Q</span>
+                <h3 class="bm-faq-q">何をAI化するか決まっていなくても、相談できますか？</h3>
+              </div>
+              <p class="bm-faq-a">いまの業務を伺い、どの仕事から変えるかを整理します。社内に実装担当者がいない場合も、スタンダード・プロで業務への導入を支援します。</p>
+            </article>
+
+            <article class="bm-faq-entry">
+              <div class="bm-faq-q-row">
+                <span class="bm-faq-q-mark" aria-hidden="true">Q</span>
+                <h3 class="bm-faq-q">社内にAIの詳しい担当者や専任エンジニアがいなくても依頼できますか？</h3>
+              </div>
+              <p class="bm-faq-a">はい、専門知識は不要です。現在お使いの資料や日々の業務の流れをお聞かせいただくところから、優先業務の選定とAI・人の役割分担を一緒に整理し、当社側も手を動かして実装まで伴走します。</p>
+            </article>
+
+            <article class="bm-faq-entry">
+              <div class="bm-faq-q-row">
+                <span class="bm-faq-q-mark" aria-hidden="true">Q</span>
+                <h3 class="bm-faq-q">社内の実データや顧客情報がAIに学習されたり誤送信されたりしませんか？</h3>
+              </div>
+              <p class="bm-faq-a">着手前に法人向けプランやAPIのデータポリシー・学習オフ設定を確認・適用したうえで、参照フォルダとアカウント権限の分離、マスキング基準、社外送信・金額確定前の人による確認承認ステップを標準設計します。</p>
+            </article>
+
+            <article class="bm-faq-entry">
+              <div class="bm-faq-q-row">
+                <span class="bm-faq-q-mark" aria-hidden="true">Q</span>
+                <h3 class="bm-faq-q">定例の頻度はどのくらいですか？ 支援後も相談できますか？</h3>
+              </div>
+              <p class="bm-faq-a">定例はスタンダードが月2回以上、プロが毎週、ライトが月1回30分です。初期支援後は、年間AI相談で継続してご相談いただけます。</p>
+            </article>
+
+            <article class="bm-faq-entry">
+              <div class="bm-faq-q-row">
+                <span class="bm-faq-q-mark" aria-hidden="true">Q</span>
+                <h3 class="bm-faq-q">月払いの契約開始日と、申込み時の支払いはどう決まりますか？</h3>
+              </div>
+              <p class="bm-faq-a">スタンダード・プロの月払いでは、署名日が1〜15日なら当月1日が契約開始日で初期費用と初月分、16日〜月末なら翌月1日が契約開始日で初期費用のみを申込み時にお支払いいただきます。実際の支援は、契約の締結と入金・決済を確認してから始めます。</p>
+            </article>
+
+            <article class="bm-faq-entry">
+              <div class="bm-faq-q-row">
+                <span class="bm-faq-q-mark" aria-hidden="true">Q</span>
+                <h3 class="bm-faq-q">月払いと6か月一括では、支払方法や初期費用がどう違いますか？</h3>
+              </div>
+              <p class="bm-faq-a">スタンダード・プロの月払いは初期費用がかかり、GMOサインで契約を締結した後にStripeでお支払いいただきます（銀行振込をご希望の場合はご案内の期日まで）。6か月一括は初期費用が免除され、お支払いは銀行振込です。</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         区切り⑨：実務コラム（実在3記事導線）
+         ============================================================ -->
+    <section id="column" class="bm-section bm-section-light" aria-labelledby="column-heading">
+      <div class="wrap">
+        <div class="bm-section-head">
+          <div>
+            <p class="bm-eyebrow">09 / COLUMN — 実務コラム</p>
+            <h2 id="column-heading" class="bm-h2">AI導入・定着の実務コラム</h2>
+          </div>
+          <div class="bm-lead-col">
+            <p class="bm-lead">
+              導入設計や判断境界の決め方、費用相場の見方など、検討に役立つ実務知見を発信しています。
+            </p>
+            <a class="bm-inline-link" href="../column/">
+              <span>コラム一覧を見る</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="bm-column-grid">
+          <a class="bm-column-card" href="../column/ai-implementation-failure-patterns/">
+            <div class="bm-column-top">
+              <div class="bm-column-meta">
+                <span class="bm-column-cat">AI業務実装</span>
+                <time class="bm-column-date" datetime="2026-12-18">2026-12-18</time>
+              </div>
+              <h3 class="bm-column-title">法人AI導入が「個人利用止まり」で終わる3つの原因と、業務定着の設計手順</h3>
+              <p class="bm-column-lead">法人向け生成AIの契約や単発研修を実施したものの、一部社員がたまに使うだけで現場の手作業が変わらないという相談が増えています。本記事では、定着を阻む3つの原因と、実務で回り続ける仕組みへ変える設計手順を整理します。</p>
+            </div>
+            <span class="bm-column-read">
+              <span>記事を読む</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </span>
+          </a>
+
+          <a class="bm-column-card" href="../column/ai-implementation-fee-and-selection-guide/">
+            <div class="bm-column-top">
+              <div class="bm-column-meta">
+                <span class="bm-column-cat">支援会社選び・費用</span>
+                <time class="bm-column-date" datetime="2026-12-17">2026-12-17</time>
+              </div>
+              <h3 class="bm-column-title">法人向けAI活用支援・業務コンサルの選び方と費用相場：契約前に確認すべき5基準</h3>
+              <p class="bm-column-lead">AI活用の外部支援には助成金AI研修型・助言中心の顧問型・AI受託開発型・大手AX/ツール型・実装つき伴走型の違いがあり、費用体系も大きく異なります。中堅・中小企業が自社に合う支援先を選ぶための比較軸と契約前チェック項目を整理します。</p>
+            </div>
+            <span class="bm-column-read">
+              <span>記事を読む</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </span>
+          </a>
+
+          <a class="bm-column-card" href="../column/ai-agent-workflow-design-guide/">
+            <div class="bm-column-top">
+              <div class="bm-column-meta">
+                <span class="bm-column-cat">AIエージェント設計</span>
+                <time class="bm-column-date" datetime="2026-12-16">2026-12-16</time>
+              </div>
+              <h3 class="bm-column-title">AIエージェントを実務で定着させる設計手順：「人とAIの判断境界」の決め方</h3>
+              <p class="bm-column-lead">チャットやメール、スプレッドシート、広告管理画面を横断して動くAIエージェントは業務負荷を大きく減らせます。一方で、全自動を急ぐと誤通知や判断ミスへの不安から現場で使われなくなります。本記事では、実務で安全に定着する判断境界の設計手順を解説します。</p>
+            </div>
+            <span class="bm-column-read">
+              <span>記事を読む</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         区切り⑩：会社紹介（株式会社WorkAsHobbyについて）
+         ============================================================ -->
+    <section id="company" class="bm-section bm-section-tint" aria-labelledby="company-heading">
+      <div class="wrap">
+        <div class="bm-section-head">
+          <div>
+            <p class="bm-eyebrow">10 / ABOUT US — 会社紹介</p>
+            <h2 id="company-heading" class="bm-h2"><span>株式会社WorkAsHobby</span><span>について</span></h2>
+          </div>
+          <div class="bm-lead-col">
+            <p class="bm-lead">
+              東京都品川区西五反田を拠点に2023年創業。AI活用支援を主軸に、中堅・中小企業の業務設計から実装、現場への定着まで一貫して伴走しています。
+            </p>
+            <a class="bm-inline-link" href="../company/">
+              <span>会社概要・代表プロフィール詳細を見る</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="bm-company-top">
+          <!-- 大切にしている3つの姿勢 -->
+          <div class="bm-values-panel">
+            <h3 class="bm-company-subhead">大切にしている3つの姿勢</h3>
+            <div class="bm-values-list">
+              <article class="bm-value-row">
+                <span class="bm-value-num">01</span>
+                <div class="bm-value-body">
+                  <h4>実装まで、やりきる。</h4>
+                  <p>考えたことを現場で毎日使えるAIの仕組みへ落とす。戦略と実務をつなぎ、担当者が自走して業務を終えられるところまで向き合います。</p>
+                </div>
+              </article>
+              <article class="bm-value-row">
+                <span class="bm-value-num">02</span>
+                <div class="bm-value-body">
+                  <h4>速く、誠実に。</h4>
+                  <p>小さく試し、実務の反応から学んで改善する。できないことや事前に揃える前提も率直に共有し、チームと一緒に前へ進みます。</p>
+                </div>
+              </article>
+              <article class="bm-value-row">
+                <span class="bm-value-num">03</span>
+                <div class="bm-value-body">
+                  <h4>成果に、向き合う。</h4>
+                  <p>ツール導入や資料作成そのものを目的にしない。売上・コスト・時間にどんな変化が残るかを起点にAI実装を組み立てます。</p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- 代表紹介 -->
+          <div class="bm-rep-panel">
+            <div class="bm-rep-top">
+              <h3 class="bm-company-subhead">代表紹介</h3>
+              <div class="bm-rep-profile">
+                <img
+                  src="../images/wah/representative-portrait.png"
+                  alt="代表取締役 小泉 頌二郎"
+                  width="356"
+                  height="356"
+                  decoding="async"
+                  class="bm-rep-photo"
+                >
+                <div>
+                  <p class="bm-rep-org">株式会社WorkAsHobby</p>
+                  <p class="bm-rep-name">代表取締役 小泉 頌二郎</p>
+                  <p class="bm-rep-en">Shojiro Koizumi</p>
+                  <span class="bm-rep-founded">2023年創業</span>
+                </div>
+              </div>
+              <p class="bm-rep-bio">
+                大手企業からスタートアップまでパートナー営業・新規事業開発・事業オペレーションに従事し、2023年にWorkAsHobbyを創業。普段お使いの業務ツールと元資料を起点に、社外送信や契約の最終判断は必ず人が確認する安全設計を徹底し、担当者が自走できる仕組みまで伴走しています。
+              </p>
+            </div>
+            <div>
+              <a class="bm-inline-link" href="../company/">
+                <span>代表経歴・会社詳細を見る</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 企業情報テーブル -->
+        <div class="bm-company-ledger">
+          <h3 class="bm-company-subhead">企業情報</h3>
+          <dl class="bm-company-dl">
+            <div class="bm-company-dl-row">
+              <dt>会社名</dt>
+              <dd>株式会社WorkAsHobby（WorkAsHobby）</dd>
+            </div>
+            <div class="bm-company-dl-row">
+              <dt>代表者</dt>
+              <dd>代表取締役 小泉 頌二郎</dd>
+            </div>
+            <div class="bm-company-dl-row">
+              <dt>創業</dt>
+              <dd>2023年創業</dd>
+            </div>
+            <div class="bm-company-dl-row">
+              <dt>所在地</dt>
+              <dd>〒141-0031 東京都品川区西五反田八丁目1番13号 5階</dd>
+            </div>
+            <div class="bm-company-dl-row">
+              <dt>事業内容</dt>
+              <dd>AI活用支援（主事業：AI業務実装支援・AIエージェント構築・社内定着支援）／営業組織構築・研修／副業人材マッチング・BPO／副業支援プログラム</dd>
+            </div>
+            <div class="bm-company-dl-row">
+              <dt>対応エリア</dt>
+              <dd>東京都内・首都圏の対面相談および全国オンライン対応</dd>
+            </div>
+            <div class="bm-company-dl-row">
+              <dt>窓口・ご案内</dt>
+              <dd class="bm-company-links-row">
+                <a class="bm-inline-link" href="../contact/"><span>無料相談フォーム</span></a>
+                <a class="bm-inline-link" href="../download/"><span>サービス紹介資料</span></a>
+                <a class="bm-inline-link" href="../company/"><span>会社概要ページ</span></a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         区切り⑪A：相談・申込み導線＋申込みの流れ
+         ============================================================ -->
+    <section id="contact" class="bm-contact-section" aria-labelledby="contact-heading">
+      <div class="wrap">
+        <div class="bm-contact-top">
+          <div>
+            <p class="bm-contact-cue">「これ、AIでできない？」</p>
+            <h2 id="contact-heading" class="bm-contact-h2">その仕事から、本業を伸ばす。</h2>
+            <p class="bm-contact-lead">
+              変えたい仕事をお聞かせください。売上や利益につながる業務から、どこにAIを組み込むかを整理します。
+            </p>
+            <ul class="bm-reassurance-list">
+              <li>初回30分無料</li>
+              <li>1営業日以内にご返信</li>
+              <li>しつこい営業なし</li>
+            </ul>
+          </div>
+
+          <div class="bm-contact-box">
+            <a class="bm-btn-primary" href="https://workashobby.com/contact?service=ai">
+              <span>AI活用について相談する</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a class="bm-btn-outline-dark" href="../download/">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              <span>サービス紹介資料を見る</span>
+            </a>
+            <p class="bm-contact-note">
+              相談ボタンから公式のお問い合わせページ（workashobby.com）が開きます。サイト内の窓口からもご相談いただけます。
+            </p>
+            <a class="bm-contact-form-link" href="../contact/">
+              <span>サイト内の無料相談フォームを使う</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <section id="application-flow" class="bm-flow-block" aria-labelledby="application-flow-heading">
+          <div class="bm-flow-head">
+            <div>
+              <p class="bm-flow-eyebrow">11 / APPLICATION FLOW — ご相談から開始まで</p>
+              <h3 id="application-flow-heading" class="bm-flow-h3">申込みの流れ</h3>
+            </div>
+          </div>
+
+          <ol class="bm-flow-steps">
+            <li class="bm-flow-step">
+              <span class="bm-flow-num">STEP 01</span>
+              <h4>ご相談</h4>
+              <p>公式のお問い合わせページから、いま変えたい業務や課題をお知らせください。</p>
+            </li>
+            <li class="bm-flow-step">
+              <span class="bm-flow-num">STEP 02</span>
+              <h4>対象業務とプランの整理</h4>
+              <p>お話を伺いながら、優先して取り組む業務と自社に合うプランを整理します。</p>
+            </li>
+            <li class="bm-flow-step">
+              <span class="bm-flow-num">STEP 03</span>
+              <h4>ご契約（GMOサイン）・お支払い</h4>
+              <p>内容にご納得いただいたうえで、GMOサインで契約を締結し、お支払い後に支援を開始します。</p>
+            </li>
+          </ol>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       区切り⑪B：充実フッター
+       ============================================================ -->
+  <footer class="bm-footer">
+    <div class="wrap bm-footer-main">
+      <div class="bm-footer-grid">
+        <div class="bm-footer-brand-col">
+          <p class="bm-footer-brand-name">
+            WorkAsHobby
+            <span class="bm-footer-brand-tag">AIの右腕</span>
+          </p>
+          <p class="bm-footer-tagline">法人向けAI業務実装・AIエージェント導入支援</p>
+          <h2 class="bm-footer-about-h">株式会社WorkAsHobbyについて</h2>
+          <p class="bm-footer-about-body">
+            株式会社WorkAsHobby（東京都品川区西五反田八丁目1番13号 5階・2023年創業・代表取締役 小泉頌二郎）は、中堅・中小企業向けに「AIの右腕」をはじめとするAI活用支援（AI業務実装支援・AIエージェント構築・社内定着支援）を主軸に、営業組織構築・研修、副業人材マッチング・BPO、副業支援プログラムを提供しています。売上と利益に効く業務を選び、学習オフ・権限分離・人の確認承認設計を徹底したうえで現場定着まで伴走します。スタンダードプラン（月額165,000円・初期費用330,000円／6か月一括990,000円・初期費用免除）、プロプラン（月額330,000円・初期費用330,000円／6か月一括1,980,000円・初期費用免除）、ライトプラン（年一括660,000円・初期費用0円）を提供し、月払いはGMOサイン契約後のStripe決済（または銀行振込）、一括払いは銀行振込に対応しています（金額はいずれも税込）。
+          </p>
+          <p class="bm-footer-address">〒141-0031 東京都品川区西五反田八丁目1番13号 5階</p>
+        </div>
+
+        <nav class="bm-footer-nav" aria-label="フッターサイトマップ">
+          <div class="bm-footer-col">
+            <h3>サービス</h3>
+            <ul>
+              <li><a href="../service/">サービス一覧・標準料金</a></li>
+              <li><a href="../service/ai/">AI業務実装支援</a></li>
+              <li><a href="../service/ai-agent/">AIエージェント・業務自動化システム構築</a></li>
+              <li><a href="../service/ai-enablement/">社内定着・実務スキル内製化支援</a></li>
+              <li><a href="#plans">AIの右腕 料金プラン</a></li>
+            </ul>
+          </div>
+
+          <div class="bm-footer-col">
+            <h3>特徴・事例・コラム</h3>
+            <ul>
+              <li><a href="#strengths">支援の3本柱・安全設計</a></li>
+              <li><a href="#cases">導入事例（全8社）</a></li>
+              <li><a href="../reason/">選ばれる理由・市場比較</a></li>
+              <li><a href="../case/">支援モデル・対応業務例</a></li>
+              <li><a href="../column/">実務コラム一覧</a></li>
+            </ul>
+          </div>
+
+          <div class="bm-footer-col">
+            <h3>企業情報・窓口</h3>
+            <ul>
+              <li><a href="../company/">会社概要・代表プロフィール</a></li>
+              <li><a href="../download/">サービス紹介資料</a></li>
+              <li><a href="../contact/">無料相談・お問い合わせ</a></li>
+              <li><a href="../privacy/">プライバシーポリシー</a></li>
+              <li><a href="../legal/">特定商取引法に基づく表記</a></li>
+              <li><a href="../legal/terms/">利用規約</a></li>
+              <li><a href="https://workashobby.com/legal">公式 特定商取引法に基づく表記</a></li>
+              <li><a href="https://workashobby.com/privacy">公式 プライバシーポリシー</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="bm-footer-bottom">
+        <p>© 2026 株式会社WorkAsHobby. All rights reserved.</p>
+        <div class="bm-footer-bottom-links">
+          <a href="../contact/sales/">営業・協業・取材のご連絡（専用フォーム）</a>
+          <a href="#top">ページの先頭へ</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById("bm-menu-btn");
+      var drawer = document.getElementById("bm-mobile-drawer");
+      if (!btn || !drawer) return;
+
+      function setOpen(open) {
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+        btn.setAttribute("aria-label", open ? "メニューを閉じる" : "メニューを開く");
+        if (open) {
+          drawer.removeAttribute("hidden");
+          drawer.classList.add("is-open");
+        } else {
+          drawer.setAttribute("hidden", "");
+          drawer.classList.remove("is-open");
+        }
+      }
+
+      btn.addEventListener("click", function () {
+        var expanded = btn.getAttribute("aria-expanded") === "true";
+        setOpen(!expanded);
+      });
+
+      var links = drawer.querySelectorAll("a");
+      for (var i = 0; i < links.length; i += 1) {
+        links[i].addEventListener("click", function () {
+          setOpen(false);
+        });
+      }
+
+      document.addEventListener("keydown", function (ev) {
+        if (ev.key === "Escape" && btn.getAttribute("aria-expanded") === "true") {
+          setOpen(false);
+          btn.focus();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
