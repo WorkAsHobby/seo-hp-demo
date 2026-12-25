@@ -704,7 +704,7 @@ export function CaseSystemDiagram({
           STEP 01 · AUTO
         </text>
         <text x="32" y="92" fill="#FFFFFF" fontSize="12.5" fontWeight="700" fontFamily="var(--font-ja)">
-          営業リスト収集・約5万社管理
+          営業リスト収集・管理
         </text>
 
         {/* Arrow 1->2 */}
@@ -800,10 +800,10 @@ export function CaseSystemDiagram({
         aria-labelledby="diag-store-title diag-store-desc"
       >
         <title id="diag-store-title">
-          複数店舗の経営管理ダッシュボードと体験通知Botのイメージ図
+          店舗の売上・稼働率 経営管理ダッシュボードと集計業務AI見直しのイメージ図
         </title>
         <desc id="diag-store-desc">
-          店舗別の売上・稼働率・費用・体験来店と入会状況を一元集計する抽象ダッシュボード画面と新規体験通知Botの構成図。
+          店舗の売上・稼働率データを経営管理ダッシュボードへ自動集約し、毎日1日5〜10分で確認できる運用と、数時間かかっていた集計業務のAI見直しを示す構成図。
         </desc>
         <rect x="0" y="0" width="460" height="284" rx="14" fill="#14161A" />
         <rect x="1" y="1" width="458" height="282" rx="13" fill="none" stroke="rgba(255,255,255,0.12)" />
@@ -813,29 +813,35 @@ export function CaseSystemDiagram({
         <circle cx="32" cy="18" r="4" fill="#525866" />
         <circle cx="46" cy="18" r="4" fill="#525866" />
         <text x="64" y="22" fill="rgba(255,255,255,0.82)" fontSize="11" fontWeight="700" fontFamily="var(--font-ja)">
-          構築した仕組み｜店舗別 経営管理ダッシュボード（イメージ）
+          構築した仕組み｜店舗 経営管理ダッシュボード（イメージ）
         </text>
 
-        {/* 3 KPI tiles */}
-        <rect x="20" y="50" width="132" height="56" rx="9" fill="#1D222B" stroke="rgba(255,255,255,0.1)" />
-        <text x="32" y="70" fill="rgba(255,255,255,0.62)" fontSize="10" fontWeight="600" fontFamily="var(--font-ja)">店舗別 売上集計</text>
-        <rect x="32" y="81" width="96" height="8" rx="4" fill="rgba(51,182,222,0.22)" />
-        <rect x="32" y="81" width="76" height="8" rx="4" fill="#33B6DE" />
+        {/* 3 pipeline tiles */}
+        <rect x="20" y="50" width="126" height="62" rx="9" fill="#1D222B" stroke="rgba(51,182,222,0.45)" />
+        <text x="32" y="69" fill="#33B6DE" fontSize="9.5" fontWeight="700" fontFamily="var(--font-num)">01 · DATA</text>
+        <text x="32" y="88" fill="#FFFFFF" fontSize="11.5" fontWeight="700" fontFamily="var(--font-ja)">店舗の売上・稼働率</text>
+        <text x="32" y="103" fill="rgba(255,255,255,0.64)" fontSize="9.8" fontFamily="var(--font-ja)">日々の店舗データを連携</text>
 
-        <rect x="164" y="50" width="132" height="56" rx="9" fill="#1D222B" stroke="rgba(255,255,255,0.1)" />
-        <text x="176" y="70" fill="rgba(255,255,255,0.62)" fontSize="10" fontWeight="600" fontFamily="var(--font-ja)">稼働率・費用推移</text>
-        <rect x="176" y="81" width="96" height="8" rx="4" fill="rgba(51,182,222,0.22)" />
-        <rect x="176" y="81" width="68" height="8" rx="4" fill="#2185A8" />
+        <path d="M 148 81 H 163" stroke="#33B6DE" strokeWidth="1.8" />
+        <path d="M 159 76 L 165 81 L 159 86" fill="none" stroke="#33B6DE" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
 
-        <rect x="308" y="50" width="132" height="56" rx="9" fill="#1D222B" stroke="rgba(201,77,40,0.45)" />
-        <text x="320" y="70" fill="#FF9F7A" fontSize="10" fontWeight="700" fontFamily="var(--font-ja)">体験来店 / 入会状況</text>
-        <rect x="320" y="81" width="96" height="8" rx="4" fill="rgba(201,77,40,0.22)" />
-        <rect x="320" y="81" width="80" height="8" rx="4" fill="#C94D28" />
+        <rect x="167" y="50" width="126" height="62" rx="9" fill="#1D222B" stroke="rgba(51,182,222,0.45)" />
+        <text x="179" y="69" fill="#33B6DE" fontSize="9.5" fontWeight="700" fontFamily="var(--font-num)">02 · DASHBOARD</text>
+        <text x="179" y="88" fill="#FFFFFF" fontSize="11.5" fontWeight="700" fontFamily="var(--font-ja)">経営管理へ自動集約</text>
+        <text x="179" y="103" fill="rgba(255,255,255,0.64)" fontSize="9.8" fontFamily="var(--font-ja)">一目で数字を確認</text>
+
+        <path d="M 295 81 H 310" stroke="#C94D28" strokeWidth="1.8" />
+        <path d="M 306 76 L 312 81 L 306 86" fill="none" stroke="#C94D28" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+
+        <rect x="314" y="50" width="126" height="62" rx="9" fill="#261B17" stroke="rgba(201,77,40,0.6)" />
+        <text x="326" y="69" fill="#FF9F7A" fontSize="9.5" fontWeight="700" fontFamily="var(--font-num)">03 · DAILY CHECK</text>
+        <text x="326" y="88" fill="#FFFFFF" fontSize="11.5" fontWeight="700" fontFamily="var(--font-ja)">1日5〜10分で確認</text>
+        <text x="326" y="103" fill="rgba(255,255,255,0.7)" fontSize="9.8" fontFamily="var(--font-ja)">毎日約1時間から短縮</text>
 
         {/* Left bar chart card */}
-        <rect x="20" y="118" width="256" height="146" rx="10" fill="#191D24" stroke="rgba(255,255,255,0.1)" />
-        <text x="34" y="140" fill="rgba(255,255,255,0.78)" fontSize="11" fontWeight="700" fontFamily="var(--font-ja)">
-          各店舗の日次・月次推移（自動集約）
+        <rect x="20" y="124" width="256" height="140" rx="10" fill="#191D24" stroke="rgba(255,255,255,0.1)" />
+        <text x="34" y="145" fill="rgba(255,255,255,0.78)" fontSize="11" fontWeight="700" fontFamily="var(--font-ja)">
+          店舗の売上・稼働率推移（自動集約）
         </text>
         <line x1="34" y1="234" x2="260" y2="234" stroke="rgba(255,255,255,0.14)" />
         <rect x="48" y="192" width="22" height="42" rx="4" fill="rgba(51,182,222,0.48)" />
@@ -848,27 +854,27 @@ export function CaseSystemDiagram({
           ※画面構成の概念図（顧客実データは非表示）
         </text>
 
-        {/* Right Bot + Time metric */}
-        <rect x="288" y="118" width="152" height="68" rx="10" fill="#1B2529" stroke="rgba(51,182,222,0.45)" />
-        <text x="300" y="139" fill="#33B6DE" fontSize="10" fontWeight="700" fontFamily="var(--font-num)">
-          BOT NOTIFICATION
+        {/* Right AI review + Time metric */}
+        <rect x="288" y="124" width="152" height="66" rx="10" fill="#1B2529" stroke="rgba(51,182,222,0.45)" />
+        <text x="300" y="144" fill="#33B6DE" fontSize="9.5" fontWeight="700" fontFamily="var(--font-num)">
+          AI WORKFLOW REVIEW
         </text>
-        <text x="300" y="158" fill="#FFFFFF" fontSize="12" fontWeight="700" fontFamily="var(--font-ja)">
-          新規体験の自動通知
+        <text x="300" y="163" fill="#FFFFFF" fontSize="12" fontWeight="700" fontFamily="var(--font-ja)">
+          集計業務もAIで見直し
         </text>
-        <text x="300" y="175" fill="rgba(255,255,255,0.68)" fontSize="10" fontFamily="var(--font-ja)">
-          予約・来店を即時共有
+        <text x="300" y="180" fill="rgba(255,255,255,0.68)" fontSize="9.8" fontFamily="var(--font-ja)">
+          数時間の社員集計を効率化
         </text>
 
-        <rect x="288" y="196" width="152" height="68" rx="10" fill="#261B17" stroke="rgba(201,77,40,0.6)" />
-        <text x="300" y="216" fill="#FF9F7A" fontSize="10" fontWeight="700" fontFamily="var(--font-ja)">
+        <rect x="288" y="198" width="152" height="66" rx="10" fill="#261B17" stroke="rgba(201,77,40,0.6)" />
+        <text x="300" y="218" fill="#FF9F7A" fontSize="10" fontWeight="700" fontFamily="var(--font-ja)">
           毎日の確認時間
         </text>
-        <text x="300" y="238" fill="#FFFFFF" fontSize="13.5" fontWeight="700" fontFamily="var(--font-ja)">
-          約1時間 → 5〜10分
+        <text x="300" y="239" fill="#FFFFFF" fontSize="13" fontWeight="700" fontFamily="var(--font-ja)">
+          約1時間 → 1日5〜10分
         </text>
-        <text x="300" y="254" fill="rgba(255,255,255,0.68)" fontSize="10" fontFamily="var(--font-ja)">
-          導入3か月時点・ご本人申告
+        <text x="300" y="255" fill="rgba(255,255,255,0.68)" fontSize="9.8" fontFamily="var(--font-ja)">
+          公式LP掲載実績（ご本人申告）
         </text>
       </svg>
     );
@@ -883,10 +889,10 @@ export function CaseSystemDiagram({
         aria-labelledby="diag-lp-title diag-lp-desc"
       >
         <title id="diag-lp-title">
-          自社ノウハウ連携のLP・営業資料AI制作内製化フローのイメージ図
+          自社ノウハウ学習AIによるLP・営業資料の社内制作フローのイメージ図
         </title>
         <desc id="diag-lp-desc">
-          自社ノウハウ読込から構成・原稿生成、人による最終確認を経て1週間未満で社内完結する制作フローと、スマホ遠隔指示・保守自動化の構成図。
+          自社ノウハウをAIへ学習させ、LP・営業資料を1週間未満で社内制作し、コンセプトづくりやセールス戦略へ集中できる運用フローの構成図。
         </desc>
         <rect x="0" y="0" width="460" height="284" rx="14" fill="#14161A" />
         <rect x="1" y="1" width="458" height="282" rx="13" fill="none" stroke="rgba(255,255,255,0.12)" />
@@ -900,46 +906,42 @@ export function CaseSystemDiagram({
         </text>
 
         {/* 3 horizontal pipeline cards */}
-        <rect x="20" y="54" width="126" height="72" rx="10" fill="#1D222B" stroke="rgba(51,182,222,0.45)" />
-        <text x="32" y="74" fill="#33B6DE" fontSize="10" fontWeight="700" fontFamily="var(--font-num)">01 · INPUT</text>
-        <text x="32" y="94" fill="#FFFFFF" fontSize="12" fontWeight="700" fontFamily="var(--font-ja)">自社ノウハウ読込</text>
-        <text x="32" y="112" fill="rgba(255,255,255,0.64)" fontSize="10" fontFamily="var(--font-ja)">提案型・訴求軸を反映</text>
+        <rect x="20" y="54" width="126" height="76" rx="10" fill="#1D222B" stroke="rgba(51,182,222,0.45)" />
+        <text x="32" y="74" fill="#33B6DE" fontSize="9.5" fontWeight="700" fontFamily="var(--font-num)">01 · LEARNING</text>
+        <text x="32" y="95" fill="#FFFFFF" fontSize="11.5" fontWeight="700" fontFamily="var(--font-ja)">自社ノウハウをAI学習</text>
+        <text x="32" y="114" fill="rgba(255,255,255,0.64)" fontSize="9.8" fontFamily="var(--font-ja)">進め方・相性に適合</text>
 
-        <path d="M 148 90 H 163" stroke="#33B6DE" strokeWidth="1.8" />
-        <path d="M 159 85 L 165 90 L 159 95" fill="none" stroke="#33B6DE" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M 148 92 H 163" stroke="#33B6DE" strokeWidth="1.8" />
+        <path d="M 159 87 L 165 92 L 159 97" fill="none" stroke="#33B6DE" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
 
-        <rect x="167" y="54" width="126" height="72" rx="10" fill="#1D222B" stroke="rgba(51,182,222,0.45)" />
-        <text x="179" y="74" fill="#33B6DE" fontSize="10" fontWeight="700" fontFamily="var(--font-num)">02 · GENERATE</text>
-        <text x="179" y="94" fill="#FFFFFF" fontSize="12" fontWeight="700" fontFamily="var(--font-ja)">構成・原稿を自動生成</text>
-        <text x="179" y="112" fill="rgba(255,255,255,0.64)" fontSize="10" fontFamily="var(--font-ja)">LP・営業資料を一貫作成</text>
+        <rect x="167" y="54" width="126" height="76" rx="10" fill="#1D222B" stroke="rgba(51,182,222,0.45)" />
+        <text x="179" y="74" fill="#33B6DE" fontSize="9.5" fontWeight="700" fontFamily="var(--font-num)">02 · IN-HOUSE</text>
+        <text x="179" y="95" fill="#FFFFFF" fontSize="11.5" fontWeight="700" fontFamily="var(--font-ja)">LP・営業資料を制作</text>
+        <text x="179" y="114" fill="rgba(255,255,255,0.64)" fontSize="9.8" fontFamily="var(--font-ja)">1週間未満で社内完結</text>
 
-        <path d="M 295 90 H 310" stroke="#C94D28" strokeWidth="1.8" />
-        <path d="M 306 85 L 312 90 L 306 95" fill="none" stroke="#C94D28" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M 295 92 H 310" stroke="#C94D28" strokeWidth="1.8" />
+        <path d="M 306 87 L 312 92 L 306 97" fill="none" stroke="#C94D28" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
 
-        <rect x="314" y="54" width="126" height="72" rx="10" fill="#261B17" stroke="#C94D28" strokeWidth="1.4" />
-        <text x="326" y="74" fill="#FF9F7A" fontSize="10" fontWeight="700" fontFamily="var(--font-num)">03 · REVIEW</text>
-        <text x="326" y="94" fill="#FFFFFF" fontSize="12" fontWeight="700" fontFamily="var(--font-ja)">人の最終確認・仕上げ</text>
-        <text x="326" y="112" fill="rgba(255,255,255,0.7)" fontSize="10" fontFamily="var(--font-ja)">1週間未満で社内完結</text>
+        <rect x="314" y="54" width="126" height="76" rx="10" fill="#261B17" stroke="#C94D28" strokeWidth="1.4" />
+        <text x="326" y="74" fill="#FF9F7A" fontSize="9.5" fontWeight="700" fontFamily="var(--font-num)">03 · FOCUS</text>
+        <text x="326" y="95" fill="#FFFFFF" fontSize="11.5" fontWeight="700" fontFamily="var(--font-ja)">企画・戦略へ集中</text>
+        <text x="326" y="114" fill="rgba(255,255,255,0.7)" fontSize="9.8" fontFamily="var(--font-ja)">コンセプト・セールス戦略</text>
 
         {/* Secondary operational strip */}
-        <rect x="20" y="140" width="204" height="52" rx="9" fill="#191D24" stroke="rgba(255,255,255,0.12)" />
-        <text x="32" y="160" fill="#33B6DE" fontSize="10" fontWeight="700" fontFamily="var(--font-ja)">＋ 既存システム保守・エラー対応</text>
-        <text x="32" y="179" fill="rgba(255,255,255,0.8)" fontSize="11.5" fontFamily="var(--font-ja)">AI自動化により保守費用を削減</text>
-
-        <rect x="236" y="140" width="204" height="52" rx="9" fill="#191D24" stroke="rgba(255,255,255,0.12)" />
-        <text x="248" y="160" fill="#33B6DE" fontSize="10" fontWeight="700" fontFamily="var(--font-ja)">＋ スマホ遠隔指示動線</text>
-        <text x="248" y="179" fill="rgba(255,255,255,0.8)" fontSize="11.5" fontFamily="var(--font-ja)">スマホから業務指示まで完結</text>
+        <rect x="20" y="144" width="420" height="48" rx="9" fill="#191D24" stroke="rgba(255,255,255,0.12)" />
+        <text x="34" y="164" fill="#33B6DE" fontSize="10" fontWeight="700" fontFamily="var(--font-ja)">仕事の進め方や相性に合わせたAI・仕組みの設計</text>
+        <text x="34" y="181" fill="rgba(255,255,255,0.8)" fontSize="11" fontFamily="var(--font-ja)">制作負担を減らし、コンセプトづくりやセールス戦略に集中できる運用へ</text>
 
         {/* Bottom Before/After bar */}
         <rect x="20" y="208" width="420" height="56" rx="10" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)" />
         <line x1="216" y1="218" x2="216" y2="254" stroke="rgba(255,255,255,0.12)" />
-        <text x="34" y="229" fill="rgba(255,255,255,0.62)" fontSize="10.5" fontWeight="600" fontFamily="var(--font-ja)">制作リードタイム</text>
-        <text x="34" y="250" fill="#FFFFFF" fontSize="14" fontWeight="700" fontFamily="var(--font-ja)">
-          1ヶ月以上 <tspan fill="#33B6DE">→</tspan> 1週間未満
+        <text x="34" y="229" fill="rgba(255,255,255,0.62)" fontSize="10.5" fontWeight="600" fontFamily="var(--font-ja)">制作期間</text>
+        <text x="34" y="250" fill="#FFFFFF" fontSize="13.5" fontWeight="700" fontFamily="var(--font-ja)">
+          1ヶ月〜1ヶ月半 <tspan fill="#33B6DE">→</tspan> 1週間未満
         </text>
         <text x="226" y="229" fill="rgba(255,255,255,0.62)" fontSize="10.5" fontWeight="600" fontFamily="var(--font-ja)">外注費（LP・営業資料）</text>
         <text x="226" y="250" fill="#FF9F7A" fontSize="12.5" fontWeight="700" fontFamily="var(--font-ja)">
-          110万円 → 月数万円で社内完結
+          110万円（税込）→ 社内完結へ
         </text>
       </svg>
     );
@@ -953,10 +955,10 @@ export function CaseSystemDiagram({
       aria-labelledby="diag-ops-title diag-ops-desc"
     >
       <title id="diag-ops-title">
-        Discord自動納期通知とTikTok投稿実績自動収集フローのイメージ図
+        Discord自動納期通知と投稿実績自動収集フローのイメージ図
       </title>
       <desc id="diag-ops-desc">
-        進行台帳から外部動画編集者への毎朝Discord自動納期通知と、TikTok投稿実績の自動収集・投稿間隔アラートを統合した構成図。
+        進行台帳から外部動画編集者へのDiscord自動納期通知と、投稿実績の自動収集・投稿間隔アラートを統合した構成図。
       </desc>
       <rect x="0" y="0" width="460" height="284" rx="14" fill="#14161A" />
       <rect x="1" y="1" width="458" height="282" rx="13" fill="none" stroke="rgba(255,255,255,0.12)" />
@@ -966,7 +968,7 @@ export function CaseSystemDiagram({
       <circle cx="32" cy="18" r="4" fill="#525866" />
       <circle cx="46" cy="18" r="4" fill="#525866" />
       <text x="64" y="22" fill="rgba(255,255,255,0.82)" fontSize="11" fontWeight="700" fontFamily="var(--font-ja)">
-        構築した仕組み｜Discord納期通知＆TikTok自動収集フロー
+        構築した仕組み｜Discord納期通知＆投稿実績自動収集フロー
       </text>
 
       {/* Left trigger */}
@@ -974,8 +976,8 @@ export function CaseSystemDiagram({
       <text x="32" y="86" fill="#33B6DE" fontSize="10" fontWeight="700" fontFamily="var(--font-num)">DAILY JOB</text>
       <text x="32" y="108" fill="#FFFFFF" fontSize="12.5" fontWeight="700" fontFamily="var(--font-ja)">進行台帳・</text>
       <text x="32" y="126" fill="#FFFFFF" fontSize="12.5" fontWeight="700" fontFamily="var(--font-ja)">投稿予定を</text>
-      <text x="32" y="144" fill="#FFFFFF" fontSize="12.5" fontWeight="700" fontFamily="var(--font-ja)">毎朝自動取得</text>
-      <text x="32" y="168" fill="rgba(255,255,255,0.62)" fontSize="10" fontFamily="var(--font-ja)">60社超の案件対応</text>
+      <text x="32" y="144" fill="#FFFFFF" fontSize="12.5" fontWeight="700" fontFamily="var(--font-ja)">自動で取得</text>
+      <text x="32" y="168" fill="rgba(255,255,255,0.62)" fontSize="10" fontFamily="var(--font-ja)">多数案件を一元管理</text>
 
       {/* Branches */}
       <path d="M 142 100 H 168" stroke="#33B6DE" strokeWidth="1.8" />
@@ -987,21 +989,21 @@ export function CaseSystemDiagram({
       {/* Top lane */}
       <rect x="174" y="56" width="266" height="58" rx="10" fill="#1B2529" stroke="#33B6DE" strokeWidth="1.3" />
       <text x="188" y="76" fill="#33B6DE" fontSize="10" fontWeight="700" fontFamily="var(--font-num)">DISCORD AUTO ALERT</text>
-      <text x="188" y="96" fill="#FFFFFF" fontSize="12" fontWeight="700" fontFamily="var(--font-ja)">外部動画編集者へ毎朝自動で納期通知</text>
+      <text x="188" y="96" fill="#FFFFFF" fontSize="12" fontWeight="700" fontFamily="var(--font-ja)">外部動画編集者へ自動で納期通知</text>
 
       {/* Bottom lane */}
       <rect x="174" y="126" width="266" height="64" rx="10" fill="#261B17" stroke="#C94D28" strokeWidth="1.3" />
-      <text x="188" y="146" fill="#FF9F7A" fontSize="10" fontWeight="700" fontFamily="var(--font-num)">TIKTOK DASHBOARD &amp; ALERT</text>
+      <text x="188" y="146" fill="#FF9F7A" fontSize="10" fontWeight="700" fontFamily="var(--font-num)">DASHBOARD &amp; ALERT</text>
       <text x="188" y="166" fill="#FFFFFF" fontSize="12" fontWeight="700" fontFamily="var(--font-ja)">投稿実績の自動収集・投稿間隔アラート</text>
       <text x="188" y="182" fill="rgba(255,255,255,0.68)" fontSize="10" fontFamily="var(--font-ja)">動画編集フロー再設計と一体で運用</text>
 
       {/* Result strip */}
       <rect x="20" y="208" width="420" height="56" rx="10" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)" />
       <line x1="220" y1="218" x2="220" y2="254" stroke="rgba(255,255,255,0.12)" />
-      <text x="36" y="229" fill="rgba(255,255,255,0.62)" fontSize="10.5" fontWeight="600" fontFamily="var(--font-ja)">人力での進行管理作業</text>
-      <text x="36" y="250" fill="#FFFFFF" fontSize="15" fontWeight="700" fontFamily="var(--font-ja)">半分以上を削減</text>
-      <text x="236" y="229" fill="rgba(255,255,255,0.62)" fontSize="10.5" fontWeight="600" fontFamily="var(--font-ja)">対応可能な取引社数</text>
-      <text x="236" y="250" fill="#FF9F7A" fontSize="15" fontWeight="700" fontFamily="var(--font-ja)">60社超 → 100社規模へ</text>
+      <text x="36" y="229" fill="rgba(255,255,255,0.62)" fontSize="10.5" fontWeight="600" fontFamily="var(--font-ja)">進行管理・納期追い・投稿確認</text>
+      <text x="36" y="250" fill="#FFFFFF" fontSize="14" fontWeight="700" fontFamily="var(--font-ja)">自動通知・収集で効率化</text>
+      <text x="236" y="229" fill="rgba(255,255,255,0.62)" fontSize="10.5" fontWeight="600" fontFamily="var(--font-ja)">拡大フェーズの運用体制</text>
+      <text x="236" y="250" fill="#FF9F7A" fontSize="14" fontWeight="700" fontFamily="var(--font-ja)">少人数で回る体制へ改善</text>
     </svg>
   );
 }

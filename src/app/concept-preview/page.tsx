@@ -476,7 +476,7 @@ export default function ConceptPreviewPage() {
               <div className="cp-cases-tier-head">
                 <h3 className="cp-cases-tier-title">実名掲載の導入事例（3社）</h3>
                 <p className="cp-cases-tier-note">
-                  公開インタビュー・公式LP掲載実績・ご本人体験記に基づく事例です（数値はいずれもご本人申告）。
+                  公式LP掲載実績・公式YouTubeインタビューに基づく事例です（数値はいずれもご本人申告）。
                 </p>
               </div>
               <div className="cp-cases-featured-stack">
