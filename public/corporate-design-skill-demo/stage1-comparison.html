@@ -1,0 +1,1135 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>株式会社クロカワ精密（架空の企業）｜Stage 1 方向性 3案見比べ</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #EEF2F6;
+      color: #1A222D;
+      font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .fictional-banner {
+      background: #1E293B;
+      color: #F8FAFC;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      padding: 10px 16px;
+      letter-spacing: 0.02em;
+      border-bottom: 2px solid #D97706;
+    }
+
+    .cmp-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #D6DFE9;
+      padding: 14px 20px;
+    }
+    body.is-clean .cmp-toolbar {
+      display: none;
+    }
+
+    .cmp-toolbar__inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 20px;
+    }
+    .cmp-toolbar__meta {
+      min-width: 0;
+    }
+    .cmp-toolbar__stage {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #1F4E79;
+      background: #E8F0F8;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      margin-bottom: 4px;
+    }
+    .cmp-toolbar__title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: #111827;
+      line-height: 1.35;
+    }
+    .cmp-toolbar__lead {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: #4B5868;
+      max-width: 720px;
+    }
+    .cmp-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .cmp-switch-btn {
+      appearance: none;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #1E293B;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 16px;
+      min-height: 44px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .cmp-switch-btn:hover {
+      background: #F1F5F9;
+      border-color: #94A3B8;
+    }
+    .cmp-switch-btn[aria-pressed="true"] {
+      background: #0F1E33;
+      color: #FFFFFF;
+      border-color: #0F1E33;
+    }
+
+    .cmp-stage-wrap {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 24px 20px 56px;
+    }
+
+    .cmp-grid {
+      display: grid;
+      gap: 24px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: start;
+    }
+
+    body[data-view="a"] .cmp-grid,
+    body[data-view="b"] .cmp-grid,
+    body[data-view="c"] .cmp-grid {
+      grid-template-columns: minmax(0, 1180px);
+      justify-content: center;
+    }
+
+    body[data-view="a"] .opt-shell:not([data-option="a"]),
+    body[data-view="b"] .opt-shell:not([data-option="b"]),
+    body[data-view="c"] .opt-shell:not([data-option="c"]) {
+      display: none;
+    }
+
+    .opt-shell {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      min-width: 0;
+    }
+
+    .opt-summary {
+      padding: 18px 20px;
+      background: #F8FAFC;
+      border-bottom: 1px solid #E2E8F0;
+    }
+    .opt-summary__head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .opt-summary__badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #FFFFFF;
+      background: #1E293B;
+      padding: 4px 12px;
+      border-radius: 9999px;
+    }
+    .opt-summary__focus-btn {
+      appearance: none;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #1E293B;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      min-height: 44px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    body:not([data-view="compare"]) .opt-summary__focus-btn {
+      display: none;
+    }
+    .opt-summary__name {
+      margin: 0 0 6px;
+      font-size: 17px;
+      font-weight: 700;
+      color: #0F172A;
+    }
+    .opt-summary__impression {
+      margin: 0 0 12px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #1E3A5F;
+      background: #FFFFFF;
+      border-left: 3px solid #1E3A5F;
+      padding: 8px 12px;
+      border-radius: 0 6px 6px 0;
+      line-height: 1.5;
+    }
+    .opt-summary__points-label {
+      margin: 0 0 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #475569;
+    }
+    .opt-summary__points {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13px;
+      color: #334155;
+    }
+    .opt-summary__points li + li {
+      margin-top: 3px;
+    }
+
+    /* Mockup Canvas driven per-option via scoped CSS custom properties */
+    .opt-canvas {
+      background: var(--opt-surface-light);
+      color: var(--opt-text-primary);
+      font-family: var(--opt-font-body);
+      font-feature-settings: "palt";
+    }
+
+    /* Shared Header inside mockup */
+    .mock-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      padding: 16px 24px;
+      background: var(--opt-header-bg);
+      color: var(--opt-header-fg);
+      border-bottom: var(--opt-border-width) solid var(--opt-header-border);
+    }
+    .mock-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .mock-brand__mark {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+    .mock-brand__text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .mock-brand__name {
+      font-family: var(--opt-font-heading);
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: 0.02em;
+    }
+    .mock-brand__sub {
+      font-size: 11px;
+      opacity: 0.78;
+      line-height: 1.25;
+      margin-top: 2px;
+    }
+    .mock-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .mock-nav__link {
+      color: inherit;
+      opacity: 0.85;
+    }
+    .mock-nav__cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--opt-cta);
+      color: var(--opt-text-on-cta);
+      padding: 8px 14px;
+      min-height: 44px;
+      border-radius: var(--opt-radius-btn);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    body[data-view="compare"] .mock-nav__link {
+      display: none;
+    }
+    body[data-view="compare"] .mock-nav__cta {
+      padding: 7px 11px;
+      font-size: 12px;
+    }
+
+    /* Hero common */
+    .mock-hero {
+      padding: 40px 28px;
+      background: var(--opt-hero-bg);
+      color: var(--opt-hero-fg);
+      border-bottom: var(--opt-border-width) solid var(--opt-hero-border);
+    }
+    body[data-view="compare"] .mock-hero {
+      padding: 26px 20px;
+    }
+    .mock-hero__eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--opt-hero-eyebrow);
+      margin-bottom: 12px;
+    }
+    .mock-hero__title {
+      margin: 0 0 14px;
+      font-family: var(--opt-font-heading);
+      font-size: clamp(22px, 2.5vw, 34px);
+      font-weight: var(--opt-heading-weight);
+      line-height: 1.32;
+      letter-spacing: var(--opt-heading-tracking);
+      text-wrap: balance;
+      word-break: auto-phrase;
+    }
+    body[data-view="compare"] .mock-hero__title {
+      font-size: 21px;
+    }
+    .mock-hero__sub {
+      margin: 0 0 22px;
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--opt-hero-muted);
+    }
+    body[data-view="compare"] .mock-hero__sub {
+      font-size: 13.5px;
+      margin-bottom: 16px;
+    }
+    .mock-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .mock-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--opt-cta);
+      color: var(--opt-text-on-cta);
+      border: 1px solid var(--opt-cta);
+      border-radius: var(--opt-radius-btn);
+      padding: 12px 20px;
+      min-height: 48px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      line-height: 1.25;
+      text-align: center;
+    }
+    .mock-btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      color: var(--opt-hero-fg);
+      border: var(--opt-border-width) solid var(--opt-hero-secondary-border);
+      border-radius: var(--opt-radius-btn);
+      padding: 12px 18px;
+      min-height: 48px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      line-height: 1.25;
+      text-align: center;
+    }
+    body[data-view="compare"] .mock-btn-primary,
+    body[data-view="compare"] .mock-btn-secondary {
+      padding: 10px 14px;
+      font-size: 13px;
+      min-height: 44px;
+    }
+
+    /* Variant 1: precision_split (Structured Light Architecture) */
+    .variant-precision_split .mock-hero__inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+      gap: 28px;
+      align-items: center;
+    }
+    body[data-view="compare"] .variant-precision_split .mock-hero__inner {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    .spec-panel {
+      background: var(--opt-surface-tint);
+      border: var(--opt-border-width) solid var(--opt-border);
+      border-radius: var(--opt-radius-card);
+      padding: 18px;
+    }
+    .spec-panel__caption {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--opt-primary);
+      margin: 0 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--opt-border);
+    }
+    .spec-steps {
+      display: grid;
+      gap: 10px;
+    }
+    .spec-step {
+      display: grid;
+      grid-template-columns: 36px minmax(0, 1fr);
+      gap: 10px;
+      align-items: start;
+      background: var(--opt-surface-light);
+      border: 1px solid var(--opt-border);
+      border-radius: var(--opt-radius-sm);
+      padding: 10px 12px;
+    }
+    .spec-step__num {
+      font-family: var(--opt-font-num);
+      font-variant-numeric: tabular-nums;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--opt-accent);
+      background: var(--opt-surface-tint);
+      text-align: center;
+      padding: 4px 0;
+      border-radius: var(--opt-radius-sm);
+    }
+    .spec-step__title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--opt-text-primary);
+    }
+    .spec-step__desc {
+      font-size: 12px;
+      color: var(--opt-text-muted);
+      margin-top: 2px;
+    }
+
+    /* Variant 2: dark_edge (Dark Impact + Architectural Frame) */
+    .variant-dark_edge .mock-hero {
+      position: relative;
+      background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0%, transparent 55%);
+    }
+    .variant-dark_edge .mock-hero__inner {
+      border-left: 4px solid var(--opt-cta);
+      padding-left: 20px;
+      display: grid;
+      gap: 22px;
+    }
+    .variant-dark_edge .hero-kpi-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      border-top: 1px solid var(--opt-border-dark);
+      padding-top: 18px;
+    }
+    body[data-view="compare"] .variant-dark_edge .hero-kpi-bar {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .hero-kpi-item {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--opt-border-dark);
+      padding: 12px 14px;
+      border-radius: var(--opt-radius-card);
+    }
+    .hero-kpi-item__val {
+      font-family: var(--opt-font-num);
+      font-variant-numeric: tabular-nums;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--opt-text-on-dark);
+      line-height: 1.25;
+    }
+    .hero-kpi-item__label {
+      font-size: 12px;
+      color: var(--opt-text-muted-dark);
+      margin-top: 4px;
+    }
+
+    /* Variant 3: editorial_warm (Warm Narrative + Soft Spacing) */
+    .variant-editorial_warm .mock-hero {
+      text-align: left;
+      padding: 48px 34px;
+    }
+    body[data-view="compare"] .variant-editorial_warm .mock-hero {
+      padding: 28px 20px;
+    }
+    .variant-editorial_warm .mock-hero__inner {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .variant-editorial_warm .editorial-note {
+      margin-top: 22px;
+      padding: 16px 20px;
+      background: var(--opt-surface-light);
+      border: 1px solid var(--opt-border);
+      border-radius: var(--opt-radius-card);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    body[data-view="compare"] .variant-editorial_warm .editorial-note {
+      grid-template-columns: 1fr;
+      gap: 10px;
+      padding: 14px;
+    }
+    .editorial-note__item {
+      border-left: 2px solid var(--opt-accent);
+      padding-left: 10px;
+    }
+    .editorial-note__step {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--opt-accent);
+    }
+    .editorial-note__label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--opt-text-primary);
+    }
+    .editorial-note__detail {
+      font-size: 12px;
+      color: var(--opt-text-muted);
+      margin-top: 2px;
+    }
+
+    /* Next Band: 3 Pillars */
+    .mock-band {
+      padding: 36px 28px;
+      background: var(--opt-band-bg);
+    }
+    body[data-view="compare"] .mock-band {
+      padding: 22px 20px;
+    }
+    .mock-band__head {
+      margin-bottom: 20px;
+    }
+    .mock-band__eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--opt-accent);
+      margin-bottom: 6px;
+    }
+    .mock-band__title {
+      margin: 0;
+      font-family: var(--opt-font-heading);
+      font-size: 22px;
+      font-weight: var(--opt-heading-weight);
+      color: var(--opt-primary);
+      line-height: 1.35;
+      text-wrap: balance;
+      word-break: auto-phrase;
+    }
+    body[data-view="compare"] .mock-band__title {
+      font-size: 18px;
+    }
+    .mock-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    body[data-view="compare"] .mock-pillars {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .mock-pillar {
+      background: var(--opt-card-bg);
+      border: var(--opt-border-width) solid var(--opt-card-border);
+      border-top: var(--opt-card-top-rule);
+      border-radius: var(--opt-radius-card);
+      padding: 18px;
+      box-shadow: var(--opt-card-shadow);
+    }
+    .mock-pillar__tag {
+      display: inline-block;
+      font-family: var(--opt-font-num);
+      font-variant-numeric: tabular-nums;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--opt-accent);
+      background: var(--opt-badge-bg);
+      padding: 3px 9px;
+      border-radius: var(--opt-radius-badge);
+      margin-bottom: 8px;
+    }
+    .mock-pillar__title {
+      margin: 0 0 8px;
+      font-family: var(--opt-font-heading);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--opt-text-primary);
+      line-height: 1.4;
+    }
+    .mock-pillar__body {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: var(--opt-text-muted);
+    }
+
+    /* Dark Trust Metric Band */
+    .mock-metrics-band {
+      background: var(--opt-surface-dark);
+      color: var(--opt-text-on-dark);
+      padding: 26px 28px;
+    }
+    body[data-view="compare"] .mock-metrics-band {
+      padding: 18px 20px;
+    }
+    .mock-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    body[data-view="compare"] .mock-metrics-grid {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .mock-metric {
+      border-left: 2px solid var(--opt-cta);
+      padding-left: 12px;
+    }
+    .mock-metric__value {
+      font-family: var(--opt-font-num);
+      font-variant-numeric: tabular-nums;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--opt-text-on-dark);
+    }
+    .mock-metric__label {
+      font-size: 12px;
+      color: var(--opt-text-muted-dark);
+      margin-top: 4px;
+    }
+
+    .mock-footer {
+      padding: 14px 24px;
+      background: var(--opt-surface-tint);
+      border-top: 1px solid var(--opt-border);
+      font-size: 12px;
+      color: var(--opt-text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    @media (max-width: 1120px) {
+      .cmp-grid {
+        grid-template-columns: 1fr;
+      }
+      .variant-precision_split .mock-hero__inner {
+        grid-template-columns: 1fr;
+      }
+      .mock-pillars,
+      .mock-metrics-grid,
+      .variant-dark_edge .hero-kpi-bar,
+      .variant-editorial_warm .editorial-note {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .cmp-toolbar {
+        padding: 12px 14px;
+      }
+      .cmp-stage-wrap {
+        padding: 16px 12px 40px;
+      }
+      .mock-header {
+        padding: 14px 16px;
+      }
+      .mock-hero,
+      .variant-editorial_warm .mock-hero {
+        padding: 24px 16px;
+      }
+      .mock-band {
+        padding: 22px 16px;
+      }
+      .mock-metrics-band {
+        padding: 18px 16px;
+      }
+      .mock-footer {
+        padding: 12px 16px;
+      }
+      .mock-actions {
+        flex-direction: column;
+      }
+      .mock-btn-primary,
+      .mock-btn-secondary {
+        width: 100%;
+      }
+      .cmp-switch-btn {
+        flex: 1 1 auto;
+        font-size: 13px;
+        padding: 9px 10px;
+      }
+    }
+  
+    .demo-back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      color: #172B44;
+      background: #F3F6FA;
+      border: 1px solid #C8D4E2;
+      border-radius: 6px;
+      padding: 6px 12px;
+      min-height: 36px;
+      margin-bottom: 8px;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .demo-back-link:hover {
+      background: #E4ECF5;
+      border-color: #9FB4CC;
+    }
+
+  </style>
+</head>
+<body data-view="compare">
+  <div class="fictional-banner" role="note">※架空企業「株式会社クロカワ精密（架空の企業）」による実演見本（実在の企業・個人とは関係ありません）</div>
+
+  <header class="cmp-toolbar" role="region" aria-label="比較表示の切り替え">
+    <div class="cmp-toolbar__inner">
+      <div class="cmp-toolbar__meta">
+        <a class="demo-back-link" href="./">← 実演見本トップへ戻る</a><br>
+        <span class="cmp-toolbar__stage">Stage 1：全体の方向性（会社の第一印象）</span>
+        <h1 class="cmp-toolbar__title">株式会社クロカワ精密（架空の企業）｜方向性 3案見比べ</h1>
+        <p class="cmp-toolbar__lead">同じ文章・同じ強み・同じ数字を使い、受け手に届く空気感だけがはっきり違う3案を並べました。まずは「自社の顔として一番しっくりくる雰囲気」をA・B・Cからお選びください。</p>
+      </div>
+      <div class="cmp-switcher" role="group" aria-label="表示モード切替">
+        <button type="button" class="cmp-switch-btn" data-set-view="compare" aria-pressed="true">3案を並べて見る</button>
+        <button type="button" class="cmp-switch-btn" data-set-view="a" aria-pressed="false">案A</button>
+        <button type="button" class="cmp-switch-btn" data-set-view="b" aria-pressed="false">案B</button>
+        <button type="button" class="cmp-switch-btn" data-set-view="c" aria-pressed="false">案C</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="cmp-stage-wrap">
+    <div class="cmp-grid">
+      
+  <section class="opt-shell" data-option="a" aria-label="案A 誠実・精密白面型（白ベース×深い鉄紺×高視認ボタン）">
+    <div class="opt-summary">
+      <div class="opt-summary__head">
+        <span class="opt-summary__badge">案A</span>
+        <button type="button" class="opt-summary__focus-btn" data-focus-option="a">この案を大きく見る</button>
+      </div>
+      <h2 class="opt-summary__name">誠実・精密白面型（白ベース×深い鉄紺×高視認ボタン）</h2>
+      <p class="opt-summary__impression">届く印象：初見の開発責任者に、図面と寸法公差へ誠実に向き合う専門工場の安心感が一目で伝わる</p>
+      <p class="opt-summary__points-label">見比べてほしいポイント</p>
+      <ul class="opt-summary__points"><li>白ベースで説明文や手順が落ち着いて読めるか</li><li>既存名刺の深い鉄紺と相談ボタンが自然に馴染むか</li><li>整理整頓された精密工場の誠実さが伝わるか</li></ul>
+    </div>
+
+    <div class="opt-canvas variant-precision_split" style="--opt-primary: #172B44; --opt-accent: #1D5E87; --opt-surface-light: #FFFFFF; --opt-surface-tint: #F3F6FA; --opt-surface-dark: #0E1C2F; --opt-cta: #C2430A; --opt-text-primary: #18222F; --opt-text-muted: #495768; --opt-text-on-dark: #FFFFFF; --opt-text-muted-dark: #C8D5E4; --opt-text-on-cta: #FFFFFF; --opt-border: #D4DEE9; --opt-border-dark: #293D57; --opt-header-bg: #FFFFFF; --opt-header-fg: #18222F; --opt-header-border: #D4DEE9; --opt-hero-bg: #FFFFFF; --opt-hero-fg: #18222F; --opt-hero-muted: #495768; --opt-hero-eyebrow: #1D5E87; --opt-hero-border: #D4DEE9; --opt-hero-secondary-border: #172B44; --opt-band-bg: #F3F6FA; --opt-card-bg: #FFFFFF; --opt-card-border: #D4DEE9; --opt-card-top-rule: 1px solid #D4DEE9; --opt-badge-bg: #F3F6FA; --opt-font-heading: &#39;Hiragino Sans&#39;, &#39;Yu Gothic&#39;, sans-serif; --opt-font-body: &#39;Hiragino Sans&#39;, &#39;Yu Gothic&#39;, sans-serif; --opt-font-num: &#39;Helvetica Neue&#39;, Arial, sans-serif; --opt-heading-weight: 700; --opt-heading-tracking: -0.01em; --opt-radius-sm: 4px; --opt-radius-card: 8px; --opt-radius-btn: 6px; --opt-radius-badge: 9999px; --opt-border-width: 1px; --opt-card-shadow: 0 1px 2px rgba(14, 28, 47, 0.05)">
+      <div class="mock-header">
+        <div class="mock-brand">
+          <svg class="mock-brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">  <rect x="2" y="2" width="28" height="28" rx="4" stroke="#172B44" stroke-width="2" />  <path d="M9 10V22M9 16L18 10M13 13.5L21 22" stroke="#172B44" stroke-width="2.2" stroke-linecap="square" />  <rect x="21" y="9" width="4" height="4" fill="#C2430A" /></svg>
+          <div class="mock-brand__text">
+            <span class="mock-brand__name">株式会社クロカワ精密</span>
+            <span class="mock-brand__sub">精密金属加工・試作から中量産まで一貫対応</span>
+          </div>
+        </div>
+        <div class="mock-nav">
+          <span class="mock-nav__link">選ばれる理由</span><span class="mock-nav__link">対応加工・設備</span><span class="mock-nav__link">品質検査</span>
+          <a class="mock-nav__cta" href="#contact-preview" onclick="return false;">図面を送って相談する</a>
+        </div>
+      </div>
+
+      <div class="mock-hero">
+        
+  <div class="mock-hero__inner">
+    <div>
+      <div class="mock-hero__eyebrow">精密金属加工・試作から中量産まで一貫対応</div>
+      <h2 class="mock-hero__title">図面1枚・試作1個から、量産基準の精密加工を最短納期で</h2>
+      <p class="mock-hero__sub">加工現場の担当者が図面段階から直接ご対応。試作と量産を同じ工程・同じ検査体制でつなぎ、立ち上げの手戻りを減らします。</p>
+      
+    <div class="mock-actions">
+      <a class="mock-btn-primary" href="#contact-preview" onclick="return false;">図面を送って相談する</a>
+      <a class="mock-btn-secondary" href="#capability-preview" onclick="return false;">対応範囲と設備を見る</a>
+    </div>
+    </div>
+    <aside class="spec-panel" aria-label="対応の流れ">
+      <p class="spec-panel__caption">ご相談から納品までの流れ</p>
+      <div class="spec-steps">
+    <div class="spec-step">
+      <div class="spec-step__num">01</div>
+      <div>
+        <div class="spec-step__title">図面受領・現場確認</div>
+        <div class="spec-step__desc">加工担当者が形状と公差を直接確認</div>
+      </div>
+    </div>
+    <div class="spec-step">
+      <div class="spec-step__num">02</div>
+      <div>
+        <div class="spec-step__title">24時間以内に一次回答</div>
+        <div class="spec-step__desc">加工可否・見積目安・短縮案を提示</div>
+      </div>
+    </div>
+    <div class="spec-step">
+      <div class="spec-step__num">03</div>
+      <div>
+        <div class="spec-step__title">一貫加工・三次元検査</div>
+        <div class="spec-step__desc">検査成績書を添えて指定納期で出荷</div>
+      </div>
+    </div></div>
+    </aside>
+  </div>
+      </div>
+
+      <div class="mock-band">
+        <div class="mock-band__head">
+          <div class="mock-band__eyebrow">選ばれる3つの理由</div>
+          <h3 class="mock-band__title">開発現場の手戻りを減らす、3つの一貫体制</h3>
+        </div>
+        <div class="mock-pillars">
+          
+      <article class="mock-pillar">
+        <span class="mock-pillar__tag">強み 01</span>
+        <h3 class="mock-pillar__title">図面受領から24時間以内に一次回答</h3>
+        <p class="mock-pillar__body">現場の加工担当者が図面を直接確認し、加工可否・見積目安・コストや納期を抑える加工案を24時間以内にご返答します。</p>
+      </article>
+      <article class="mock-pillar">
+        <span class="mock-pillar__tag">強み 02</span>
+        <h3 class="mock-pillar__title">試作1個から中量産5,000個まで同一工程</h3>
+        <p class="mock-pillar__body">試作時の治具と加工条件をそのまま中量産へ引き継ぐため、量産移管時の品質ぶれと再調整の手間を抑えられます。</p>
+      </article>
+      <article class="mock-pillar">
+        <span class="mock-pillar__tag">強み 03</span>
+        <h3 class="mock-pillar__title">三次元測定機による検査成績書を標準添付</h3>
+        <p class="mock-pillar__body">±0.005mm水準の公差要求に対し、加工後の測定データと検査成績書を標準で添付し、受け入れ検査の負担を軽くします。</p>
+      </article>
+        </div>
+      </div>
+
+      <div class="mock-metrics-band">
+        <div class="mock-metrics-grid">
+          
+      <div class="mock-metric">
+        <div class="mock-metric__value">24時間以内</div>
+        <div class="mock-metric__label">加工可否・見積目安の一次回答</div>
+      </div>
+      <div class="mock-metric">
+        <div class="mock-metric__value">1個〜5,000個</div>
+        <div class="mock-metric__label">試作から中量産まで同一工程対応</div>
+      </div>
+      <div class="mock-metric">
+        <div class="mock-metric__value">±0.005mm</div>
+        <div class="mock-metric__label">三次元測定機による公差検査水準</div>
+      </div>
+        </div>
+      </div>
+
+      <div class="mock-footer">
+        <span>株式会社クロカワ精密</span>
+        <span>※架空企業による比較確認用の静的見本（送信機能はありません）</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="opt-shell" data-option="b" aria-label="案B 先端・濃色エッジ型（濃紺ベース×鋭い角×大型数値先行）">
+    <div class="opt-summary">
+      <div class="opt-summary__head">
+        <span class="opt-summary__badge">案B</span>
+        <button type="button" class="opt-summary__focus-btn" data-focus-option="b">この案を大きく見る</button>
+      </div>
+      <h2 class="opt-summary__name">先端・濃色エッジ型（濃紺ベース×鋭い角×大型数値先行）</h2>
+      <p class="opt-summary__impression">届く印象：高い技術力と短納期対応の切れ味を持つ、精鋭の加工プロ集団としての頼もしさが際立つ</p>
+      <p class="opt-summary__points-label">見比べてほしいポイント</p>
+      <ul class="opt-summary__points"><li>濃い紺色の第一印象が自社の頼もしさに合うか、それとも硬すぎるか</li><li>数字が冒頭に並ぶ構成が開発責任者に刺さるか</li><li>角をはっきりさせたシャープな手触りがしっくりくるか</li></ul>
+    </div>
+
+    <div class="opt-canvas variant-dark_edge" style="--opt-primary: #0F223A; --opt-accent: #1D5E87; --opt-surface-light: #FFFFFF; --opt-surface-tint: #EEF2F7; --opt-surface-dark: #0B1626; --opt-cta: #C84B08; --opt-text-primary: #141D29; --opt-text-muted: #475569; --opt-text-on-dark: #FFFFFF; --opt-text-muted-dark: #CBD5E1; --opt-text-on-cta: #FFFFFF; --opt-border: #CBD5E1; --opt-border-dark: #263850; --opt-header-bg: #0B1626; --opt-header-fg: #FFFFFF; --opt-header-border: #263850; --opt-hero-bg: #0B1626; --opt-hero-fg: #FFFFFF; --opt-hero-muted: #CBD5E1; --opt-hero-eyebrow: #CBD5E1; --opt-hero-border: #263850; --opt-hero-secondary-border: #263850; --opt-band-bg: #EEF2F7; --opt-card-bg: #FFFFFF; --opt-card-border: #CBD5E1; --opt-card-top-rule: 3px solid #0F223A; --opt-badge-bg: #EEF2F7; --opt-font-heading: &#39;Hiragino Kaku Gothic ProN&#39;, &#39;Yu Gothic&#39;, sans-serif; --opt-font-body: &#39;Hiragino Sans&#39;, &#39;Yu Gothic&#39;, sans-serif; --opt-font-num: &#39;Helvetica Neue&#39;, Arial, sans-serif; --opt-heading-weight: 800; --opt-heading-tracking: -0.02em; --opt-radius-sm: 2px; --opt-radius-card: 2px; --opt-radius-btn: 2px; --opt-radius-badge: 2px; --opt-border-width: 1px; --opt-card-shadow: none">
+      <div class="mock-header">
+        <div class="mock-brand">
+          <svg class="mock-brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">  <rect x="2" y="2" width="28" height="28" rx="4" stroke="#FFFFFF" stroke-width="2" />  <path d="M9 10V22M9 16L18 10M13 13.5L21 22" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="square" />  <rect x="21" y="9" width="4" height="4" fill="#C84B08" /></svg>
+          <div class="mock-brand__text">
+            <span class="mock-brand__name">株式会社クロカワ精密</span>
+            <span class="mock-brand__sub">精密金属加工・試作から中量産まで一貫対応</span>
+          </div>
+        </div>
+        <div class="mock-nav">
+          <span class="mock-nav__link">選ばれる理由</span><span class="mock-nav__link">対応加工・設備</span><span class="mock-nav__link">品質検査</span>
+          <a class="mock-nav__cta" href="#contact-preview" onclick="return false;">図面を送って相談する</a>
+        </div>
+      </div>
+
+      <div class="mock-hero">
+        
+    <div class="mock-hero__inner">
+      <div>
+        <div class="mock-hero__eyebrow">精密金属加工・試作から中量産まで一貫対応</div>
+        <h2 class="mock-hero__title">図面1枚・試作1個から、量産基準の精密加工を最短納期で</h2>
+        <p class="mock-hero__sub">加工現場の担当者が図面段階から直接ご対応。試作と量産を同じ工程・同じ検査体制でつなぎ、立ち上げの手戻りを減らします。</p>
+        
+    <div class="mock-actions">
+      <a class="mock-btn-primary" href="#contact-preview" onclick="return false;">図面を送って相談する</a>
+      <a class="mock-btn-secondary" href="#capability-preview" onclick="return false;">対応範囲と設備を見る</a>
+    </div>
+      </div>
+      <div class="hero-kpi-bar">
+      <div class="hero-kpi-item">
+        <div class="hero-kpi-item__val">24時間以内</div>
+        <div class="hero-kpi-item__label">加工可否・見積目安の一次回答</div>
+      </div>
+      <div class="hero-kpi-item">
+        <div class="hero-kpi-item__val">1個〜5,000個</div>
+        <div class="hero-kpi-item__label">試作から中量産まで同一工程対応</div>
+      </div>
+      <div class="hero-kpi-item">
+        <div class="hero-kpi-item__val">±0.005mm</div>
+        <div class="hero-kpi-item__label">三次元測定機による公差検査水準</div>
+      </div></div>
+    </div>
+      </div>
+
+      <div class="mock-band">
+        <div class="mock-band__head">
+          <div class="mock-band__eyebrow">選ばれる3つの理由</div>
+          <h3 class="mock-band__title">開発現場の手戻りを減らす、3つの一貫体制</h3>
+        </div>
+        <div class="mock-pillars">
+          
+      <article class="mock-pillar">
+        <span class="mock-pillar__tag">強み 01</span>
+        <h3 class="mock-pillar__title">図面受領から24時間以内に一次回答</h3>
+        <p class="mock-pillar__body">現場の加工担当者が図面を直接確認し、加工可否・見積目安・コストや納期を抑える加工案を24時間以内にご返答します。</p>
+      </article>
+      <article class="mock-pillar">
+        <span class="mock-pillar__tag">強み 02</span>
+        <h3 class="mock-pillar__title">試作1個から中量産5,000個まで同一工程</h3>
+        <p class="mock-pillar__body">試作時の治具と加工条件をそのまま中量産へ引き継ぐため、量産移管時の品質ぶれと再調整の手間を抑えられます。</p>
+      </article>
+      <article class="mock-pillar">
+        <span class="mock-pillar__tag">強み 03</span>
+        <h3 class="mock-pillar__title">三次元測定機による検査成績書を標準添付</h3>
+        <p class="mock-pillar__body">±0.005mm水準の公差要求に対し、加工後の測定データと検査成績書を標準で添付し、受け入れ検査の負担を軽くします。</p>
+      </article>
+        </div>
+      </div>
+
+      <div class="mock-metrics-band">
+        <div class="mock-metrics-grid">
+          
+      <div class="mock-metric">
+        <div class="mock-metric__value" style="font-size: 16px;">手順 01｜図面受領・現場確認</div>
+        <div class="mock-metric__label">加工担当者が形状と公差を直接確認</div>
+      </div>
+      <div class="mock-metric">
+        <div class="mock-metric__value" style="font-size: 16px;">手順 02｜24時間以内に一次回答</div>
+        <div class="mock-metric__label">加工可否・見積目安・短縮案を提示</div>
+      </div>
+      <div class="mock-metric">
+        <div class="mock-metric__value" style="font-size: 16px;">手順 03｜一貫加工・三次元検査</div>
+        <div class="mock-metric__label">検査成績書を添えて指定納期で出荷</div>
+      </div>
+        </div>
+      </div>
+
+      <div class="mock-footer">
+        <span>株式会社クロカワ精密</span>
+        <span>※架空企業による比較確認用の静的見本（送信機能はありません）</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="opt-shell" data-option="c" aria-label="案C 温かみ・伴走生成り型（淡い生成り面×深緑×品格見出し）">
+    <div class="opt-summary">
+      <div class="opt-summary__head">
+        <span class="opt-summary__badge">案C</span>
+        <button type="button" class="opt-summary__focus-btn" data-focus-option="c">この案を大きく見る</button>
+      </div>
+      <h2 class="opt-summary__name">温かみ・伴走生成り型（淡い生成り面×深緑×品格見出し）</h2>
+      <p class="opt-summary__impression">届く印象：現場の困りごとを丁寧に聞いて一緒に考えてくれる、相談しやすい伴走パートナーに見える</p>
+      <p class="opt-summary__points-label">見比べてほしいポイント</p>
+      <ul class="opt-summary__points"><li>生成り背景と落ち着いた明朝見出しが自社らしく映るか</li><li>相談しやすさと精密加工のきっちり感のバランスが取れているか</li><li>やわらかい角丸と広い余白が重すぎないか</li></ul>
+    </div>
+
+    <div class="opt-canvas variant-editorial_warm" style="--opt-primary: #1D4438; --opt-accent: #245E4E; --opt-surface-light: #FFFFFF; --opt-surface-tint: #F7F4EC; --opt-surface-dark: #163028; --opt-cta: #A64B17; --opt-text-primary: #232624; --opt-text-muted: #505753; --opt-text-on-dark: #FFFFFF; --opt-text-muted-dark: #CFE0D9; --opt-text-on-cta: #FFFFFF; --opt-border: #DDD7C9; --opt-border-dark: #2D4D42; --opt-header-bg: #FFFFFF; --opt-header-fg: #232624; --opt-header-border: #DDD7C9; --opt-hero-bg: #F7F4EC; --opt-hero-fg: #232624; --opt-hero-muted: #505753; --opt-hero-eyebrow: #245E4E; --opt-hero-border: #DDD7C9; --opt-hero-secondary-border: #1D4438; --opt-band-bg: #FFFFFF; --opt-card-bg: #F7F4EC; --opt-card-border: transparent; --opt-card-top-rule: 1px solid transparent; --opt-badge-bg: #FFFFFF; --opt-font-heading: &#39;Hiragino Mincho ProN&#39;, &#39;Yu Mincho&#39;, serif; --opt-font-body: &#39;Hiragino Sans&#39;, &#39;Yu Gothic&#39;, sans-serif; --opt-font-num: &#39;Helvetica Neue&#39;, Arial, sans-serif; --opt-heading-weight: 700; --opt-heading-tracking: 0.01em; --opt-radius-sm: 8px; --opt-radius-card: 14px; --opt-radius-btn: 9999px; --opt-radius-badge: 9999px; --opt-border-width: 1px; --opt-card-shadow: 0 4px 16px rgba(22, 48, 40, 0.06)">
+      <div class="mock-header">
+        <div class="mock-brand">
+          <svg class="mock-brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">  <rect x="2" y="2" width="28" height="28" rx="4" stroke="#1D4438" stroke-width="2" />  <path d="M9 10V22M9 16L18 10M13 13.5L21 22" stroke="#1D4438" stroke-width="2.2" stroke-linecap="square" />  <rect x="21" y="9" width="4" height="4" fill="#A64B17" /></svg>
+          <div class="mock-brand__text">
+            <span class="mock-brand__name">株式会社クロカワ精密</span>
+            <span class="mock-brand__sub">精密金属加工・試作から中量産まで一貫対応</span>
+          </div>
+        </div>
+        <div class="mock-nav">
+          <span class="mock-nav__link">選ばれる理由</span><span class="mock-nav__link">対応加工・設備</span><span class="mock-nav__link">品質検査</span>
+          <a class="mock-nav__cta" href="#contact-preview" onclick="return false;">図面を送って相談する</a>
+        </div>
+      </div>
+
+      <div class="mock-hero">
+        
+    <div class="mock-hero__inner">
+      <div class="mock-hero__eyebrow">精密金属加工・試作から中量産まで一貫対応</div>
+      <h2 class="mock-hero__title">図面1枚・試作1個から、量産基準の精密加工を最短納期で</h2>
+      <p class="mock-hero__sub">加工現場の担当者が図面段階から直接ご対応。試作と量産を同じ工程・同じ検査体制でつなぎ、立ち上げの手戻りを減らします。</p>
+      
+    <div class="mock-actions">
+      <a class="mock-btn-primary" href="#contact-preview" onclick="return false;">図面を送って相談する</a>
+      <a class="mock-btn-secondary" href="#capability-preview" onclick="return false;">対応範囲と設備を見る</a>
+    </div>
+      <div class="editorial-note">
+      <div class="editorial-note__item">
+        <div class="editorial-note__step">手順 01</div>
+        <div class="editorial-note__label">図面受領・現場確認</div>
+        <div class="editorial-note__detail">加工担当者が形状と公差を直接確認</div>
+      </div>
+      <div class="editorial-note__item">
+        <div class="editorial-note__step">手順 02</div>
+        <div class="editorial-note__label">24時間以内に一次回答</div>
+        <div class="editorial-note__detail">加工可否・見積目安・短縮案を提示</div>
+      </div>
+      <div class="editorial-note__item">
+        <div class="editorial-note__step">手順 03</div>
+        <div class="editorial-note__label">一貫加工・三次元検査</div>
+        <div class="editorial-note__detail">検査成績書を添えて指定納期で出荷</div>
+      </div></div>
+    </div>
+      </div>
+
+      <div class="mock-band">
+        <div class="mock-band__head">
+          <div class="mock-band__eyebrow">選ばれる3つの理由</div>
+          <h3 class="mock-band__title">開発現場の手戻りを減らす、3つの一貫体制</h3>
+        </div>
+        <div class="mock-pillars">
+          
+      <article class="mock-pillar">
+        <span class="mock-pillar__tag">強み 01</span>
+        <h3 class="mock-pillar__title">図面受領から24時間以内に一次回答</h3>
+        <p class="mock-pillar__body">現場の加工担当者が図面を直接確認し、加工可否・見積目安・コストや納期を抑える加工案を24時間以内にご返答します。</p>
+      </article>
+      <article class="mock-pillar">
+        <span class="mock-pillar__tag">強み 02</span>
+        <h3 class="mock-pillar__title">試作1個から中量産5,000個まで同一工程</h3>
+        <p class="mock-pillar__body">試作時の治具と加工条件をそのまま中量産へ引き継ぐため、量産移管時の品質ぶれと再調整の手間を抑えられます。</p>
+      </article>
+      <article class="mock-pillar">
+        <span class="mock-pillar__tag">強み 03</span>
+        <h3 class="mock-pillar__title">三次元測定機による検査成績書を標準添付</h3>
+        <p class="mock-pillar__body">±0.005mm水準の公差要求に対し、加工後の測定データと検査成績書を標準で添付し、受け入れ検査の負担を軽くします。</p>
+      </article>
+        </div>
+      </div>
+
+      <div class="mock-metrics-band">
+        <div class="mock-metrics-grid">
+          
+      <div class="mock-metric">
+        <div class="mock-metric__value">24時間以内</div>
+        <div class="mock-metric__label">加工可否・見積目安の一次回答</div>
+      </div>
+      <div class="mock-metric">
+        <div class="mock-metric__value">1個〜5,000個</div>
+        <div class="mock-metric__label">試作から中量産まで同一工程対応</div>
+      </div>
+      <div class="mock-metric">
+        <div class="mock-metric__value">±0.005mm</div>
+        <div class="mock-metric__label">三次元測定機による公差検査水準</div>
+      </div>
+        </div>
+      </div>
+
+      <div class="mock-footer">
+        <span>株式会社クロカワ精密</span>
+        <span>※架空企業による比較確認用の静的見本（送信機能はありません）</span>
+      </div>
+    </div>
+  </section>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var VALID_VIEWS = ["compare", "a", "b", "c"];
+      var body = document.body;
+      var buttons = Array.prototype.slice.call(document.querySelectorAll("[data-set-view]"));
+
+      function applyView(view, syncUrl) {
+        var next = VALID_VIEWS.indexOf(view) !== -1 ? view : "compare";
+        body.setAttribute("data-view", next);
+        buttons.forEach(function (btn) {
+          var isMatch = btn.getAttribute("data-set-view") === next;
+          btn.setAttribute("aria-pressed", isMatch ? "true" : "false");
+        });
+        if (syncUrl && window.history && typeof window.history.replaceState === "function") {
+          try {
+            var url = new URL(window.location.href);
+            url.searchParams.set("view", next);
+            window.history.replaceState(null, "", url.toString());
+          } catch (_err) {
+            /* file:// fallback */
+          }
+        }
+      }
+
+      var params = new URLSearchParams(window.location.search);
+      if (params.get("clean") === "1") {
+        body.classList.add("is-clean");
+      }
+      applyView((params.get("view") || "compare").toLowerCase(), false);
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          applyView(btn.getAttribute("data-set-view"), true);
+        });
+      });
+
+      var focusButtons = Array.prototype.slice.call(document.querySelectorAll("[data-focus-option]"));
+      focusButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          applyView(btn.getAttribute("data-focus-option"), true);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

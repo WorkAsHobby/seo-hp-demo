@@ -1,0 +1,1432 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>株式会社クロカワ精密（架空の企業）｜コーポレートデザイン決定 全段通し実演見本</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    :root {
+      --primary: #172B44;
+      --accent: #1D5E87;
+      --light: #FFFFFF;
+      --tint: #F3F6FA;
+      --dark: #0E1C2F;
+      --action: #C2430A;
+      --action-hover: #9A3206;
+      --ink: #18222F;
+      --muted: #495768;
+      --on-dark: #FFFFFF;
+      --muted-dark: #C8D5E4;
+      --line: #D4DEE9;
+      --line-dark: #293D57;
+      --ok: #166534;
+      --ok-bg: #ECFDF3;
+      --ok-line: #B7E4C7;
+      --font-ja: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-num: "Helvetica Neue", Arial, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--light);
+      color: var(--ink);
+      font-family: var(--font-ja);
+      font-size: 16px;
+      line-height: 1.78;
+      letter-spacing: 0.01em;
+      font-feature-settings: "palt";
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Top Fictional Banner */
+    .fictional-banner {
+      background: var(--dark);
+      color: var(--on-dark);
+      font-size: 13.5px;
+      font-weight: 700;
+      text-align: center;
+      padding: 10px 16px;
+      letter-spacing: 0.02em;
+      border-bottom: 3px solid var(--action);
+    }
+
+    /* Sticky Top Navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 70px;
+      padding: 10px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--primary);
+      min-width: 0;
+    }
+
+    .brand__mark {
+      width: 34px;
+      height: 34px;
+      flex: none;
+    }
+
+    .brand__name {
+      display: block;
+      font-size: 15.5px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--primary);
+    }
+
+    .brand__sub {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .header-nav a {
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 9px 11px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      border-radius: 6px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .header-nav a:hover {
+      background: var(--tint);
+      color: var(--primary);
+    }
+
+    .header-nav a.nav-primary {
+      background: var(--action);
+      color: #FFFFFF;
+      padding: 9px 16px;
+      margin-left: 4px;
+    }
+
+    .header-nav a.nav-primary:hover {
+      background: var(--action-hover);
+      color: #FFFFFF;
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      min-height: 48px;
+      padding: 11px 22px;
+      border-radius: 6px;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn--primary {
+      background: var(--action);
+      color: #FFFFFF;
+      border-color: var(--action);
+    }
+
+    .btn--primary:hover {
+      background: var(--action-hover);
+      border-color: var(--action-hover);
+    }
+
+    .btn--secondary {
+      background: #FFFFFF;
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .btn--secondary:hover {
+      background: var(--tint);
+    }
+
+    .btn--subtle {
+      background: var(--tint);
+      color: var(--primary);
+      border-color: var(--line);
+      min-height: 44px;
+      padding: 8px 14px;
+      font-size: 13.5px;
+    }
+
+    .btn--subtle:hover {
+      background: #E5EDF6;
+      border-color: #B6C7DA;
+    }
+
+    /* Sections */
+    .band {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .band--tint {
+      background: var(--tint);
+    }
+
+    .band--dark {
+      background: var(--dark);
+      color: var(--on-dark);
+      border-bottom: 0;
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      margin: 0 0 10px;
+    }
+
+    .band--dark .section-kicker {
+      color: #7CE0FA;
+    }
+
+    .section-heading {
+      margin: 0 0 12px;
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.32;
+      letter-spacing: -0.01em;
+      color: var(--primary);
+      text-wrap: balance;
+    }
+
+    .band--dark .section-heading {
+      color: #FFFFFF;
+    }
+
+    .section-lead {
+      margin: 0 0 32px;
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 780px;
+    }
+
+    .band--dark .section-lead {
+      color: var(--muted-dark);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 58px 0 64px;
+      background: var(--light);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #FFF6F1;
+      border: 1px solid #F0C2AD;
+      color: #9A3206;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 5px 13px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero-title {
+      margin: 0 0 16px;
+      font-size: 36px;
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+      color: var(--primary);
+      text-wrap: balance;
+    }
+
+    .hero-lead {
+      margin: 0 0 26px;
+      font-size: 16px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .journey-panel {
+      background: var(--tint);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 22px;
+    }
+
+    .journey-panel__title {
+      margin: 0 0 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .journey-list {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .journey-item {
+      display: grid;
+      grid-template-columns: 40px minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: center;
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 11px 13px;
+    }
+
+    .journey-num {
+      font-family: var(--font-num);
+      font-variant-numeric: tabular-nums;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--tint);
+      text-align: center;
+      padding: 4px 0;
+      border-radius: 4px;
+    }
+
+    .journey-item strong {
+      display: block;
+      font-size: 14px;
+      color: var(--primary);
+      line-height: 1.35;
+    }
+
+    .journey-item span {
+      display: block;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .pill-done {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--ok);
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-line);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Cards & Grids */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 24px;
+      box-shadow: 0 1px 2px rgba(14, 28, 47, 0.05);
+    }
+
+    .card--highlight {
+      border-top: 3px solid var(--primary);
+    }
+
+    .card--action {
+      border-top: 3px solid var(--action);
+    }
+
+    .card__tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--tint);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .card__title {
+      margin: 0 0 10px;
+      font-size: 18.5px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.35;
+    }
+
+    .card__text {
+      margin: 0;
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .clean-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .clean-list li {
+      padding-left: 16px;
+      position: relative;
+      font-size: 14.5px;
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    .clean-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 7px;
+      height: 7px;
+      border-radius: 2px;
+      background: var(--accent);
+    }
+
+    /* Visual Impression Sliders (pure HTML/CSS, zero <input>) */
+    .slider-list {
+      display: grid;
+      gap: 15px;
+    }
+
+    .slider-row {
+      padding-bottom: 13px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .slider-row:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .slider-poles {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 7px;
+    }
+
+    .slider-track {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
+      height: 22px;
+    }
+
+    .slider-track::before {
+      content: "";
+      position: absolute;
+      left: 10%;
+      right: 10%;
+      top: 50%;
+      height: 2px;
+      background: var(--line);
+      transform: translateY(-50%);
+    }
+
+    .slider-dot {
+      position: relative;
+      z-index: 1;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 2px solid #9CB0C9;
+      margin: 0 auto;
+    }
+
+    .slider-dot--active {
+      width: 17px;
+      height: 17px;
+      background: var(--action);
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 0 0 2px var(--action);
+    }
+
+    .slider-note {
+      margin: 5px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    .ng-chip {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #9A2C1D;
+      background: #FEF2F2;
+      border: 1px solid #F5C2C0;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .fixed-copy-box {
+      background: var(--tint);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--primary);
+      border-radius: 6px;
+      padding: 15px 16px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .fixed-copy-box__headline {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.45;
+    }
+
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .metric-pill {
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+
+    .metric-pill strong {
+      display: block;
+      font-family: var(--font-num);
+      font-variant-numeric: tabular-nums;
+      font-size: 15px;
+      color: var(--primary);
+    }
+
+    .metric-pill span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* Comparison Launchpad */
+    .stage-deck {
+      display: grid;
+      gap: 24px;
+    }
+
+    .stage-panel {
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 26px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .stage-panel__head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .stage-panel__title {
+      margin: 4px 0 6px;
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .stage-panel__desc {
+      margin: 0;
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 720px;
+    }
+
+    .option-trio {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .option-card {
+      background: var(--tint);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .option-card--chosen {
+      background: #FFFFFF;
+      border: 2px solid var(--primary);
+    }
+
+    .option-card__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .option-badge {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary);
+      background: #E4ECF5;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .chosen-badge {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #FFFFFF;
+      background: var(--action);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .option-card h4 {
+      margin: 0;
+      font-size: 15.5px;
+      color: var(--primary);
+    }
+
+    .option-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .substage-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .substage-row {
+      display: grid;
+      grid-template-columns: 165px minmax(0, 1fr) auto;
+      gap: 16px;
+      align-items: center;
+      background: var(--tint);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+
+    .substage-row__label {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .substage-row__summary {
+      font-size: 14px;
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    .substage-row__note {
+      display: block;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* 1-Sheet Brand Guide Summary */
+    .swatch-strip {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .swatch-chip {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 10px;
+      background: var(--tint);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .swatch-box {
+      width: 22px;
+      height: 22px;
+      border-radius: 4px;
+      flex: none;
+      border: 1px solid rgba(23, 43, 68, 0.22);
+    }
+
+    /* 3-Media Showcase Cards */
+    .media-card {
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .media-card__preview {
+      background: var(--tint);
+      padding: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .mini-window {
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 12px;
+      min-height: 138px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 2px 6px rgba(14, 28, 47, 0.06);
+    }
+
+    .media-card__body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .media-card__title {
+      margin: 0 0 6px;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .media-card__desc {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* Closing Start Band */
+    .start-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin: 26px 0 28px;
+    }
+
+    .start-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--line-dark);
+      border-radius: 8px;
+      padding: 18px;
+    }
+
+    .start-card__step {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      color: #FAD07F;
+      margin-bottom: 6px;
+    }
+
+    .start-card h3 {
+      margin: 0 0 6px;
+      font-size: 16.5px;
+      color: #FFFFFF;
+    }
+
+    .start-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted-dark);
+      line-height: 1.6;
+    }
+
+    .start-quote {
+      background: rgba(194, 67, 10, 0.16);
+      border: 1.5px solid #E88255;
+      border-radius: 8px;
+      padding: 18px 22px;
+      font-size: 17px;
+      font-weight: 800;
+      color: #FFFFFF;
+      line-height: 1.6;
+    }
+
+    .site-footer {
+      background: #091321;
+      color: var(--muted-dark);
+      padding: 22px 0;
+      font-size: 13px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Mobile (<= 860px & 390px) */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .grid-3,
+      .grid-2,
+      .option-trio,
+      .start-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .substage-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      body { font-size: 15px; }
+      .container { padding: 0 16px; }
+      .band { padding: 48px 0; }
+      .hero { padding: 36px 0 42px; }
+      .hero-title { font-size: 25px; }
+      .section-heading { font-size: 22px; }
+      .header-nav { display: none; }
+      .btn-row { flex-direction: column; align-items: stretch; }
+      .btn { width: 100%; white-space: normal; text-align: center; }
+      .metrics-strip { grid-template-columns: 1fr; }
+      .swatch-strip { grid-template-columns: 1fr; }
+      .stage-panel { padding: 18px; }
+      .card { padding: 18px; }
+      .journey-item { grid-template-columns: 34px minmax(0, 1fr); }
+      .pill-done { grid-column: 2; justify-self: start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="fictional-banner" role="note">
+    ※架空企業（株式会社クロカワ精密）を使った実演見本です（実在の企業・個人・取引先とは一切関係ありません）
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="28" height="28" rx="4" stroke="#172B44" stroke-width="2" />
+          <path d="M9 10V22M9 16L18 10M13 13.5L21 22" stroke="#172B44" stroke-width="2.2" stroke-linecap="square" />
+          <rect x="21" y="9" width="4" height="4" fill="#C2430A" />
+        </svg>
+        <div>
+          <span class="brand__name">株式会社クロカワ精密（架空の企業）</span>
+          <span class="brand__sub">コーポレートデザイン決定・全段通し実演見本</span>
+        </div>
+      </a>
+      <nav class="header-nav" aria-label="ページ内移動">
+        <a href="#intake">① 入口の聞き取り</a>
+        <a href="#comparisons">② 各段の見比べ</a>
+        <a href="#guide">③ 1枚ガイド要約</a>
+        <a href="#applied">④ 3媒体の実物</a>
+        <a href="#start">⑤ 始め方</a>
+        <a class="nav-primary" href="./hp-apply-preview.html">3媒体の実物を見る</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-badge">架空企業による実演見本｜入口から3媒体反映まで</span>
+          <h1 class="hero-title">会社の「顔」を、入口の聞き取りから6段階で見比べて決めた実演見本</h1>
+          <p class="hero-lead">
+            架空の精密金属加工メーカー「株式会社クロカワ精密（架空の企業）」を題材に、最初の聞き取り・各段階の見比べ・1枚のデザインガイド・ホームページや提案資料への反映まで、全工程を通した実例をまとめています。下のボタンから、実際の見比べ画面や完成見本をそのまま開けます。
+          </p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="./stage1-comparison.html">ステップ1：方向性3案を見る</a>
+            <a class="btn btn--secondary" href="./stages-2-to-6-comparison.html">ステップ2〜6を見る</a>
+            <a class="btn btn--secondary" href="./hp-apply-preview.html">完成した3媒体を見る</a>
+          </div>
+        </div>
+
+        <aside class="journey-panel" aria-label="全段通しの流れ">
+          <h2 class="journey-panel__title">この実演見本で確認できる4つの工程</h2>
+          <ol class="journey-list">
+            <li class="journey-item">
+              <span class="journey-num">01</span>
+              <div>
+                <strong>入口の聞き取り（ステップ0）</strong>
+                <span>会社の軸・最優先の相手・印象スライダー・禁止語</span>
+              </div>
+              <span class="pill-done">実演完了</span>
+            </li>
+            <li class="journey-item">
+              <span class="journey-num">02</span>
+              <div>
+                <strong>ステップ1：方向性3案の見比べ</strong>
+                <span>同じ文章で世界観の違う3案を比較して決定</span>
+              </div>
+              <span class="pill-done">実演完了</span>
+            </li>
+            <li class="journey-item">
+              <span class="journey-num">03</span>
+              <div>
+                <strong>ステップ2〜6：細部の確定と途中調整</strong>
+                <span>ロゴ・色（途中調整あり）・書体・余白・写真と言葉</span>
+              </div>
+              <span class="pill-done">実演完了</span>
+            </li>
+            <li class="journey-item">
+              <span class="journey-num">04</span>
+              <div>
+                <strong>1枚ガイド ＋ 3媒体への統一反映</strong>
+                <span>ホームページ・提案スライド・図解カード見本</span>
+              </div>
+              <span class="pill-done">実演完了</span>
+            </li>
+          </ol>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 1: INTAKE -->
+    <section class="band band--tint" id="intake">
+      <div class="container">
+        <p class="section-kicker">① 入口の聞き取り結果（ステップ0）</p>
+        <h2 class="section-heading">デザイン案を描く前に揃えた「会社の考え」と「避けたい印象」</h2>
+        <p class="section-lead">
+          最初に色や雰囲気を決め打ちせず、まず約15分の聞き取りで会社の軸・最優先の相手・印象の方向・使わない言葉を言葉にして揃えました。
+        </p>
+
+        <div class="grid-3" style="margin-bottom:22px;">
+          <article class="card card--highlight">
+            <span class="card__tag">何をしている会社か</span>
+            <h3 class="card__title">試作1個から中量産5,000個まで一貫加工</h3>
+            <p class="card__text">産業機械・ロボット・自動化装置の精密金属部品（アルミ・ステンレス・難削材）を、図面1枚から一貫加工する中堅メーカー（架空設定）。</p>
+          </article>
+
+          <article class="card card--highlight">
+            <span class="card__tag">他社とどう違うか</span>
+            <h3 class="card__title">現場直結の24時間回答と同一工程検査</h3>
+            <ul class="clean-list">
+              <li>図面受領から24時間以内に加工可否と見積目安を現場担当が直接回答</li>
+              <li>試作1個から中量産5,000個まで同一治具・同一検査基準で一貫対応</li>
+              <li>三次元測定機の検査成績書を標準添付し、±0.005mm水準へ対応</li>
+            </ul>
+          </article>
+
+          <article class="card card--highlight">
+            <span class="card__tag">なぜこの仕事をしているか</span>
+            <h3 class="card__title">量産立ち上げ時の精度ぶれと手戻りをなくす</h3>
+            <p class="card__text">「試作は良かったのに量産で精度がぶれた」という開発現場の手戻りをなくし、装置メーカーが新製品を迷わず世に出せる土台を支えるため。</p>
+          </article>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:22px;">
+          <article class="card">
+            <span class="card__tag">価値観と最優先の相手</span>
+            <h3 class="card__title">大切にしている3つの価値観</h3>
+            <ul class="clean-list" style="margin-bottom:18px;">
+              <li>約束した納期と寸法公差を守る</li>
+              <li>図面の段階から現場目線で加工コストと納期の改善案を出す</li>
+              <li>できない加工条件や前提も隠さず正直に伝える</li>
+            </ul>
+            <h4 style="margin:0 0 8px;font-size:15px;color:#172B44;">最優先で届けたい相手（1位）</h4>
+            <p class="card__text" style="margin-bottom:10px;">
+              <strong>産業機械・ロボットメーカーの開発責任者・機械設計リーダー</strong><br>
+              試作を頼んだ町工場が量産に対応できず、量産移管のたびに精度と納期が崩れる悩みを抱えています。
+            </p>
+            <p style="margin:0;font-size:13.5px;color:#495768;">2位：中堅装置メーカーの経営者・工場長 ／ 3位：製造業の調達・外注管理担当者</p>
+          </article>
+
+          <article class="card">
+            <span class="card__tag">印象スライダーの回答（5軸）</span>
+            <h3 class="card__title">目指す空気感のバランス</h3>
+            <div class="slider-list">
+              <div class="slider-row">
+                <div class="slider-poles"><span>親しみやすい・相談しやすい</span><span>威厳がある・重厚</span></div>
+                <div class="slider-track" role="img" aria-label="5段階中2：親しみやすい寄り">
+                  <span class="slider-dot"></span><span class="slider-dot slider-dot--active"></span><span class="slider-dot"></span><span class="slider-dot"></span><span class="slider-dot"></span>
+                </div>
+                <p class="slider-note">回答：親しみやすさ寄り（2）— 図面1枚でも気軽に相談できる誠実さ</p>
+              </div>
+              <div class="slider-row">
+                <div class="slider-poles"><span>現代的・先進的</span><span>伝統的・老舗の安心感</span></div>
+                <div class="slider-track" role="img" aria-label="5段階中2：現代的寄り">
+                  <span class="slider-dot"></span><span class="slider-dot slider-dot--active"></span><span class="slider-dot"></span><span class="slider-dot"></span><span class="slider-dot"></span>
+                </div>
+                <p class="slider-note">回答：現代的寄り（2）— 整理整頓された現代の精密工場感</p>
+              </div>
+              <div class="slider-row">
+                <div class="slider-poles"><span>静か・落ち着いた誠実さ</span><span>活発・スピード感</span></div>
+                <div class="slider-track" role="img" aria-label="5段階中2：静かな誠実さ寄り">
+                  <span class="slider-dot"></span><span class="slider-dot slider-dot--active"></span><span class="slider-dot"></span><span class="slider-dot"></span><span class="slider-dot"></span>
+                </div>
+                <p class="slider-note">回答：静かな誠実さ寄り（2）— 回答の早さは数字で誠実に示す</p>
+              </div>
+              <div class="slider-row">
+                <div class="slider-poles"><span>やわらかい・温かみ</span><span>きっちり・精密で鋭い</span></div>
+                <div class="slider-track" role="img" aria-label="5段階中4：きっちり精密寄り">
+                  <span class="slider-dot"></span><span class="slider-dot"></span><span class="slider-dot"></span><span class="slider-dot slider-dot--active"></span><span class="slider-dot"></span>
+                </div>
+                <p class="slider-note">回答：きっちり精密寄り（4）— 線と余白が整然とした印象</p>
+              </div>
+              <div class="slider-row">
+                <div class="slider-poles"><span>隣で伴走する相談役</span><span>前に立つ専門家</span></div>
+                <div class="slider-track" role="img" aria-label="5段階中2：伴走寄り">
+                  <span class="slider-dot"></span><span class="slider-dot slider-dot--active"></span><span class="slider-dot"></span><span class="slider-dot"></span><span class="slider-dot"></span>
+                </div>
+                <p class="slider-note">回答：伴走寄り（2）— 現場担当が設計者の隣で一緒に解決する距離感</p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <span class="card__tag">避けたい印象と前提条件</span>
+            <h3 class="card__title">やらないこと・活かす既存素材</h3>
+            <ul class="clean-list" style="margin-bottom:14px;">
+              <li><strong>避けたい印象</strong>：大げさな売り込み・真っ暗で近寄りがたい雰囲気・雑然として古臭い構成</li>
+              <li><strong>活かす既存素材</strong>：既存名刺の深い鉄紺をそのまま継承。ロゴは暫定版で配置ルールを先に決める</li>
+              <li><strong>使わない表現</strong>：根拠のない断言や誇張（下のような言葉は全画面で自動点検し排除）</li>
+            </ul>
+            <div class="tag-cloud" aria-label="使わない言葉の例">
+              <span class="ng-chip">誇張・大げさな売り込み表現</span>
+              <span class="ng-chip">根拠のない「一番・最安」の断言</span>
+              <span class="ng-chip">AI生成の飾り画像</span>
+              <span class="ng-chip">許可のない実在社名・個人名</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="card__tag">全段共通の見比べ文章</span>
+            <h3 class="card__title">ステップ1〜5で変えずに使った自社題材</h3>
+            <p class="card__text" style="margin-bottom:12px;">見た目の違いだけを公平に見比べるため、次の見出し・数字・ボタン文言を全案で統一しました。</p>
+            <div class="fixed-copy-box">
+              <p class="fixed-copy-box__headline">図面1枚・試作1個から、量産基準の精密加工を最短納期で</p>
+              <div class="metrics-strip">
+                <div class="metric-pill"><strong>24時間以内</strong><span>一次回答目安</span></div>
+                <div class="metric-pill"><strong>1〜5,000個</strong><span>試作〜中量産</span></div>
+                <div class="metric-pill"><strong>±0.005mm</strong><span>公差検査水準</span></div>
+              </div>
+              <p style="margin:0;font-size:13px;color:#495768;">ボタン文言：「図面を送って相談する」／「対応範囲と設備を見る」</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: STAGE COMPARISONS -->
+    <section class="band" id="comparisons">
+      <div class="container">
+        <p class="section-kicker">② 各段の見比べ実物（ステップ1〜6）</p>
+        <h2 class="section-heading">実際の見比べ画面を、ワンクリックで開けます</h2>
+        <p class="section-lead">
+          前の段階で選んだ土台を固定したまま、1段階につき1つの軸だけを見比べて決定した画面です。どの見比べ画面も、そのまま押して切り替えて確認できます。
+        </p>
+
+        <div class="stage-deck">
+          <!-- Stage 1 -->
+          <article class="stage-panel card--action">
+            <div class="stage-panel__head">
+              <div>
+                <span class="card__tag">ステップ1｜全体の方向性</span>
+                <h3 class="stage-panel__title">同じ文章で世界観の違う3案を見比べ</h3>
+                <p class="stage-panel__desc">色違いではなく、明暗・構図・文字組・余白まで大きく異なる3案を並べて比較し、案Aを選びました。</p>
+              </div>
+              <a class="btn btn--primary" href="./stage1-comparison.html">ステップ1：方向性3案を見比べる</a>
+            </div>
+
+            <div class="option-trio">
+              <div class="option-card option-card--chosen">
+                <div>
+                  <div class="option-card__top">
+                    <span class="option-badge">案A</span>
+                    <span class="chosen-badge">採用</span>
+                  </div>
+                  <h4 style="margin-top:8px;">誠実・精密白面型</h4>
+                  <p style="margin-top:6px;">白地基調＋深い鉄紺＋深朱銅ボタン。既存名刺の鉄紺が映え、整理整頓された精密工場の誠実さと相談しやすさが両立。</p>
+                </div>
+                <a class="btn btn--subtle" href="./stage1-comparison.html?view=a">案Aを大きく見る</a>
+              </div>
+
+              <div class="option-card">
+                <div>
+                  <div class="option-card__top">
+                    <span class="option-badge">案B</span>
+                    <span style="font-size:12px;font-weight:700;color:#495768;">見送り</span>
+                  </div>
+                  <h4 style="margin-top:8px;">先端・濃色エッジ型</h4>
+                  <p style="margin-top:6px;">先端感は高い一方、濃い画面が第一印象で少し硬く、試作1個から相談したい相手には近寄りがたく映るため見送り。</p>
+                </div>
+                <a class="btn btn--subtle" href="./stage1-comparison.html?view=b">案Bを見る</a>
+              </div>
+
+              <div class="option-card">
+                <div>
+                  <div class="option-card__top">
+                    <span class="option-badge">案C</span>
+                    <span style="font-size:12px;font-weight:700;color:#495768;">見送り</span>
+                  </div>
+                  <h4 style="margin-top:8px;">温かみ・伴走生成り型</h4>
+                  <p style="margin-top:6px;">相談しやすさは良い一方、±0.005mmの精密金属加工らしいキレと整然さが弱く見えたため見送り。</p>
+                </div>
+                <a class="btn btn--subtle" href="./stage1-comparison.html?view=c">案Cを見る</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Stages 2 to 6 -->
+          <article class="stage-panel card--highlight">
+            <div class="stage-panel__head">
+              <div>
+                <span class="card__tag">ステップ2〜6｜ロゴ・色・書体・余白・写真と言葉</span>
+                <h3 class="stage-panel__title">決定済みの土台を守りながら、5つの要素を順に確定</h3>
+                <p class="stage-panel__desc">ステップ3（色）では「案Aの鉄紺基調に、ボタンだけ深朱銅を合わせたい」という途中調整も実演しています。</p>
+              </div>
+              <a class="btn btn--primary" href="./stages-2-to-6-comparison.html">ステップ2〜6の見比べを開く</a>
+            </div>
+
+            <div class="substage-list">
+              <div class="substage-row">
+                <div class="substage-row__label">ステップ2：ロゴの扱い</div>
+                <div class="substage-row__summary">
+                  <strong>案Aを採用</strong>：白地は原色、濃い帯は白反転、写真上は薄い暗幕を敷いて白反転。
+                  <span class="substage-row__note">5場面（HP上部・濃紺帯・写真上・スライド・カード）すべてで窮屈にならない標準余白。</span>
+                </div>
+                <a class="btn btn--subtle" href="./stages-2-to-6-comparison.html?stage=2">ロゴの見比べへ</a>
+              </div>
+
+              <div class="substage-row">
+                <div class="substage-row__label">ステップ3：色（3媒体）</div>
+                <div class="substage-row__summary">
+                  <strong>途中調整案 A-2 を採用</strong>：案Aの深い鉄紺を保ち、主ボタンを深朱銅へ調整して3媒体を統一。
+                  <span class="substage-row__note">濃い帯の上でも見分けやすい色へ裏側の自動確認で補正してから再比較しました。</span>
+                </div>
+                <a class="btn btn--subtle" href="./stages-2-to-6-comparison.html?stage=3">色の見比べへ</a>
+              </div>
+
+              <div class="substage-row">
+                <div class="substage-row__label">ステップ4：書体</div>
+                <div class="substage-row__summary">
+                  <strong>案Aを採用</strong>：クセのない現代的なゴシック体＋数字の桁揃え。
+                  <span class="substage-row__note">公差の数値や長い加工説明がスマホ画面でも疲れずにすっと頭に入る組み方。</span>
+                </div>
+                <a class="btn btn--subtle" href="./stages-2-to-6-comparison.html?stage=4">書体の見比べへ</a>
+              </div>
+
+              <div class="substage-row">
+                <div class="substage-row__label">ステップ5：余白と形</div>
+                <div class="substage-row__summary">
+                  <strong>案Aを採用</strong>：標準のゆとり余白＋控えめな角の形＋細い1本の区切り線。
+                  <span class="substage-row__note">精密さと相談しやすさの中間を取り、スマホで押しやすいボタンの大きさを確保。</span>
+                </div>
+                <a class="btn btn--subtle" href="./stages-2-to-6-comparison.html?stage=5">余白と形の見比べへ</a>
+              </div>
+
+              <div class="substage-row">
+                <div class="substage-row__label">ステップ6：写真と言葉</div>
+                <div class="substage-row__summary">
+                  <strong>前半・後半とも案Aを採用</strong>：自然光の現場実写＋細い工程図（AI生成画像は不使用）／事実先頭の「です・ます調」。
+                  <span class="substage-row__note">納期・ロット・公差と前提条件を先に誠実に伝える語り口に統一。</span>
+                </div>
+                <a class="btn btn--subtle" href="./stages-2-to-6-comparison.html?stage=6">写真と言葉の見比べへ</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: 1-SHEET BRAND GUIDE SUMMARY -->
+    <section class="band band--tint" id="guide">
+      <div class="container">
+        <p class="section-kicker">③ 確定した「デザインの決まり 1枚ガイド」の要約</p>
+        <h2 class="section-heading">だれが見ても2分で揃えられる、6つの決まり</h2>
+        <p class="section-lead">
+          全6段階の決定を1枚のガイドにまとめ、ホームページ・提案資料・図解カードを作るたびに毎回迷わず同じ品質で仕上げられる状態にしました。
+        </p>
+
+        <div class="grid-3">
+          <article class="card">
+            <span class="card__tag">決まり 01｜方向性</span>
+            <h3 class="card__title">誠実・精密白面型</h3>
+            <p class="card__text">白地を読みやすさの土台に置き、淡い青灰で章を区切り、実績数値と締めの案内だけを深い鉄紺の帯で引き締めます。</p>
+          </article>
+
+          <article class="card">
+            <span class="card__tag">決まり 02｜ロゴの扱い</span>
+            <h3 class="card__title">文字高さ分の余白と背景別切替</h3>
+            <p class="card__text">上下左右に文字高さ1倍以上の余白を確保。白地は原色、濃紺面は白反転、写真上は薄い暗幕を敷いて白反転。変形や縁取りは禁止です。</p>
+          </article>
+
+          <article class="card">
+            <span class="card__tag">決まり 03｜色（配分 75 : 18 : 7）</span>
+            <h3 class="card__title">白地を広く、ボタン色だけ1点集中</h3>
+            <div class="swatch-strip">
+              <div class="swatch-chip"><span class="swatch-box" style="background:#FFFFFF"></span>白・淡青灰（75%｜読みやすさの土台）</div>
+              <div class="swatch-chip"><span class="swatch-box" style="background:#172B44"></span>深い鉄紺（18%｜見出し・帯・名刺継承）</div>
+              <div class="swatch-chip"><span class="swatch-box" style="background:#1D5E87"></span>青灰（補助｜番号・リンク・細い強調）</div>
+              <div class="swatch-chip"><span class="swatch-box" style="background:#C2430A"></span>深朱銅（7%内｜大事なボタン・要点1か所）</div>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="card__tag">決まり 04｜書体と文字組</span>
+            <h3 class="card__title">現代ゴシック＋数字の桁揃え</h3>
+            <p class="card__text">見出しも本文もクセのないゴシック体で統一し、納期や公差の数字は桁を揃えて表示。スマホでも読みやすい文字サイズとゆとりの行間を守ります。</p>
+          </article>
+
+          <article class="card">
+            <span class="card__tag">決まり 05｜余白と形</span>
+            <h3 class="card__title">控えめな角の形＋細い区切り線</h3>
+            <p class="card__text">詰まりすぎない標準余白で左右の端を揃えます。1つのカードに要素を詰め込みすぎず、スマホでも指で押しやすいボタンの高さを守ります。</p>
+          </article>
+
+          <article class="card">
+            <span class="card__tag">決まり 06｜写真・図・言葉</span>
+            <h3 class="card__title">自然光の実写と、事実先頭の丁寧語</h3>
+            <p class="card__text">現場の実写と細い工程図を優先し、AI生成の飾り画像は使いません。言葉は納期・ロット・公差の事実と前提条件を先に誠実に書きます。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: APPLIED 3 MEDIA -->
+    <section class="band" id="applied">
+      <div class="container">
+        <p class="section-kicker">④ 確定デザインを当てた3媒体の実物</p>
+        <h2 class="section-heading">同じ基準を当てた、ホームページ・提案資料・図解カード</h2>
+        <p class="section-lead">
+          決めた色・書体・余白・ロゴの扱い・言葉づかいを、3つの媒体へそのまま当てた完成見本です。3つを並べても1つの会社の顔として揃っていることをご覧いただけます。
+        </p>
+
+        <div class="grid-3" style="margin-bottom:28px;">
+          <article class="media-card">
+            <div class="media-card__preview">
+              <div class="mini-window">
+                <div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #D4DEE9;padding-bottom:6px;margin-bottom:8px;font-size:11px;font-weight:800;color:#172B44;">
+                    <span>株式会社クロカワ精密</span>
+                    <span style="background:#C2430A;color:#fff;padding:2px 7px;border-radius:4px;font-size:10px;">図面相談</span>
+                  </div>
+                  <div style="font-size:13px;font-weight:800;color:#172B44;line-height:1.35;">図面1枚・試作1個から、量産基準の精密加工を最短納期で</div>
+                </div>
+                <div style="background:#0E1C2F;color:#fff;border-radius:4px;padding:7px 9px;display:flex;justify-content:space-between;font-size:10.5px;font-weight:700;margin-top:10px;">
+                  <span>24時間回答</span><span>1〜5,000個</span><span>±0.005mm</span>
+                </div>
+              </div>
+            </div>
+            <div class="media-card__body">
+              <div>
+                <h3 class="media-card__title">媒体 01｜ホームページ見本</h3>
+                <p class="media-card__desc">白地基調のファーストビュー、3つの強み、濃紺の数値帯、相談案内まで確定基準をそのまま反映した画面です。</p>
+              </div>
+              <a class="btn btn--secondary" href="./hp-apply-preview.html?media=hp">ホームページ見本を開く</a>
+            </div>
+          </article>
+
+          <article class="media-card">
+            <div class="media-card__preview">
+              <div class="mini-window">
+                <div style="background:#0E1C2F;color:#fff;border-radius:4px;padding:9px 10px;border-left:4px solid #C2430A;">
+                  <div style="font-size:9.5px;color:#C8D5E4;">提案資料（表紙・本文の2枚組）</div>
+                  <div style="font-size:12px;font-weight:800;margin-top:2px;">試作と量産を同一工程でつなぐ</div>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:8px;border-top:1px solid #D4DEE9;font-size:11px;">
+                  <span style="color:#495768;font-weight:700;">要点3点＋工程手戻り比較図</span>
+                  <span style="color:#C2430A;font-weight:800;">24時間以内</span>
+                </div>
+              </div>
+            </div>
+            <div class="media-card__body">
+              <div>
+                <h3 class="media-card__title">媒体 02｜提案スライド見本</h3>
+                <p class="media-card__desc">表紙と要点比較の2枚組。結論を先頭に置き、強調色の深朱銅は1スライド1か所の最重要数字だけに絞っています。</p>
+              </div>
+              <a class="btn btn--secondary" href="./hp-apply-preview.html?media=slide">提案スライド見本を開く</a>
+            </div>
+          </article>
+
+          <article class="media-card">
+            <div class="media-card__preview">
+              <div class="mini-window">
+                <div>
+                  <div style="background:#0E1C2F;color:#fff;border-radius:4px;padding:5px 8px;font-size:10px;font-weight:700;margin-bottom:8px;">3段階の一貫加工フロー（横長・正方形）</div>
+                  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;">
+                    <div style="border:1px solid #D4DEE9;background:#F3F6FA;border-radius:4px;padding:6px 4px;text-align:center;font-size:10px;font-weight:700;color:#172B44;">1. 確認</div>
+                    <div style="border:2px solid #C2430A;background:#FFF6F1;border-radius:4px;padding:6px 4px;text-align:center;font-size:10px;font-weight:800;color:#9A3206;">2. 最注目</div>
+                    <div style="border:1px solid #D4DEE9;background:#F3F6FA;border-radius:4px;padding:6px 4px;text-align:center;font-size:10px;font-weight:700;color:#172B44;">3. 検査</div>
+                  </div>
+                </div>
+                <div style="font-size:10.5px;color:#495768;margin-top:8px;">太枠と短い文字ラベルで白黒でも識別</div>
+              </div>
+            </div>
+            <div class="media-card__body">
+              <div>
+                <h3 class="media-card__title">媒体 03｜図解カード見本</h3>
+                <p class="media-card__desc">横長の共有図解と正方形の解説カードの2種。1枚3色以内で、色だけに頼らず太枠と短いラベルで区別できます。</p>
+              </div>
+              <a class="btn btn--secondary" href="./hp-apply-preview.html?media=card">図解カード見本を開く</a>
+            </div>
+          </article>
+        </div>
+
+        <div style="text-align:center;">
+          <a class="btn btn--primary" href="./hp-apply-preview.html" style="min-width:280px;">3媒体すべてまとめて見本を開く</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: HOW TO START FOR OUR OWN COMPANY -->
+    <section class="band band--dark" id="start">
+      <div class="container">
+        <p class="section-kicker">⑤ 当社自身で始めるときの1手</p>
+        <h2 class="section-heading">まずは約15分の「入口の聞き取り」から始められます</h2>
+        <p class="section-lead">
+          この実演見本と同じ流れで、当社のコーポレートデザインも1段階ずつ見比べて決められます。最初にデザインを決め打ちせず、まず会社の考えを整理するところから進めます。
+        </p>
+
+        <div class="start-grid">
+          <div class="start-card">
+            <span class="start-card__step">手順 01｜約15分</span>
+            <h3>入口の聞き取り</h3>
+            <p>届けたい相手・大切にしたい価値観・避けたい印象と言葉を伺い、見比べ用の共通文章を揃えます。</p>
+          </div>
+          <div class="start-card">
+            <span class="start-card__step">手順 02｜ステップ1</span>
+            <h3>方向性3案の見比べ</h3>
+            <p>同じ当社文章で雰囲気の異なる3案を並べ、一番しっくりくる世界観を選んでいただきます。</p>
+          </div>
+          <div class="start-card">
+            <span class="start-card__step">手順 03｜ステップ2〜6</span>
+            <h3>細部確定と3媒体への統一</h3>
+            <p>ロゴ・色・書体・余白・写真と言葉を順に確定し、1枚ガイドとHP・資料・図解の基準へまとめます。</p>
+          </div>
+        </div>
+
+        <div class="start-quote">
+          最初の1手：「この進め方で当社のデザインを始めたい」とお伝えいただければ、入口の聞き取りから始めます。<br>
+          <span style="display:block;font-size:13.5px;font-weight:500;color:#C8D5E4;margin-top:6px;">※入口の聞き取り・見比べの段階では、本番サイトの変更や社外への公開は一切行いません。</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>株式会社クロカワ精密（架空の企業）｜全段通し実演見本</span>
+      <span>※架空企業による静的な確認ページです（入力欄・送信・決済機能はありません）</span>
+    </div>
+  </footer>
+</body>
+</html>

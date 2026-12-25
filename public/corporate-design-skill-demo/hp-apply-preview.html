@@ -1,0 +1,1452 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>株式会社クロカワ精密（架空の企業）｜確定デザイン 3媒体適用見本</title>
+  <style id="brand-tokens-css">
+/*
+ * Corporate Design Tokens CSS (generated from design-tokens.json v1.0)
+ * Brand: 株式会社クロカワ精密（架空の企業）（クロカワ精密）
+ * Direction: 誠実・精密白面型（白面基調＋深い鉄紺＋深朱銅ボタン）
+ * Decided: 2026-12-25
+ *
+ * HP（seo-corporate-site-blueprint）・提案資料（HTMLスライド）・カードの絵（図解/SNS/報告図）共通
+ */
+
+:root {
+  /* 1. HP / seo-corporate-site-blueprint 互換トークン（site-spec.ts getBrandTokenCssText 完全一致） */
+  --color-primary: #172B44;
+  --color-accent: #1D5E87;
+  --color-surface-light: #FFFFFF;
+  --color-surface-tint: #F3F6FA;
+  --color-surface-dark: #0E1C2F;
+  --color-contrast-cta: #C2430A;
+  --color-contrast-cta-hover: #9A3206;
+  --color-text-primary: #18222F;
+  --color-text-muted: #495768;
+  --color-border-subtle: #D4DEE9;
+  --font-ja: var(--font-noto-sans-jp), 'Hiragino Sans', 'Yu Gothic', sans-serif;
+  --font-num: var(--font-inter), 'Helvetica Neue', Arial, sans-serif;
+  --section-py-pc: 96px;
+  --section-py-sp: 64px;
+  --container-max: 1160px;
+  --article-max: 760px;
+
+  /* 2. 拡張カラー・状態色・チャート系列 */
+  --color-text-on-dark: #FFFFFF;
+  --color-text-muted-on-dark: #C8D5E4;
+  --color-text-on-cta: #FFFFFF;
+  --color-border-on-dark: #293D57;
+  --color-positive: #166534;
+  --color-warning: #8A4F00;
+  --color-danger: #B42318;
+  --color-info: #1B5A87;
+  --chart-series-1: #172B44;
+  --chart-series-2: #1D5E87;
+  --chart-series-3: #C2430A;
+  --chart-series-4: #59697C;
+  --chart-series-5: #236B5E;
+
+  /* 3. ロゴ保護余白・最小サイズ */
+  --logo-clear-space-ratio: 1;
+  --logo-min-w-web: 128px;
+  --logo-min-w-slide: 112px;
+  --logo-min-w-card: 96px;
+
+  /* 4. 書体・文字階層・行間・字間 */
+  --font-ja-heading: var(--font-noto-sans-jp), 'Hiragino Sans', 'Yu Gothic', sans-serif;
+  --font-ja-body: var(--font-noto-sans-jp), 'Hiragino Sans', 'Yu Gothic', sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --text-base-pc: 16px;
+  --text-base-sp: 15px;
+  --text-h1-pc: 40px;
+  --text-h1-sp: 27px;
+  --text-h2-pc: 28px;
+  --text-h2-sp: 22px;
+  --text-h3-pc: 20px;
+  --text-h3-sp: 18px;
+  --text-caption-pc: 13px;
+  --text-caption-sp: 13px;
+  --leading-heading: 1.32;
+  --leading-body: 1.8;
+  --leading-compact: 1.45;
+  --tracking-heading: -0.01em;
+  --tracking-body: 0.01em;
+  --tracking-eyebrow: 0.08em;
+
+  /* 5. 余白・グリッド・角丸・罫線・影・操作領域 */
+  --grid-gutter-pc: 28px;
+  --grid-gutter-sp: 16px;
+  --card-padding-pc: 28px;
+  --card-padding-sp: 20px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-button: 6px;
+  --radius-badge: 9999px;
+  --border-width: 1px;
+  --shadow-card: 0 1px 2px rgba(14, 28, 47, 0.05);
+  --shadow-elevated: 0 10px 28px rgba(14, 28, 47, 0.12);
+  --tap-target-min: 44px;
+  --cta-height-min: 48px;
+
+  /* 6. 提案資料（16:9 HTMLスライド）トークン */
+  --slide-width: 1280px;
+  --slide-height: 720px;
+  --slide-margin: 64px;
+  --slide-gap: 28px;
+  --slide-cover-title-size: 44px;
+  --slide-title-size: 28px;
+  --slide-section-size: 20px;
+  --slide-body-size: 18px;
+  --slide-caption-size: 14px;
+  --slide-kpi-size: 48px;
+  --slide-chart-stroke: 2px;
+  --slide-chart-gridline: #D4DEE9;
+
+  /* 7. カードの絵（図解・SNS・報告図）トークン */
+  --card-ogp-width: 1200px;
+  --card-ogp-height: 630px;
+  --card-ogp-padding: 56px;
+  --card-ogp-title-size: 44px;
+  --card-ogp-body-size: 22px;
+  --card-ogp-label-size: 18px;
+  --card-report-width: 1600px;
+  --card-report-height: 900px;
+  --card-report-padding: 64px;
+  --card-report-title-size: 48px;
+  --card-report-body-size: 24px;
+  --card-report-label-size: 20px;
+  --card-square-width: 1080px;
+  --card-square-height: 1080px;
+  --card-square-padding: 64px;
+  --card-square-title-size: 46px;
+  --card-square-body-size: 24px;
+  --card-square-label-size: 20px;
+  --card-stroke-frame: 1.5px;
+  --card-stroke-connector: 2px;
+  --card-stroke-emphasis: 3px;
+}
+  
+    .demo-back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      color: #172B44;
+      background: #F3F6FA;
+      border: 1px solid #C8D4E2;
+      border-radius: 6px;
+      padding: 6px 12px;
+      min-height: 44px;
+      margin-bottom: 8px;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .demo-back-link:hover {
+      background: #E4ECF5;
+      border-color: #9FB4CC;
+    }
+
+  </style>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #E8EEF5;
+      color: var(--color-text-primary);
+      font-family: var(--font-ja-body);
+      line-height: var(--leading-body);
+      font-feature-settings: "palt";
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .fictional-banner {
+      background: var(--color-surface-dark);
+      color: var(--color-text-on-dark);
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      padding: 10px 16px;
+      border-bottom: 2px solid var(--color-contrast-cta);
+    }
+
+    .apply-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--color-border-subtle);
+      padding: 14px 20px;
+    }
+    body.is-clean .apply-toolbar {
+      display: none;
+    }
+    .apply-toolbar__inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 20px;
+    }
+    .apply-toolbar__badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--color-primary);
+      background: var(--color-surface-tint);
+      border: 1px solid var(--color-border-subtle);
+      padding: 3px 10px;
+      border-radius: var(--radius-badge);
+      margin-bottom: 4px;
+    }
+    .apply-toolbar__title {
+      margin: 0;
+      font-family: var(--font-ja-heading);
+      font-size: 18px;
+      font-weight: var(--font-weight-bold);
+      color: var(--color-primary);
+      line-height: 1.35;
+    }
+    .apply-toolbar__sub {
+      margin: 3px 0 0;
+      font-size: 13px;
+      color: var(--color-text-muted);
+    }
+    .media-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .media-switch-btn {
+      appearance: none;
+      border: 1px solid var(--color-border-subtle);
+      background: var(--color-surface-light);
+      color: var(--color-text-primary);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 16px;
+      min-height: var(--tap-target-min);
+      border-radius: var(--radius-button);
+      cursor: pointer;
+    }
+    .media-switch-btn[aria-pressed="true"] {
+      background: var(--color-primary);
+      color: var(--color-text-on-dark);
+      border-color: var(--color-primary);
+    }
+
+    .showcase-wrap {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+      display: grid;
+      gap: 40px;
+    }
+
+    body[data-media="hp"] [data-media-section]:not([data-media-section="hp"]),
+    body[data-media="slide"] [data-media-section]:not([data-media-section="slide"]),
+    body[data-media="card"] [data-media-section]:not([data-media-section="card"]) {
+      display: none;
+    }
+
+    .media-block {
+      min-width: 0;
+    }
+    .media-block__header {
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px 16px;
+    }
+    .media-block__kicker {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--color-accent);
+      letter-spacing: var(--tracking-eyebrow);
+    }
+    .media-block__heading {
+      margin: 2px 0 0;
+      font-family: var(--font-ja-heading);
+      font-size: 22px;
+      font-weight: var(--font-weight-bold);
+      color: var(--color-primary);
+      line-height: 1.35;
+    }
+    .media-block__note {
+      margin: 0;
+      font-size: 13px;
+      color: var(--color-text-muted);
+    }
+
+    /* =====================================================
+       MEDIA 1: CORPORATE HP PREVIEW (driven by tokens.css)
+       ===================================================== */
+    .hp-frame {
+      background: var(--color-surface-light);
+      border: var(--border-width) solid var(--color-border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-elevated);
+    }
+
+    .hp-container {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    .hp-header {
+      background: var(--color-surface-light);
+      border-bottom: var(--border-width) solid var(--color-border-subtle);
+      padding: 16px 0;
+    }
+    .hp-header--dark {
+      background: var(--color-surface-dark);
+      color: var(--color-text-on-dark);
+      border-bottom-color: var(--color-border-on-dark);
+    }
+    .hp-header__inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px 20px;
+    }
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 8px;
+    }
+    .brand-lockup__mark {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+    }
+    .brand-lockup__name {
+      font-family: var(--font-ja-heading);
+      font-size: 17px;
+      font-weight: var(--font-weight-bold);
+      line-height: 1.2;
+      color: inherit;
+    }
+    .brand-lockup__tag {
+      display: block;
+      font-size: 11px;
+      color: var(--color-text-muted);
+      margin-top: 2px;
+    }
+    .hp-header--dark .brand-lockup__tag {
+      color: var(--color-text-muted-on-dark);
+    }
+    .hp-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px;
+      font-size: 14px;
+      font-weight: var(--font-weight-semibold);
+    }
+    .hp-nav__item {
+      color: inherit;
+      text-decoration: none;
+    }
+    .hp-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--color-contrast-cta);
+      color: var(--color-text-on-cta);
+      border: 1px solid var(--color-contrast-cta);
+      border-radius: var(--radius-button);
+      min-height: var(--cta-height-min);
+      padding: 12px 24px;
+      font-size: 15px;
+      font-weight: var(--font-weight-bold);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 0.15s ease;
+    }
+    .hp-btn-primary:hover {
+      background: var(--color-contrast-cta-hover);
+      border-color: var(--color-contrast-cta-hover);
+    }
+    .hp-btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      color: var(--color-primary);
+      border: var(--border-width) solid var(--color-primary);
+      border-radius: var(--radius-button);
+      min-height: var(--cta-height-min);
+      padding: 12px 22px;
+      font-size: 15px;
+      font-weight: var(--font-weight-bold);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .hp-hero {
+      padding: calc(var(--section-py-pc) * 0.72) 0;
+      background: var(--color-surface-light);
+      color: var(--color-text-primary);
+      border-bottom: var(--border-width) solid var(--color-border-subtle);
+    }
+    .hp-hero--dark {
+      background: var(--color-surface-dark);
+      color: var(--color-text-on-dark);
+      border-bottom-color: var(--color-border-on-dark);
+    }
+    .hp-hero--dark .hp-btn-secondary {
+      color: var(--color-text-on-dark);
+      border-color: var(--color-border-on-dark);
+    }
+    .hp-hero__grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+      gap: var(--grid-gutter-pc);
+      align-items: center;
+    }
+    .hp-eyebrow {
+      font-size: 13px;
+      font-weight: var(--font-weight-bold);
+      letter-spacing: var(--tracking-eyebrow);
+      color: var(--color-accent);
+      margin: 0 0 12px;
+    }
+    .hp-hero--dark .hp-eyebrow {
+      color: var(--color-text-muted-on-dark);
+    }
+    .hp-h1 {
+      margin: 0 0 18px;
+      font-family: var(--font-ja-heading);
+      font-size: var(--text-h1-pc);
+      font-weight: var(--font-weight-bold);
+      line-height: var(--leading-heading);
+      letter-spacing: var(--tracking-heading);
+      text-wrap: balance;
+      word-break: auto-phrase;
+      color: var(--color-primary);
+    }
+    .hp-hero--dark .hp-h1 {
+      color: var(--color-text-on-dark);
+    }
+    .hp-lead {
+      margin: 0 0 28px;
+      font-size: var(--text-base-pc);
+      line-height: var(--leading-body);
+      color: var(--color-text-muted);
+    }
+    .hp-hero--dark .hp-lead {
+      color: var(--color-text-muted-on-dark);
+    }
+    .hp-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hp-spec-card {
+      background: var(--color-surface-tint);
+      border: var(--border-width) solid var(--color-border-subtle);
+      border-radius: var(--radius-md);
+      padding: var(--card-padding-pc);
+      box-shadow: var(--shadow-card);
+      color: var(--color-text-primary);
+    }
+    .hp-spec-card__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: var(--border-width) solid var(--color-border-subtle);
+    }
+    .hp-spec-card__title {
+      margin: 0;
+      font-family: var(--font-ja-heading);
+      font-size: 16px;
+      font-weight: var(--font-weight-bold);
+      color: var(--color-primary);
+    }
+    .hp-spec-card__badge {
+      font-size: 12px;
+      font-weight: var(--font-weight-bold);
+      color: var(--color-positive);
+      background: var(--color-surface-light);
+      border: var(--border-width) solid var(--color-border-subtle);
+      border-radius: var(--radius-badge);
+      padding: 3px 10px;
+      white-space: nowrap;
+    }
+    .hp-spec-list {
+      display: grid;
+      gap: 10px;
+    }
+    .hp-spec-row {
+      display: grid;
+      grid-template-columns: 42px minmax(0, 1fr);
+      gap: 12px;
+      align-items: start;
+      background: var(--color-surface-light);
+      border: var(--border-width) solid var(--color-border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+    .hp-spec-row__num {
+      font-family: var(--font-num);
+      font-variant-numeric: tabular-nums;
+      font-size: 14px;
+      font-weight: var(--font-weight-bold);
+      color: var(--color-accent);
+      background: var(--color-surface-tint);
+      border-radius: var(--radius-sm);
+      text-align: center;
+      padding: 4px 0;
+    }
+    .hp-spec-row__title {
+      font-size: 14px;
+      font-weight: var(--font-weight-bold);
+      color: var(--color-text-primary);
+      line-height: 1.35;
+    }
+    .hp-spec-row__detail {
+      font-size: 13px;
+      color: var(--color-text-muted);
+      margin-top: 2px;
+      line-height: 1.5;
+    }
+
+    .hp-section {
+      padding: calc(var(--section-py-pc) * 0.72) 0;
+    }
+    .hp-section--tint {
+      background: var(--color-surface-tint);
+      border-bottom: var(--border-width) solid var(--color-border-subtle);
+    }
+    .hp-section--dark {
+      background: var(--color-surface-dark);
+      color: var(--color-text-on-dark);
+    }
+    .hp-h2 {
+      margin: 0 0 12px;
+      font-family: var(--font-ja-heading);
+      font-size: var(--text-h2-pc);
+      font-weight: var(--font-weight-bold);
+      line-height: var(--leading-heading);
+      letter-spacing: var(--tracking-heading);
+      color: var(--color-primary);
+      text-wrap: balance;
+      word-break: auto-phrase;
+    }
+    .hp-section--dark .hp-h2 {
+      color: var(--color-text-on-dark);
+    }
+    .hp-section__intro {
+      margin: 0 0 28px;
+      font-size: var(--text-base-pc);
+      color: var(--color-text-muted);
+      max-width: var(--article-max);
+    }
+    .hp-section--dark .hp-section__intro {
+      color: var(--color-text-muted-on-dark);
+    }
+
+    .hp-cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--grid-gutter-pc);
+    }
+    .hp-card {
+      background: var(--color-surface-light);
+      border: var(--border-width) solid var(--color-border-subtle);
+      border-radius: var(--radius-md);
+      padding: var(--card-padding-pc);
+      box-shadow: var(--shadow-card);
+    }
+    .hp-card__tag {
+      display: inline-block;
+      font-family: var(--font-num);
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      font-weight: var(--font-weight-bold);
+      color: var(--color-accent);
+      background: var(--color-surface-tint);
+      border-radius: var(--radius-badge);
+      padding: 4px 10px;
+      margin-bottom: 12px;
+    }
+    .hp-card__title {
+      margin: 0 0 10px;
+      font-family: var(--font-ja-heading);
+      font-size: var(--text-h3-pc);
+      font-weight: var(--font-weight-bold);
+      line-height: 1.4;
+      color: var(--color-primary);
+    }
+    .hp-card__body {
+      margin: 0;
+      font-size: 15px;
+      line-height: var(--leading-body);
+      color: var(--color-text-muted);
+    }
+
+    .hp-metrics-4 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--grid-gutter-pc);
+    }
+    .hp-metric {
+      border-left: 3px solid var(--color-contrast-cta);
+      padding: 6px 0 6px 18px;
+    }
+    .hp-metric__val {
+      font-family: var(--font-num);
+      font-variant-numeric: tabular-nums;
+      font-size: 34px;
+      font-weight: var(--font-weight-bold);
+      line-height: 1.2;
+      color: var(--color-text-on-dark);
+    }
+    .hp-metric__label {
+      font-size: 14px;
+      font-weight: var(--font-weight-semibold);
+      color: var(--color-text-on-dark);
+      margin-top: 6px;
+    }
+    .hp-metric__note {
+      font-size: 13px;
+      color: var(--color-text-muted-on-dark);
+      margin-top: 4px;
+    }
+
+    .hp-cta-band {
+      padding: 40px 0;
+      background: var(--color-surface-light);
+      border-top: var(--border-width) solid var(--color-border-subtle);
+    }
+    .hp-cta-box {
+      background: var(--color-surface-tint);
+      border: var(--border-width) solid var(--color-border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .hp-cta-box__title {
+      margin: 0 0 6px;
+      font-family: var(--font-ja-heading);
+      font-size: 24px;
+      font-weight: var(--font-weight-bold);
+      color: var(--color-primary);
+    }
+    .hp-cta-box__text {
+      margin: 0;
+      font-size: 15px;
+      color: var(--color-text-muted);
+      max-width: 660px;
+    }
+
+    .hp-footer {
+      background: var(--color-surface-dark);
+      color: var(--color-text-muted-on-dark);
+      padding: 24px 0;
+      font-size: 13px;
+    }
+    .hp-footer__inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 20px;
+    }
+    .hp-footer__brand {
+      color: var(--color-text-on-dark);
+      font-weight: var(--font-weight-bold);
+    }
+
+    /* =====================================================
+       MEDIA 2: 16:9 PROPOSAL SLIDES (driven by --slide-*)
+       ===================================================== */
+    .slides-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 960px);
+      justify-content: center;
+      gap: 28px;
+    }
+    .slide-deck-item {
+      background: var(--color-surface-light);
+      border: var(--border-width) solid var(--color-border-subtle);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-elevated);
+      aspect-ratio: 16 / 9;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      padding: 36px 44px;
+      gap: 18px;
+      min-width: 0;
+    }
+    .slide-deck-item--dark {
+      background: var(--color-surface-dark);
+      color: var(--color-text-on-dark);
+      border-color: var(--color-border-on-dark);
+    }
+    .slide-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .slide-kicker {
+      font-size: 12px;
+      font-weight: var(--font-weight-bold);
+      letter-spacing: var(--tracking-eyebrow);
+      color: var(--color-accent);
+    }
+    .slide-deck-item--dark .slide-kicker {
+      color: var(--color-text-muted-on-dark);
+    }
+    .slide-cover-body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+      border-left: 4px solid var(--color-contrast-cta);
+      padding-left: 20px;
+    }
+    .slide-cover-title {
+      margin: 0;
+      font-family: var(--font-ja-heading);
+      font-size: clamp(24px, 2.8vw, 36px);
+      font-weight: var(--font-weight-bold);
+      line-height: 1.3;
+      color: var(--color-text-on-dark);
+      text-wrap: balance;
+      word-break: auto-phrase;
+    }
+    .slide-cover-sub {
+      margin: 0;
+      font-size: 15px;
+      color: var(--color-text-muted-on-dark);
+      line-height: 1.6;
+    }
+    .slide-conclusion {
+      margin: 0;
+      font-family: var(--font-ja-heading);
+      font-size: clamp(19px, 2vw, 25px);
+      font-weight: var(--font-weight-bold);
+      line-height: 1.35;
+      color: var(--color-primary);
+      text-wrap: balance;
+      word-break: auto-phrase;
+    }
+    .slide-content-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 22px;
+      align-items: stretch;
+      min-height: 0;
+    }
+    .slide-points {
+      display: grid;
+      gap: 10px;
+      align-content: center;
+    }
+    .slide-point {
+      background: var(--color-surface-tint);
+      border-left: 3px solid var(--color-primary);
+      padding: 10px 14px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+    .slide-point__head {
+      font-size: 14.5px;
+      font-weight: var(--font-weight-bold);
+      color: var(--color-primary);
+    }
+    .slide-point__desc {
+      font-size: 13px;
+      color: var(--color-text-muted);
+      margin-top: 3px;
+      line-height: 1.5;
+    }
+    .slide-chart-panel {
+      background: var(--color-surface-tint);
+      border: var(--border-width) solid var(--color-border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .slide-kpi-callout {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px 12px;
+      border-bottom: 1px solid var(--color-border-subtle);
+      padding-bottom: 8px;
+    }
+    .slide-kpi-callout__label {
+      font-size: 12.5px;
+      font-weight: var(--font-weight-bold);
+      color: var(--color-text-muted);
+    }
+    .slide-kpi-callout__num {
+      font-family: var(--font-num);
+      font-variant-numeric: tabular-nums;
+      font-size: 28px;
+      font-weight: var(--font-weight-bold);
+      color: var(--color-contrast-cta);
+      line-height: 1.1;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .slide-chart-visual {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .slide-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--color-text-muted);
+      border-top: 1px solid var(--color-border-subtle);
+      padding-top: 8px;
+    }
+    .slide-deck-item--dark .slide-footer {
+      color: var(--color-text-muted-on-dark);
+      border-top-color: var(--color-border-on-dark);
+    }
+
+    /* =====================================================
+       MEDIA 3: GRAPHIC CARDS (driven by --card-*)
+       ===================================================== */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+      gap: 24px;
+      align-items: start;
+    }
+    .graphic-card {
+      background: var(--color-surface-light);
+      border: var(--card-stroke-frame) solid var(--color-primary);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-elevated);
+      display: flex;
+      flex-direction: column;
+    }
+    .graphic-card__band {
+      background: var(--color-surface-dark);
+      color: var(--color-text-on-dark);
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .graphic-card__category {
+      font-size: 12px;
+      font-weight: var(--font-weight-bold);
+      letter-spacing: var(--tracking-eyebrow);
+    }
+    .graphic-card__brand {
+      font-size: 13px;
+      font-weight: var(--font-weight-bold);
+      color: var(--color-text-on-dark);
+    }
+    .graphic-card__body {
+      padding: 24px 22px;
+      display: grid;
+      gap: 18px;
+    }
+    .graphic-card__title {
+      margin: 0;
+      font-family: var(--font-ja-heading);
+      font-size: 22px;
+      font-weight: var(--font-weight-bold);
+      line-height: 1.35;
+      color: var(--color-primary);
+      text-wrap: balance;
+      word-break: auto-phrase;
+    }
+    .card-flow {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .card-flow__node {
+      background: var(--color-surface-tint);
+      border: var(--card-stroke-frame) solid var(--color-border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 14px 12px;
+    }
+    .card-flow__node--focus {
+      background: var(--color-surface-light);
+      border: var(--card-stroke-emphasis) solid var(--color-contrast-cta);
+    }
+    .card-flow__status {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: var(--font-weight-bold);
+      color: var(--color-primary);
+      background: var(--color-surface-light);
+      border: 1px solid var(--color-border-subtle);
+      border-radius: var(--radius-badge);
+      padding: 2px 8px;
+      margin-bottom: 8px;
+    }
+    .card-flow__node--focus .card-flow__status {
+      background: var(--color-contrast-cta);
+      color: var(--color-text-on-cta);
+      border-color: var(--color-contrast-cta);
+    }
+    .card-flow__title {
+      font-size: 14px;
+      font-weight: var(--font-weight-bold);
+      color: var(--color-text-primary);
+      line-height: 1.35;
+    }
+    .card-flow__detail {
+      font-size: 12.5px;
+      color: var(--color-text-muted);
+      margin-top: 4px;
+      line-height: 1.5;
+    }
+    .card-legend-note {
+      font-size: 12px;
+      color: var(--color-text-muted);
+      border-top: 1px dashed var(--color-border-subtle);
+      padding-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .square-facts {
+      display: grid;
+      gap: 12px;
+    }
+    .square-fact {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 12px;
+      align-items: start;
+      padding: 12px 14px;
+      background: var(--color-surface-tint);
+      border-left: var(--card-stroke-emphasis) solid var(--color-accent);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+    .square-fact--primary {
+      border-left-color: var(--color-contrast-cta);
+      background: var(--color-surface-light);
+      border-top: 1px solid var(--color-border-subtle);
+      border-right: 1px solid var(--color-border-subtle);
+      border-bottom: 1px solid var(--color-border-subtle);
+    }
+    .square-fact__badge {
+      font-size: 11px;
+      font-weight: var(--font-weight-bold);
+      color: var(--color-text-on-dark);
+      background: var(--color-primary);
+      padding: 3px 8px;
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+    }
+    .square-fact--primary .square-fact__badge {
+      background: var(--color-contrast-cta);
+    }
+    .square-fact__title {
+      font-size: 14px;
+      font-weight: var(--font-weight-bold);
+      color: var(--color-primary);
+      line-height: 1.35;
+    }
+    .square-fact__desc {
+      font-size: 12.5px;
+      color: var(--color-text-muted);
+      margin-top: 2px;
+    }
+
+    @media (max-width: 1080px) {
+      .hp-hero__grid,
+      .slides-grid,
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+      .slide-deck-item {
+        aspect-ratio: auto;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .hp-cards-3,
+      .hp-metrics-4,
+      .slide-content-grid,
+      .card-flow {
+        grid-template-columns: 1fr;
+      }
+      .hp-h1 {
+        font-size: var(--text-h1-sp);
+      }
+      .hp-h2 {
+        font-size: var(--text-h2-sp);
+      }
+      .hp-lead,
+      .hp-section__intro {
+        font-size: var(--text-base-sp);
+      }
+      .hp-hero,
+      .hp-section {
+        padding: calc(var(--section-py-sp) * 0.72) 0;
+      }
+      .hp-container {
+        padding: 0 18px;
+      }
+      .hp-nav__item {
+        display: none;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .apply-toolbar {
+        padding: 12px 14px;
+      }
+      .showcase-wrap {
+        padding: 16px 12px 44px;
+        gap: 28px;
+      }
+      .media-switch-btn {
+        flex: 1 1 auto;
+        font-size: 13px;
+        padding: 9px 10px;
+      }
+      .hp-actions {
+        flex-direction: column;
+      }
+      .hp-btn-primary,
+      .hp-btn-secondary {
+        width: 100%;
+        white-space: normal;
+        text-align: center;
+      }
+      .hp-cta-box {
+        padding: 20px;
+      }
+      .slide-deck-item {
+        padding: 20px 16px;
+      }
+      .graphic-card__body {
+        padding: 18px 16px;
+      }
+    }
+  </style>
+</head>
+<body data-media="all">
+  <div class="fictional-banner" role="note">※架空企業「株式会社クロカワ精密（架空の企業）」による実演見本（実在の企業・個人とは関係ありません）</div>
+
+  <header class="apply-toolbar" role="region" aria-label="媒体見本の切り替え">
+    <div class="apply-toolbar__inner">
+      <div>
+        <a class="demo-back-link" href="./">← 実演見本トップへ戻る</a><br>
+        <span class="apply-toolbar__badge">確定デザイン 3媒体適用見本</span>
+        <h1 class="apply-toolbar__title">株式会社クロカワ精密（架空の企業）｜確定デザイン 3媒体適用見本</h1>
+        <p class="apply-toolbar__sub">決定方向性：誠実・精密白面型（白面基調＋深い鉄紺＋深朱銅ボタン） ／ 届く印象：初見の開発責任者に、図面と寸法公差へ誠実に向き合う専門工場の安心感が一目で伝わる</p>
+      </div>
+      <div class="media-switcher" role="group" aria-label="表示する媒体">
+        <button type="button" class="media-switch-btn" data-set-media="all" aria-pressed="true">3媒体まとめて見る</button>
+        <button type="button" class="media-switch-btn" data-set-media="hp" aria-pressed="false">ホームページ見本</button>
+        <button type="button" class="media-switch-btn" data-set-media="slide" aria-pressed="false">提案スライド見本</button>
+        <button type="button" class="media-switch-btn" data-set-media="card" aria-pressed="false">図解カード見本</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="showcase-wrap">
+    <!-- MEDIA 1: HP -->
+    <section class="media-block" data-media-section="hp" aria-label="ホームページ見本">
+      <div class="media-block__header">
+        <div>
+          <div class="media-block__kicker">媒体 01｜コーポレートサイト</div>
+          <h2 class="media-block__heading">ホームページ見本</h2>
+        </div>
+        <p class="media-block__note">確定した方向性・ロゴ余白・配色・文字組・余白と角丸をそのまま当てた画面です。</p>
+      </div>
+      
+  <div class="hp-frame">
+    <div class="hp-header ">
+      <div class="hp-container hp-header__inner">
+        <div class="brand-lockup">
+          <svg class="brand-lockup__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">  <rect x="2" y="2" width="28" height="28" rx="4" stroke="var(--color-primary)" stroke-width="2" />  <path d="M9 10V22M9 16L18 10M13 13.5L21 22" stroke="var(--color-primary)" stroke-width="2.2" stroke-linecap="square" />  <rect x="21" y="9" width="4" height="4" fill="var(--color-contrast-cta)" /></svg>
+          <div>
+            <span class="brand-lockup__name">株式会社クロカワ精密</span>
+            <span class="brand-lockup__tag">精密金属加工・試作から中量産まで一貫対応</span>
+          </div>
+        </div>
+        <nav class="hp-nav" aria-label="見本メニュー">
+          <span class="hp-nav__item">選ばれる理由</span><span class="hp-nav__item">対応範囲・設備</span><span class="hp-nav__item">品質基準</span><span class="hp-nav__item">会社案内</span>
+          <a class="hp-btn-primary" href="#hp-cta" onclick="return false;">図面を送って相談する</a>
+        </nav>
+      </div>
+    </div>
+
+    <div class="hp-hero ">
+      <div class="hp-container hp-hero__grid">
+        <div>
+          <p class="hp-eyebrow">精密金属加工・試作から中量産まで一貫対応</p>
+          <h2 class="hp-h1">図面1枚・試作1個から、量産基準の精密加工を最短納期で</h2>
+          <p class="hp-lead">加工現場の担当者が図面段階から直接ご対応。試作と量産を同じ工程・同じ検査体制でつなぎ、立ち上げの手戻りを減らします。</p>
+          <div class="hp-actions">
+            <a class="hp-btn-primary" href="#hp-cta" onclick="return false;">図面を送って相談する</a>
+            <a class="hp-btn-secondary" href="#hp-pillars" onclick="return false;">対応範囲と設備を見る</a>
+          </div>
+        </div>
+        <aside class="hp-spec-card" aria-label="ご相談から納品までの標準工程">
+          <div class="hp-spec-card__head">
+            <h3 class="hp-spec-card__title">ご相談から納品までの標準工程</h3>
+            <span class="hp-spec-card__badge">試作1個〜対応可</span>
+          </div>
+          <div class="hp-spec-list">
+            
+    <div class="hp-spec-row">
+      <div class="hp-spec-row__num">01</div>
+      <div>
+        <div class="hp-spec-row__title">図面受領・現場確認</div>
+        <div class="hp-spec-row__detail">加工担当者が形状・材質・公差を直接確認します</div>
+      </div>
+    </div>
+    <div class="hp-spec-row">
+      <div class="hp-spec-row__num">02</div>
+      <div>
+        <div class="hp-spec-row__title">24時間以内に一次回答</div>
+        <div class="hp-spec-row__detail">加工可否・見積目安・コスト改善案をご返答します</div>
+      </div>
+    </div>
+    <div class="hp-spec-row">
+      <div class="hp-spec-row__num">03</div>
+      <div>
+        <div class="hp-spec-row__title">同一工程加工・三次元検査</div>
+        <div class="hp-spec-row__detail">測定データと検査成績書を添えて出荷します</div>
+      </div>
+    </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <div class="hp-section hp-section--tint" id="hp-pillars">
+      <div class="hp-container">
+        <p class="hp-eyebrow">選ばれる3つの理由</p>
+        <h2 class="hp-h2">開発現場の手戻りを減らす、3つの一貫体制</h2>
+        <p class="hp-section__intro">産業機械・ロボット・自動化装置の部品開発で起こりやすい「試作と量産の分断」を、現場直結の設計相談と同一工程管理で解消します。</p>
+        <div class="hp-cards-3">
+          
+    <article class="hp-card">
+      <span class="hp-card__tag">強み 01</span>
+      <h3 class="hp-card__title">図面受領から24時間以内に一次回答</h3>
+      <p class="hp-card__body">現場の加工担当者が図面を直接確認し、加工可否・見積目安・納期を縮める形状提案を24時間以内にご返答します。</p>
+    </article>
+    <article class="hp-card">
+      <span class="hp-card__tag">強み 02</span>
+      <h3 class="hp-card__title">試作1個から中量産5,000個まで同一工程</h3>
+      <p class="hp-card__body">試作時の治具と加工条件をそのまま中量産へ引き継ぐため、量産立ち上げ時の品質ぶれと再調整の手間を抑えられます。</p>
+    </article>
+    <article class="hp-card">
+      <span class="hp-card__tag">強み 03</span>
+      <h3 class="hp-card__title">三次元測定機による検査成績書を標準添付</h3>
+      <p class="hp-card__body">±0.005mm水準の公差要求に対し、加工後の測定データと検査成績書を標準添付し、受け入れ検査の負担を軽くします。</p>
+    </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="hp-section hp-section--dark">
+      <div class="hp-container">
+        <p class="hp-eyebrow" style="color: var(--color-text-muted-on-dark);">対応範囲と現場の目安</p>
+        <h2 class="hp-h2">ご相談前に判断いただける、3つの実務基準</h2>
+        <p class="hp-section__intro">対応できる範囲と前提条件を先に明示しています。特殊な難削材や短納期案件も、まずは図面段階でお聞かせください。</p>
+        <div class="hp-metrics-4">
+          
+    <div class="hp-metric">
+      <div class="hp-metric__val">24時間以内</div>
+      <div class="hp-metric__label">一次回答の標準目安</div>
+      <div class="hp-metric__note">平日営業日・図面データ受領基準</div>
+    </div>
+    <div class="hp-metric">
+      <div class="hp-metric__val">1個〜5,000個</div>
+      <div class="hp-metric__label">試作から中量産まで一貫対応</div>
+      <div class="hp-metric__note">アルミ・ステンレス・鉄鋼・難削材</div>
+    </div>
+    <div class="hp-metric">
+      <div class="hp-metric__val">±0.005mm</div>
+      <div class="hp-metric__label">三次元測定機による検査水準</div>
+      <div class="hp-metric__note">検査成績書を標準添付して出荷</div>
+    </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hp-cta-band" id="hp-cta">
+      <div class="hp-container">
+        <div class="hp-cta-box">
+          <div>
+            <h3 class="hp-cta-box__title">図面が固まりきる前のご相談でも承ります</h3>
+            <p class="hp-cta-box__text">加工可否の確認や、試作から量産を見据えたコスト調整のご相談に対し、現場担当者が24時間以内に一次回答いたします。</p>
+          </div>
+          <a class="hp-btn-primary" href="#hp-cta" onclick="return false;">図面を送って相談する</a>
+        </div>
+      </div>
+    </div>
+
+    <footer class="hp-footer">
+      <div class="hp-container hp-footer__inner">
+        <span class="hp-footer__brand">株式会社クロカワ精密</span>
+        <span>愛知県架空市ものづくり町 2-14-8（架空住所）</span>
+        <span>※架空企業による確定デザイン確認用の静的見本（送信機能なし）</span>
+      </div>
+    </footer>
+  </div>
+    </section>
+
+    <!-- MEDIA 2: SLIDE -->
+    <section class="media-block" data-media-section="slide" aria-label="提案スライド見本">
+      <div class="media-block__header">
+        <div>
+          <div class="media-block__kicker">媒体 02｜16:9 提案資料</div>
+          <h2 class="media-block__heading">提案スライド見本（表紙＋結論先頭ページ）</h2>
+        </div>
+        <p class="media-block__note">強調色は1スライド1か所まで。グラフは色だけに頼らず直接ラベルと線の違いを併用しています。</p>
+      </div>
+      
+  <div class="slides-grid">
+    <article class="slide-deck-item slide-deck-item--dark" aria-label="表紙スライド見本">
+      <div class="slide-top">
+        <div class="brand-lockup" style="padding: 0;">
+          <svg class="brand-lockup__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">  <rect x="2" y="2" width="28" height="28" rx="4" stroke="var(--color-text-on-dark)" stroke-width="2" />  <path d="M9 10V22M9 16L18 10M13 13.5L21 22" stroke="var(--color-text-on-dark)" stroke-width="2.2" stroke-linecap="square" />  <rect x="21" y="9" width="4" height="4" fill="var(--color-contrast-cta)" /></svg>
+          <span class="brand-lockup__name" style="font-size: 15px;">株式会社クロカワ精密</span>
+        </div>
+        <span class="slide-kicker">開発部門様向け ご提案資料</span>
+      </div>
+      <div class="slide-cover-body">
+        <h3 class="slide-cover-title">試作から中量産まで、精度と納期を途切れさせない精密加工パートナー</h3>
+        <p class="slide-cover-sub">株式会社クロカワ精密（架空の企業）｜対応範囲・検査体制・リードタイム短縮のご提案</p>
+      </div>
+      <div class="slide-footer">
+        <span>株式会社クロカワ精密（架空の企業・実演見本）</span>
+        <span>01 / 表紙</span>
+      </div>
+    </article>
+
+    <article class="slide-deck-item" aria-label="本編スライド見本">
+      <div class="slide-top">
+        <span class="slide-kicker">02｜ご提案の結論</span>
+        <span style="font-size: 12px; color: var(--color-text-muted); font-weight: 700;">株式会社クロカワ精密</span>
+      </div>
+      <div style="display: grid; gap: 12px; align-content: center;">
+        <h3 class="slide-conclusion">試作と量産を同一工程でつなぐことで、立ち上げの手戻りとリードタイムを圧縮できます</h3>
+        <div class="slide-content-grid">
+          <div class="slide-points">
+            
+    <div class="slide-point">
+      <div class="slide-point__head">① 図面確認 24時間以内の一次回答</div>
+      <div class="slide-point__desc">営業経由の伝言を省き、加工現場の担当者が直接可否と改善案を返答。</div>
+    </div>
+    <div class="slide-point">
+      <div class="slide-point__head">② 同一治具・同一条件で量産へ移管</div>
+      <div class="slide-point__desc">試作1個から中量産5,000個まで工程を変えず、再評価の手戻りを防止。</div>
+    </div>
+    <div class="slide-point">
+      <div class="slide-point__head">③ 三次元測定データを標準添付</div>
+      <div class="slide-point__desc">±0.005mm水準の公差を数値で確認した検査成績書を納品時に同梱。</div>
+    </div>
+          </div>
+          <div class="slide-chart-panel">
+            <div class="slide-kpi-callout">
+              <span class="slide-kpi-callout__label">一次回答目安（平日図面受領）</span>
+              <span class="slide-kpi-callout__num">24時間以内</span>
+            </div>
+            
+  <svg class="slide-chart-visual" viewBox="0 0 420 176" role="img" aria-label="分業委託と自社一貫工程の工程手戻り比較図">
+    <line x1="28" y1="36" x2="392" y2="36" stroke="var(--slide-chart-gridline)" stroke-width="1" />
+    <line x1="28" y1="76" x2="392" y2="76" stroke="var(--slide-chart-gridline)" stroke-width="1" />
+    <line x1="28" y1="116" x2="392" y2="116" stroke="var(--slide-chart-gridline)" stroke-width="1" />
+    <line x1="28" y1="148" x2="392" y2="148" stroke="var(--color-border-subtle)" stroke-width="1.5" />
+    <!-- Top legend/direct label for dashed baseline -->
+    <text x="36" y="22" font-size="11.5" font-weight="700" fill="var(--color-text-muted)">分業委託（破線・四角：移管ごとに手戻り増）</text>
+    <!-- Dashed series: conventional handoff -->
+    <polyline fill="none" stroke="var(--chart-series-4)" stroke-width="2" stroke-dasharray="6 4" points="56,64 162,56 268,48 364,40" />
+    <rect x="52" y="60" width="8" height="8" fill="var(--chart-series-4)" />
+    <rect x="158" y="52" width="8" height="8" fill="var(--chart-series-4)" />
+    <rect x="264" y="44" width="8" height="8" fill="var(--chart-series-4)" />
+    <rect x="360" y="36" width="8" height="8" fill="var(--chart-series-4)" />
+    <!-- Solid series: integrated process -->
+    <polyline fill="none" stroke="var(--chart-series-1)" stroke-width="2.5" points="56,102 162,106 268,112 364,116" />
+    <circle cx="56" cy="102" r="4.5" fill="var(--chart-series-1)" />
+    <circle cx="162" cy="106" r="4.5" fill="var(--chart-series-1)" />
+    <circle cx="268" cy="112" r="4.5" fill="var(--chart-series-1)" />
+    <circle cx="364" cy="116" r="6" fill="var(--color-contrast-cta)" />
+    <!-- Bottom direct label for solid series -->
+    <text x="36" y="136" font-size="11.5" font-weight="700" fill="var(--color-primary)">自社一貫工程（実線・丸印：安定推移）</text>
+    <text x="56" y="166" text-anchor="middle" font-size="11" fill="var(--color-text-muted)">図面確認</text>
+    <text x="162" y="166" text-anchor="middle" font-size="11" fill="var(--color-text-muted)">試作加工</text>
+    <text x="268" y="166" text-anchor="middle" font-size="11" fill="var(--color-text-muted)">評価修正</text>
+    <text x="364" y="166" text-anchor="middle" font-size="11" fill="var(--color-text-muted)">量産移管</text>
+  </svg>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>※架空企業による構成見本（グラフは工程移管時の手戻り傾向を示す模式図）</span>
+        <span>02 / 比較要点</span>
+      </div>
+    </article>
+  </div>
+    </section>
+
+    <!-- MEDIA 3: CARD -->
+    <section class="media-block" data-media-section="card" aria-label="図解カード見本">
+      <div class="media-block__header">
+        <div>
+          <div class="media-block__kicker">媒体 03｜共有・図解カード</div>
+          <h2 class="media-block__heading">図解カード見本（横長共有カード＋正方形解説カード）</h2>
+        </div>
+        <p class="media-block__note">1枚3色以内・枠線と強調枠の太さ統一・短い文字ラベルの併記で縮小しても一目で伝わります。</p>
+      </div>
+      
+  <div class="cards-grid">
+    <article class="graphic-card" aria-label="横長共有カード見本">
+      <div class="graphic-card__band">
+        <span class="graphic-card__category">横長共有カード（案内・図解用）</span>
+        <span class="graphic-card__brand">株式会社クロカワ精密</span>
+      </div>
+      <div class="graphic-card__body">
+        <h3 class="graphic-card__title">試作1個から中量産まで精度がぶれない、3段階の一貫加工フロー</h3>
+        <div class="card-flow">
+          
+    <div class="card-flow__node ">
+      <span class="card-flow__status">手順 1｜確認</span>
+      <div class="card-flow__title">図面を現場担当が直接確認</div>
+      <div class="card-flow__detail">材質・公差・加工難所を最初に整理</div>
+    </div>
+    <div class="card-flow__node card-flow__node--focus">
+      <span class="card-flow__status">手順 2｜最注目</span>
+      <div class="card-flow__title">24時間以内に可否と改善案を回答</div>
+      <div class="card-flow__detail">納期とコストの両面から代替案を提示</div>
+    </div>
+    <div class="card-flow__node ">
+      <span class="card-flow__status">手順 3｜検査</span>
+      <div class="card-flow__title">同一工程加工＋三次元検査で出荷</div>
+      <div class="card-flow__detail">検査成績書を添えて量産へそのまま接続</div>
+    </div>
+        </div>
+        <div class="card-legend-note">
+          <span>太枠＝最注目工程／文字ラベル併記で白黒印刷でも識別可能</span>
+          <span>架空企業実演見本</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="graphic-card" aria-label="正方形解説カード見本">
+      <div class="graphic-card__band">
+        <span class="graphic-card__category">正方形解説カード（SNS・報告図用）</span>
+        <span class="graphic-card__brand">株式会社クロカワ精密</span>
+      </div>
+      <div class="graphic-card__body">
+        <h3 class="graphic-card__title">開発現場が加工先を選ぶ前に確認すべき 3 つの基準</h3>
+        <div class="square-facts">
+          
+    <div class="square-fact square-fact--primary">
+      <span class="square-fact__badge">最重要</span>
+      <div>
+        <div class="square-fact__title">試作と量産を同じ工場・同じ工程でつなげるか</div>
+        <div class="square-fact__desc">量産時の転注による精度ぶれと再評価コストを防ぐ</div>
+      </div>
+    </div>
+    <div class="square-fact ">
+      <span class="square-fact__badge">基準 2</span>
+      <div>
+        <div class="square-fact__title">図面段階の相談に24時間以内で応答できるか</div>
+        <div class="square-fact__desc">設計の初期に加工しやすい形状へ整えると納期が縮む</div>
+      </div>
+    </div>
+    <div class="square-fact ">
+      <span class="square-fact__badge">基準 3</span>
+      <div>
+        <div class="square-fact__title">三次元測定の検査成績書が標準で付くか</div>
+        <div class="square-fact__desc">受け入れ検査の手間を減らし、品質根拠を社内で共有できる</div>
+      </div>
+    </div>
+        </div>
+        <div class="card-legend-note">
+          <span>※架空企業による図解カード実演見本（1枚1テーマ・3色以内）</span>
+        </div>
+      </div>
+    </article>
+  </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var VALID_MEDIA = ["all", "hp", "slide", "card"];
+      var body = document.body;
+      var buttons = Array.prototype.slice.call(document.querySelectorAll("[data-set-media]"));
+
+      function applyMedia(mode, syncUrl) {
+        var next = VALID_MEDIA.indexOf(mode) !== -1 ? mode : "all";
+        body.setAttribute("data-media", next);
+        buttons.forEach(function (btn) {
+          btn.setAttribute("aria-pressed", btn.getAttribute("data-set-media") === next ? "true" : "false");
+        });
+        if (syncUrl && window.history && typeof window.history.replaceState === "function") {
+          try {
+            var url = new URL(window.location.href);
+            url.searchParams.set("media", next);
+            window.history.replaceState(null, "", url.toString());
+          } catch (_err) {
+            /* file:// fallback */
+          }
+        }
+      }
+
+      var params = new URLSearchParams(window.location.search);
+      if (params.get("clean") === "1") {
+        body.classList.add("is-clean");
+      }
+      applyMedia((params.get("media") || "all").toLowerCase(), false);
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          applyMedia(btn.getAttribute("data-set-media"), true);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
