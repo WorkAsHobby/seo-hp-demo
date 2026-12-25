@@ -855,7 +855,7 @@ export default function ConceptPreviewPage() {
                     「担当者の方自身も手を動かしていただける」
                   </blockquote>
                   <figcaption className="cp-testimonial-author">
-                    <cite>SUGGEST株式会社 小林 英樹様</cite>
+                    <cite>店舗運営会社 経営者様</cite>
                   </figcaption>
                 </figure>
 
@@ -864,7 +864,7 @@ export default function ConceptPreviewPage() {
                     「うちの会社のボトルネックとか課題の部分から汲み取って提案してくれる」
                   </blockquote>
                   <figcaption className="cp-testimonial-author">
-                    <cite>株式会社ADDICT ONE 亘理 修司様</cite>
+                    <cite>SNSマーケティング支援会社 経営者様</cite>
                   </figcaption>
                 </figure>
               </div>
@@ -1381,7 +1381,7 @@ export default function ConceptPreviewPage() {
                   <div className="cp-case-meta">
                     <span className="cp-case-tag">導入事例</span>
                     <p className="cp-case-client">
-                      SUGGEST株式会社 小林 英樹様
+                      店舗運営会社 経営者様
                     </p>
                   </div>
                   <h3 className="cp-case-title">
@@ -1409,13 +1409,13 @@ export default function ConceptPreviewPage() {
                 <figure className="cp-case-voice">
                   <p className="cp-case-voice-label">本人の声</p>
                   <p className="cp-case-voice-context">
-                    ダッシュボード作成後の変化について、小林様はこう振り返ります。
+                    ダッシュボード作成後の変化について、店舗運営会社の経営者はこう振り返ります。
                   </p>
                   <blockquote className="cp-case-quote">
                     「時間的な工数がまず減ったなと思っています」
                   </blockquote>
                   <figcaption className="cp-case-voice-author">
-                    <cite>SUGGEST株式会社 小林 英樹様</cite>
+                    <cite>店舗運営会社 経営者様</cite>
                   </figcaption>
                 </figure>
               </article>
@@ -1425,7 +1425,7 @@ export default function ConceptPreviewPage() {
                   <div className="cp-case-meta">
                     <span className="cp-case-tag">導入事例</span>
                     <p className="cp-case-client">
-                      株式会社ADDICT ONE 亘理 修司様
+                      SNSマーケティング支援会社 経営者様
                     </p>
                   </div>
                   <h3 className="cp-case-title">
@@ -1453,13 +1453,13 @@ export default function ConceptPreviewPage() {
                 <figure className="cp-case-voice">
                   <p className="cp-case-voice-label">本人の声</p>
                   <p className="cp-case-voice-context">
-                    外注にかかる固定費が減ったと亘理様は振り返ります。
+                    外注にかかる固定費が減ったとSNSマーケティング支援会社の経営者は振り返ります。
                   </p>
                   <blockquote className="cp-case-quote">
                     「そこのところはすごい大きかったです」
                   </blockquote>
                   <figcaption className="cp-case-voice-author">
-                    <cite>株式会社ADDICT ONE 亘理 修司様</cite>
+                    <cite>SNSマーケティング支援会社 経営者様</cite>
                   </figcaption>
                 </figure>
               </article>
