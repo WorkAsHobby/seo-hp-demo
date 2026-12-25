@@ -1,11 +1,36 @@
-import { JsonLdScripts } from "@/components/json-ld";
+import Link from "next/link";
 import {
+  ArrowRight,
+  ArrowUpRight,
+  Calendar,
+  CheckCircle2,
+  FileText,
+  ShieldCheck,
+} from "lucide-react";
+import {
+  CaseSystemDiagram,
+  HeroFlowDiagram,
+} from "@/components/concept-preview-diagrams";
+import { ConceptPreviewHeader } from "@/components/concept-preview-header";
+import { JsonLdScripts } from "@/components/json-ld";
+import { getPublishedColumns } from "@/lib/columns";
+import {
+  CONCEPT_PREVIEW_ANONYMIZED_CASES,
+  CONCEPT_PREVIEW_AUDIENCE_BARRIERS,
   CONCEPT_PREVIEW_FAQS,
+  CONCEPT_PREVIEW_HERO_METRICS,
   CONCEPT_PREVIEW_META,
+  CONCEPT_PREVIEW_NAMED_CASES,
   CONCEPT_PREVIEW_OFFICIAL_LINKS,
+  CONCEPT_PREVIEW_ORG_DESCRIPTION,
+  CONCEPT_PREVIEW_ORG_LEGAL_NAME,
+  CONCEPT_PREVIEW_OTHER_BUSINESSES,
   CONCEPT_PREVIEW_PATH,
+  CONCEPT_PREVIEW_SAFETY_STANDARDS,
+  CONCEPT_PREVIEW_SERVICE_DOMAINS,
   conceptPreviewOrganizationJsonLd,
   conceptPreviewServiceJsonLd,
+  type ConceptCaseStudy,
 } from "@/lib/concept-preview-data";
 import { faqPageJsonLd } from "@/lib/json-ld";
 import { buildPageMetadata } from "@/lib/metadata";
@@ -20,11 +45,183 @@ export function generateMetadata() {
   });
 }
 
+function FeaturedCaseCard({ item }: { readonly item: ConceptCaseStudy }) {
+  return (
+    <article id={item.id} className="cp-case-feature-card">
+      <div className="cp-case-feature-body">
+        <div className="cp-case-topline">
+          <span className="cp-case-num">CASE {item.number}</span>
+          <span
+            className={`cp-case-badge ${
+              item.disclosure === "named"
+                ? "cp-case-badge-named"
+                : "cp-case-badge-anon"
+            }`}
+          >
+            {item.disclosure === "named" ? "実名導入事例" : "公開確認中・業種表記"}
+          </span>
+        </div>
+
+        <div className="cp-case-client-block">
+          <p className="cp-case-client-name">
+            {item.clientLabel}
+            {item.personLabel ? (
+              <span className="cp-case-person-name">｜{item.personLabel}</span>
+            ) : null}
+          </p>
+          <p className="cp-case-industry">{item.industryScale}</p>
+        </div>
+
+        <h4 className="cp-case-headline">{item.headline}</h4>
+
+        <div className="cp-case-metrics-row">
+          {item.metrics.map((m) => (
+            <div key={m.label} className="cp-case-metric-pill">
+              <span className="cp-case-metric-label">{m.label}</span>
+              <span className="cp-case-metric-values">
+                <span className="cp-case-metric-before">{m.before}</span>
+                <span className="cp-case-metric-arrow" aria-hidden="true">
+                  →
+                </span>
+                <span className="cp-case-metric-after">{m.after}</span>
+              </span>
+              {m.subnote ? (
+                <span className="cp-case-metric-sub">{m.subnote}</span>
+              ) : null}
+            </div>
+          ))}
+        </div>
+
+        <dl className="cp-case-details">
+          <div className="cp-case-detail-row">
+            <dt>導入前の困りごと</dt>
+            <dd>{item.problemQuote}</dd>
+          </div>
+          <div className="cp-case-detail-row">
+            <dt className="cp-dt-accent">当社が作った実物</dt>
+            <dd>{item.builtSystem}</dd>
+          </div>
+          <div className="cp-case-detail-row">
+            <dt className="cp-dt-impact">どう変わったか</dt>
+            <dd>
+              <ul className="cp-case-outcome-list">
+                {item.outcomePoints.map((pt) => (
+                  <li key={pt}>{pt}</li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+        </dl>
+
+        <figure className="cp-case-quote-box">
+          <p className="cp-case-quote-label">ご本人の一言</p>
+          <blockquote className="cp-case-quote-text">{item.voiceQuote}</blockquote>
+          <figcaption className="cp-case-quote-meta">
+            <span>{item.sourceNote}</span>
+            {item.anonymizationNote ? (
+              <span className="cp-case-anon-note">{item.anonymizationNote}</span>
+            ) : null}
+          </figcaption>
+        </figure>
+      </div>
+
+      {item.diagramKey ? (
+        <div className="cp-case-feature-visual">
+          <figure className="cp-case-diagram-figure">
+            <CaseSystemDiagram diagramKey={item.diagramKey} />
+            {item.diagramCaption ? (
+              <figcaption className="cp-case-diagram-caption">
+                {item.diagramCaption}
+              </figcaption>
+            ) : null}
+          </figure>
+        </div>
+      ) : null}
+    </article>
+  );
+}
+
+function CompactCaseCard({ item }: { readonly item: ConceptCaseStudy }) {
+  return (
+    <article id={item.id} className="cp-case-compact-card">
+      <div className="cp-case-compact-top">
+        <div className="cp-case-topline">
+          <span className="cp-case-num">CASE {item.number}</span>
+          <span className="cp-case-badge cp-case-badge-anon">
+            公開確認中・業種表記
+          </span>
+        </div>
+
+        <div className="cp-case-client-block">
+          <p className="cp-case-client-name">{item.clientLabel}</p>
+          <p className="cp-case-industry">{item.industryScale}</p>
+        </div>
+
+        <h4 className="cp-case-headline cp-case-headline-compact">
+          {item.headline}
+        </h4>
+
+        <div className="cp-case-metrics-row">
+          {item.metrics.map((m) => (
+            <div key={m.label} className="cp-case-metric-pill cp-case-metric-pill-full">
+              <span className="cp-case-metric-label">{m.label}</span>
+              <span className="cp-case-metric-values">
+                <span className="cp-case-metric-before">{m.before}</span>
+                <span className="cp-case-metric-arrow" aria-hidden="true">
+                  →
+                </span>
+                <span className="cp-case-metric-after">{m.after}</span>
+              </span>
+            </div>
+          ))}
+        </div>
+
+        <dl className="cp-case-details cp-case-details-compact">
+          <div className="cp-case-detail-row">
+            <dt>導入前の困りごと</dt>
+            <dd>{item.problemQuote}</dd>
+          </div>
+          <div className="cp-case-detail-row">
+            <dt className="cp-dt-accent">当社が作った実物</dt>
+            <dd>{item.builtSystem}</dd>
+          </div>
+          <div className="cp-case-detail-row">
+            <dt className="cp-dt-impact">どう変わったか</dt>
+            <dd>
+              <ul className="cp-case-outcome-list">
+                {item.outcomePoints.map((pt) => (
+                  <li key={pt}>{pt}</li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      <figure className="cp-case-quote-box">
+        <p className="cp-case-quote-label">ご本人の一言</p>
+        <blockquote className="cp-case-quote-text">{item.voiceQuote}</blockquote>
+        <figcaption className="cp-case-quote-meta">
+          <span>{item.sourceNote}</span>
+          {item.anonymizationNote ? (
+            <span className="cp-case-anon-note">{item.anonymizationNote}</span>
+          ) : null}
+        </figcaption>
+      </figure>
+    </article>
+  );
+}
+
 export default function ConceptPreviewPage() {
   const spec = getSiteSpec();
+  const cp = spec.company_profile;
+  const rep = cp.representative;
+  const articles = getPublishedColumns().slice(0, 3);
+  const featuredAnonymizedCase = CONCEPT_PREVIEW_ANONYMIZED_CASES[0];
+  const gridAnonymizedCases = CONCEPT_PREVIEW_ANONYMIZED_CASES.slice(1);
 
   // 表示・公開範囲と整合する構造化データのみ出力する:
-  // - Organization / Service / FAQPage: 画面表示（法人名義・サービス「AIの右腕」・料金プラン・FAQ 4問）と1対1一致
+  // - Organization / Service / FAQPage: 画面表示（法人名義・サービス「AIの右腕」・料金プラン・FAQ 6問）と1対1一致
   // - WebSite: トップ(/)専用のため除外
   // - BreadcrumbList: 画面上にパンくずUIを持たない単独LP体裁を保つため表示整合上除外
   // - Article: コラム記事(/column/[slug]/)ではないため除外
@@ -41,898 +238,304 @@ export default function ConceptPreviewPage() {
         本文へ移動
       </a>
 
-      <header className="cp-header-band">
-        <div className="cp-nav cp-wrap">
-          <a className="cp-logo" href="#top" aria-label="WorkAsHobby ページの先頭">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={assetUrl(spec.company_profile.logo_asset)}
-              alt="WorkAsHobby"
-              width={904}
-              height={243}
-              decoding="async"
-            />
-          </a>
-          <nav className="cp-menu" aria-label="ページ内の案内">
-            <a href="#strengths">支援内容</a>
-            <a href="#audience">対象となる企業</a>
-            <a href="#process">支援の進め方</a>
-            <a href="#plans">プラン</a>
-            <a href="#cases">事例</a>
-            <a href="#faq">よくある質問</a>
-          </nav>
-          <a className="cp-nav-cta" href="#contact">
-            相談・申込み
-          </a>
-        </div>
-      </header>
+      {/* 区切り1：ヘッダー・グローバルナビ */}
+      <ConceptPreviewHeader logoSrc={assetUrl(cp.logo_asset)} />
 
       <main id="main-content">
-        {/* Screen 1: Opening / Concept */}
-        <div className="cp-screen cp-hero-screen">
-          <section className="cp-hero cp-wrap" aria-labelledby="concept">
-            <div className="cp-hero-copy">
-              <p className="cp-brand">
-                <span className="cp-brand-rule" aria-hidden="true" />
-                <span>AIの右腕</span>
-              </p>
-              <h1 id="concept">
-                <span>本業の業績と、</span>
-                <span>利益構造を変える。</span>
-              </h1>
-              <p className="cp-hero-lead">
-                売上と利益に効く仕事を選び、AIを御社の業務に組み込む。生まれた時間とお金を、本業を伸ばすために活かす支援です。
-              </p>
-              <div className="cp-hero-actions">
-                <a className="cp-cta-button" href="#strengths">
-                  <span>支援内容を見る</span>
-                  <svg
-                    className="cp-arrow-icon"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth={2}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M5 12h14" />
-                    <path d="m12 5 7 7-7 7" />
-                  </svg>
-                </a>
-                <a className="cp-hero-sublink" href="#audience">
-                  対象となる企業を見る
-                </a>
+        {/* 区切り2：ファーストビュー＋概念図＋実績数字サマリー帯 */}
+        <section className="cp-screen cp-hero-screen" aria-labelledby="concept">
+          <div className="cp-wrap cp-hero-shell">
+            <div className="cp-hero">
+              <div className="cp-hero-copy">
+                <p className="cp-brand">
+                  <span className="cp-brand-rule" aria-hidden="true" />
+                  <span>AIの右腕</span>
+                  <span className="cp-brand-sub">法人AI業務実装・定着伴走</span>
+                </p>
+                <h1 id="concept">
+                  <span>本業の業績と、</span>
+                  <span>利益構造を変える。</span>
+                </h1>
+                <p className="cp-hero-lead">
+                  売上と利益に効く仕事を選び、AIを御社の業務に組み込む。生まれた時間とお金を、本業を伸ばすために活かす支援です。
+                </p>
+                <div className="cp-hero-actions">
+                  <a className="cp-cta-button" href="#contact">
+                    <span>無料相談を申し込む</span>
+                    <ArrowRight className="cp-arrow-icon" aria-hidden="true" />
+                  </a>
+                  <a className="cp-btn-outline-dark" href="#cases">
+                    <span>導入事例8社を見る</span>
+                  </a>
+                </div>
+                <div className="cp-hero-subrow">
+                  <span className="cp-hero-reassurance">
+                    初回30分無料・1営業日以内にご返信・しつこい営業なし
+                  </span>
+                  <Link className="cp-hero-sublink" href="/download/">
+                    <FileText className="cp-inline-icon" aria-hidden="true" />
+                    <span>サービス紹介資料を見る</span>
+                  </Link>
+                </div>
               </div>
+
+              <HeroFlowDiagram />
             </div>
 
-            <figure
-              className="cp-diagram-panel"
-              aria-labelledby="diagram-title"
-              aria-describedby="diagram-desc"
-            >
-              <figcaption id="diagram-title" className="cp-sr-only">
-                AIの右腕 業務変革の流れ図解
-              </figcaption>
-              <p id="diagram-desc" className="cp-sr-only">
-                経営者のひとこと「これ、AIでできない？」を起点に、散らばった仕事を見極め・実装・現場定着の一つの流れに組み替え、時間とお金が本業に回り売上・利益構造につながる仕組みを示しています。
-              </p>
-
-              <div className="cp-diagram-inner">
-                <div className="cp-bubble-wrap">
-                  <p className="cp-bubble-eyebrow">経営者のひとこと</p>
-                  <blockquote className="cp-speech-bubble">
-                    「これ、AIでできない？」
-                  </blockquote>
-                </div>
-
-                <div className="cp-diagram-stage">
-                  {/* Desktop flow convergence SVG (1:1 CSS scale at 1440px) */}
-                  <svg
-                    className="cp-diagram-svg cp-diagram-svg-pc"
-                    viewBox="0 0 468 206"
-                    role="img"
-                    aria-labelledby="svg-pc-title svg-pc-desc"
-                  >
-                    <title id="svg-pc-title">
-                      散らばった仕事が一つの流れへ組み替わる図解
-                    </title>
-                    <desc id="svg-pc-desc">
-                      散らばった複数の仕事が合流点で一つの流れにまとまり、見極め、実装、現場定着を経て、時間とお金が本業に回る出口へつながる。
-                    </desc>
-                    <defs>
-                      <linearGradient
-                        id="flow-exit-pc"
-                        x1="0%"
-                        y1="0%"
-                        x2="0%"
-                        y2="100%"
-                      >
-                        <stop offset="0%" stopColor="#33B6DE" />
-                        <stop offset="100%" stopColor="#C94D28" />
-                      </linearGradient>
-                      <marker
-                        id="arrow-cyan-pc"
-                        viewBox="0 0 10 10"
-                        refX="8"
-                        refY="5"
-                        markerWidth="6"
-                        markerHeight="6"
-                        orient="auto"
-                      >
-                        <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#33B6DE" />
-                      </marker>
-                      <marker
-                        id="arrow-coral-pc"
-                        viewBox="0 0 10 10"
-                        refX="8"
-                        refY="5"
-                        markerWidth="7"
-                        markerHeight="7"
-                        orient="auto"
-                      >
-                        <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#C94D28" />
-                      </marker>
-                    </defs>
-
-                    <line
-                      x1="61"
-                      y1="2"
-                      x2="61"
-                      y2="24"
-                      stroke="#33B6DE"
-                      strokeWidth="1.8"
-                      strokeDasharray="3 3"
-                    />
-                    <circle cx="61" cy="27" r="3" fill="#33B6DE" />
-
-                    <text
-                      x="6"
-                      y="47"
-                      fill="rgba(255,255,255,0.68)"
-                      fontSize="12"
-                      fontWeight="700"
-                      fontFamily="var(--font-ja)"
-                    >
-                      散らばった仕事
-                    </text>
-
-                    <path
-                      d="M 46 66 C 92 66, 114 96, 141 103"
-                      fill="none"
-                      stroke="rgba(255,255,255,0.34)"
-                      strokeWidth="1.35"
-                      strokeDasharray="3 3"
-                    />
-                    <path
-                      d="M 102 82 C 122 82, 128 99, 141 104"
-                      fill="none"
-                      stroke="rgba(255,255,255,0.38)"
-                      strokeWidth="1.35"
-                      strokeDasharray="3 3"
-                    />
-                    <path
-                      d="M 56 106 C 96 106, 116 106, 140 106"
-                      fill="none"
-                      stroke="rgba(255,255,255,0.42)"
-                      strokeWidth="1.35"
-                      strokeDasharray="3 3"
-                    />
-                    <path
-                      d="M 104 128 C 124 128, 128 113, 141 108"
-                      fill="none"
-                      stroke="rgba(255,255,255,0.38)"
-                      strokeWidth="1.35"
-                      strokeDasharray="3 3"
-                    />
-                    <path
-                      d="M 60 148 C 98 148, 116 117, 141 110"
-                      fill="none"
-                      stroke="rgba(255,255,255,0.34)"
-                      strokeWidth="1.35"
-                      strokeDasharray="3 3"
-                    />
-
-                    <rect
-                      x="6"
-                      y="59"
-                      width="40"
-                      height="14"
-                      rx="4"
-                      fill="rgba(255,255,255,0.06)"
-                      stroke="rgba(255,255,255,0.32)"
-                      strokeWidth="1"
-                      strokeDasharray="3 2"
-                    />
-                    <rect
-                      x="60"
-                      y="75"
-                      width="42"
-                      height="14"
-                      rx="4"
-                      fill="rgba(255,255,255,0.08)"
-                      stroke="rgba(255,255,255,0.36)"
-                      strokeWidth="1"
-                      strokeDasharray="3 2"
-                    />
-                    <rect
-                      x="10"
-                      y="99"
-                      width="46"
-                      height="14"
-                      rx="4"
-                      fill="rgba(255,255,255,0.07)"
-                      stroke="rgba(255,255,255,0.36)"
-                      strokeWidth="1"
-                      strokeDasharray="3 2"
-                    />
-                    <rect
-                      x="62"
-                      y="121"
-                      width="42"
-                      height="14"
-                      rx="4"
-                      fill="rgba(255,255,255,0.08)"
-                      stroke="rgba(255,255,255,0.34)"
-                      strokeWidth="1"
-                      strokeDasharray="3 2"
-                    />
-                    <rect
-                      x="14"
-                      y="141"
-                      width="46"
-                      height="14"
-                      rx="4"
-                      fill="rgba(255,255,255,0.06)"
-                      stroke="rgba(255,255,255,0.30)"
-                      strokeWidth="1"
-                      strokeDasharray="3 2"
-                    />
-
-                    <circle
-                      cx="146"
-                      cy="106"
-                      r="12"
-                      fill="rgba(51,182,222,0.16)"
-                    />
-                    <circle cx="146" cy="106" r="5" fill="#33B6DE" />
-
-                    <text
-                      x="312"
-                      y="64"
-                      textAnchor="middle"
-                      fill="#33B6DE"
-                      fontSize="12"
-                      fontWeight="700"
-                      fontFamily="var(--font-ja)"
-                    >
-                      一つの流れに組み替える
-                    </text>
-
-                    <line
-                      x1="152"
-                      y1="106"
-                      x2="170"
-                      y2="106"
-                      stroke="#33B6DE"
-                      strokeWidth="2.4"
-                      markerEnd="url(#arrow-cyan-pc)"
-                    />
-
-                    <rect
-                      x="174"
-                      y="84"
-                      width="76"
-                      height="44"
-                      rx="22"
-                      fill="#121213"
-                      stroke="#33B6DE"
-                      strokeWidth="1.8"
-                    />
-                    <text
-                      x="212"
-                      y="111"
-                      textAnchor="middle"
-                      fill="#FFFFFF"
-                      fontSize="14"
-                      fontWeight="700"
-                      fontFamily="var(--font-ja)"
-                    >
-                      見極め
-                    </text>
-
-                    <line
-                      x1="250"
-                      y1="106"
-                      x2="270"
-                      y2="106"
-                      stroke="#33B6DE"
-                      strokeWidth="2.4"
-                      markerEnd="url(#arrow-cyan-pc)"
-                    />
-
-                    <rect
-                      x="274"
-                      y="84"
-                      width="66"
-                      height="44"
-                      rx="22"
-                      fill="#121213"
-                      stroke="#33B6DE"
-                      strokeWidth="1.8"
-                    />
-                    <text
-                      x="307"
-                      y="111"
-                      textAnchor="middle"
-                      fill="#FFFFFF"
-                      fontSize="14"
-                      fontWeight="700"
-                      fontFamily="var(--font-ja)"
-                    >
-                      実装
-                    </text>
-
-                    <line
-                      x1="340"
-                      y1="106"
-                      x2="360"
-                      y2="106"
-                      stroke="#33B6DE"
-                      strokeWidth="2.4"
-                      markerEnd="url(#arrow-cyan-pc)"
-                    />
-
-                    <rect
-                      x="364"
-                      y="84"
-                      width="98"
-                      height="44"
-                      rx="22"
-                      fill="rgba(33,133,168,0.28)"
-                      stroke="#33B6DE"
-                      strokeWidth="2"
-                    />
-                    <text
-                      x="413"
-                      y="111"
-                      textAnchor="middle"
-                      fill="#FFFFFF"
-                      fontSize="14"
-                      fontWeight="700"
-                      fontFamily="var(--font-ja)"
-                    >
-                      現場定着
-                    </text>
-
-                    <path
-                      d="M 413 128 V 162 Q 413 174 401 174 H 246 Q 234 174 234 186 V 196"
-                      fill="none"
-                      stroke="url(#flow-exit-pc)"
-                      strokeWidth="2.6"
-                      strokeLinecap="round"
-                      markerEnd="url(#arrow-coral-pc)"
-                    />
-                  </svg>
-
-                  {/* Mobile vertical-convergence SVG (1:1 CSS scale at 390px) */}
-                  <svg
-                    className="cp-diagram-svg cp-diagram-svg-sp"
-                    viewBox="0 0 314 252"
-                    role="img"
-                    aria-labelledby="svg-sp-title svg-sp-desc"
-                  >
-                    <title id="svg-sp-title">
-                      散らばった仕事が一つの流れへ組み替わる図解
-                    </title>
-                    <desc id="svg-sp-desc">
-                      散らばった複数の仕事が合流点で一つの流れにまとまり、見極め、実装、現場定着を経て、時間とお金が本業に回る出口へつながる。
-                    </desc>
-                    <defs>
-                      <linearGradient
-                        id="flow-exit-sp"
-                        x1="0%"
-                        y1="0%"
-                        x2="0%"
-                        y2="100%"
-                      >
-                        <stop offset="0%" stopColor="#33B6DE" />
-                        <stop offset="100%" stopColor="#C94D28" />
-                      </linearGradient>
-                      <marker
-                        id="arrow-cyan-sp"
-                        viewBox="0 0 10 10"
-                        refX="8"
-                        refY="5"
-                        markerWidth="6"
-                        markerHeight="6"
-                        orient="auto"
-                      >
-                        <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#33B6DE" />
-                      </marker>
-                      <marker
-                        id="arrow-coral-sp"
-                        viewBox="0 0 10 10"
-                        refX="8"
-                        refY="5"
-                        markerWidth="7"
-                        markerHeight="7"
-                        orient="auto"
-                      >
-                        <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#C94D28" />
-                      </marker>
-                    </defs>
-
-                    <line
-                      x1="157"
-                      y1="2"
-                      x2="157"
-                      y2="14"
-                      stroke="#33B6DE"
-                      strokeWidth="1.8"
-                      strokeDasharray="3 3"
-                    />
-                    <circle cx="157" cy="17" r="2.8" fill="#33B6DE" />
-
-                    <text
-                      x="157"
-                      y="34"
-                      textAnchor="middle"
-                      fill="rgba(255,255,255,0.68)"
-                      fontSize="12"
-                      fontWeight="700"
-                      fontFamily="var(--font-ja)"
-                    >
-                      散らばった仕事
-                    </text>
-
-                    <path
-                      d="M 38 56 C 38 86, 122 86, 151 105"
-                      fill="none"
-                      stroke="rgba(255,255,255,0.34)"
-                      strokeWidth="1.35"
-                      strokeDasharray="3 3"
-                    />
-                    <path
-                      d="M 102 72 C 102 92, 134 94, 152 105"
-                      fill="none"
-                      stroke="rgba(255,255,255,0.38)"
-                      strokeWidth="1.35"
-                      strokeDasharray="3 3"
-                    />
-                    <path
-                      d="M 157 56 V 102"
-                      fill="none"
-                      stroke="rgba(255,255,255,0.42)"
-                      strokeWidth="1.35"
-                      strokeDasharray="3 3"
-                    />
-                    <path
-                      d="M 212 72 C 212 92, 180 94, 162 105"
-                      fill="none"
-                      stroke="rgba(255,255,255,0.38)"
-                      strokeWidth="1.35"
-                      strokeDasharray="3 3"
-                    />
-                    <path
-                      d="M 276 56 C 276 86, 192 86, 163 105"
-                      fill="none"
-                      stroke="rgba(255,255,255,0.34)"
-                      strokeWidth="1.35"
-                      strokeDasharray="3 3"
-                    />
-
-                    <rect
-                      x="16"
-                      y="43"
-                      width="44"
-                      height="13"
-                      rx="4"
-                      fill="rgba(255,255,255,0.06)"
-                      stroke="rgba(255,255,255,0.32)"
-                      strokeWidth="1"
-                      strokeDasharray="3 2"
-                    />
-                    <rect
-                      x="78"
-                      y="59"
-                      width="48"
-                      height="13"
-                      rx="4"
-                      fill="rgba(255,255,255,0.08)"
-                      stroke="rgba(255,255,255,0.36)"
-                      strokeWidth="1"
-                      strokeDasharray="3 2"
-                    />
-                    <rect
-                      x="135"
-                      y="43"
-                      width="44"
-                      height="13"
-                      rx="4"
-                      fill="rgba(255,255,255,0.07)"
-                      stroke="rgba(255,255,255,0.36)"
-                      strokeWidth="1"
-                      strokeDasharray="3 2"
-                    />
-                    <rect
-                      x="188"
-                      y="59"
-                      width="48"
-                      height="13"
-                      rx="4"
-                      fill="rgba(255,255,255,0.08)"
-                      stroke="rgba(255,255,255,0.34)"
-                      strokeWidth="1"
-                      strokeDasharray="3 2"
-                    />
-                    <rect
-                      x="254"
-                      y="43"
-                      width="44"
-                      height="13"
-                      rx="4"
-                      fill="rgba(255,255,255,0.06)"
-                      stroke="rgba(255,255,255,0.30)"
-                      strokeWidth="1"
-                      strokeDasharray="3 2"
-                    />
-
-                    <circle
-                      cx="157"
-                      cy="108"
-                      r="11"
-                      fill="rgba(51,182,222,0.16)"
-                    />
-                    <circle cx="157" cy="108" r="5" fill="#33B6DE" />
-
-                    <line
-                      x1="157"
-                      y1="114"
-                      x2="157"
-                      y2="131"
-                      stroke="#33B6DE"
-                      strokeWidth="2.2"
-                      markerEnd="url(#arrow-cyan-sp)"
-                    />
-                    <text
-                      x="157"
-                      y="149"
-                      textAnchor="middle"
-                      fill="#33B6DE"
-                      fontSize="12"
-                      fontWeight="700"
-                      fontFamily="var(--font-ja)"
-                    >
-                      一つの流れに組み替える
-                    </text>
-
-                    <rect
-                      x="8"
-                      y="160"
-                      width="76"
-                      height="40"
-                      rx="20"
-                      fill="#121213"
-                      stroke="#33B6DE"
-                      strokeWidth="1.8"
-                    />
-                    <text
-                      x="46"
-                      y="185"
-                      textAnchor="middle"
-                      fill="#FFFFFF"
-                      fontSize="14"
-                      fontWeight="700"
-                      fontFamily="var(--font-ja)"
-                    >
-                      見極め
-                    </text>
-
-                    <line
-                      x1="84"
-                      y1="180"
-                      x2="104"
-                      y2="180"
-                      stroke="#33B6DE"
-                      strokeWidth="2.2"
-                      markerEnd="url(#arrow-cyan-sp)"
-                    />
-
-                    <rect
-                      x="108"
-                      y="160"
-                      width="66"
-                      height="40"
-                      rx="20"
-                      fill="#121213"
-                      stroke="#33B6DE"
-                      strokeWidth="1.8"
-                    />
-                    <text
-                      x="141"
-                      y="185"
-                      textAnchor="middle"
-                      fill="#FFFFFF"
-                      fontSize="14"
-                      fontWeight="700"
-                      fontFamily="var(--font-ja)"
-                    >
-                      実装
-                    </text>
-
-                    <line
-                      x1="174"
-                      y1="180"
-                      x2="194"
-                      y2="180"
-                      stroke="#33B6DE"
-                      strokeWidth="2.2"
-                      markerEnd="url(#arrow-cyan-sp)"
-                    />
-
-                    <rect
-                      x="198"
-                      y="160"
-                      width="108"
-                      height="40"
-                      rx="20"
-                      fill="rgba(33,133,168,0.28)"
-                      stroke="#33B6DE"
-                      strokeWidth="2"
-                    />
-                    <text
-                      x="252"
-                      y="185"
-                      textAnchor="middle"
-                      fill="#FFFFFF"
-                      fontSize="14"
-                      fontWeight="700"
-                      fontFamily="var(--font-ja)"
-                    >
-                      現場定着
-                    </text>
-
-                    <path
-                      d="M 252 200 V 214 Q 252 222 244 222 H 165 Q 157 222 157 230 V 243"
-                      fill="none"
-                      stroke="url(#flow-exit-sp)"
-                      strokeWidth="2.5"
-                      strokeLinecap="round"
-                      markerEnd="url(#arrow-coral-sp)"
-                    />
-                  </svg>
-                </div>
-
-                <div className="cp-diagram-outcome">
-                  <div className="cp-outcome-icon-box" aria-hidden="true">
-                    <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
-                      <path
-                        d="M 22.8 14 A 8.8 8.8 0 1 1 19.6 7.2"
-                        stroke="#33B6DE"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                      />
-                      <path
-                        d="M 19.8 3.8 L 20.6 7.8 L 16.6 8.3"
-                        stroke="#33B6DE"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                      <path
-                        d="M 14 9.6 V 14.2 L 17.4 16.4"
-                        stroke="#C94D28"
-                        strokeWidth="2.1"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
+            {/* 実績数字サマリー帯（4指標・ご本人申告） */}
+            <div className="cp-hero-metrics-wrap">
+              <div className="cp-hero-metrics-grid">
+                {CONCEPT_PREVIEW_HERO_METRICS.map((item) => (
+                  <div key={item.label} className="cp-hero-metric-card">
+                    <p className="cp-hero-metric-label">{item.label}</p>
+                    <p className="cp-hero-metric-value">{item.beforeAfter}</p>
+                    <p className="cp-hero-metric-detail">{item.detail}</p>
+                    <p className="cp-hero-metric-industry">{item.industry}</p>
                   </div>
-                  <div className="cp-outcome-body">
-                    <p className="cp-outcome-main">時間とお金が、本業に回る</p>
-                    <p className="cp-outcome-sub">
-                      <svg
-                        className="cp-outcome-sub-arrow"
-                        width="14"
-                        height="14"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.4"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="M5 12h14" />
-                        <path d="m12 5 7 7-7 7" />
-                      </svg>
-                      <span>本業の売上・利益構造へつながる</span>
-                    </p>
-                  </div>
-                </div>
+                ))}
               </div>
-            </figure>
-          </section>
-        </div>
+              <p className="cp-hero-metrics-note">
+                ※上記はいずれも導入企業ご本人申告の事例実績です。効果は対象業務の範囲・現行体制により異なります。
+              </p>
+            </div>
+          </div>
+        </section>
 
-        {/* Screen 2: Three Support Pillars */}
+        {/* 区切り3：支援内容・支える3つ＋安全設計の4基準 */}
         <section
           id="strengths"
-          className="cp-screen cp-pillars-screen"
+          className="cp-screen cp-band-light"
           aria-labelledby="strengths-heading"
         >
-          <div className="cp-pillars cp-wrap">
-            <div className="cp-pillars-side">
-              <p className="cp-section-eyebrow">支援の3本柱</p>
-              <h2 id="strengths-heading" className="cp-section-heading">
-                <span>本業を伸ばす</span>
-                <span>ための支援</span>
-              </h2>
-              <p className="cp-pillars-side-lead">
-                経営者の迷いを受け止め、どの仕事を変え、その先で何に力を使うかを一緒に設計します。
+          <div className="cp-wrap cp-band-inner">
+            <div className="cp-section-head-split">
+              <div>
+                <p className="cp-section-eyebrow">SUPPORT PILLARS / 支援の3本柱</p>
+                <h2 id="strengths-heading" className="cp-section-heading">
+                  <span>本業を伸ばす</span>
+                  <span>ための支援</span>
+                </h2>
+              </div>
+              <p className="cp-section-lead">
+                経営者の迷いを受け止め、どの仕事を変え、その先で何に力を使うかを一緒に設計します。助言や座学で終わらせず、現場で毎日回る仕組みまで組み込みます。
               </p>
             </div>
 
-            <div className="cp-pillar-list">
-              <article className="cp-pillar">
-                <b className="cp-pillar-marker" aria-hidden="true">
+            <div className="cp-pillar-grid">
+              <article className="cp-pillar-card">
+                <span className="cp-pillar-num" aria-hidden="true">
                   01
-                </b>
-                <div className="cp-pillar-body">
-                  <p className="cp-pillar-voice-cue">
-                    「何から始めればいいか分からない……」への答え
-                  </p>
-                  <h3>売上と利益に効く仕事から。</h3>
-                  <p className="cp-pillar-desc">
-                    事業会社で業務を回し、直してきました。御社の仕事を伺い、売上と利益に効く業務を見極めます。
-                  </p>
-                </div>
+                </span>
+                <p className="cp-pillar-voice-cue">
+                  「何から始めればいいか分からない……」への答え
+                </p>
+                <h3>売上と利益に効く仕事から。</h3>
+                <p className="cp-pillar-desc">
+                  事業会社で業務を回し、直してきました。御社の仕事を伺い、売上と利益に効く業務を見極めます。
+                </p>
               </article>
 
-              <article className="cp-pillar">
-                <b className="cp-pillar-marker" aria-hidden="true">
+              <article className="cp-pillar-card">
+                <span className="cp-pillar-num" aria-hidden="true">
                   02
-                </b>
-                <div className="cp-pillar-body">
-                  <p className="cp-pillar-voice-cue">
-                    「現場の業務は1つも変わっていない…」への答え
-                  </p>
-                  <h3>
-                    <span>AIを教える。</span>
-                    <span>御社の仕事に実装する。</span>
-                  </h3>
-                  <p className="cp-pillar-desc">
-                    AIを現場の仕事に組み込み、外注費と手作業を減らして、本業に時間とお金を回します。
-                  </p>
-                </div>
+                </span>
+                <p className="cp-pillar-voice-cue">
+                  「現場の業務は1つも変わっていない…」への答え
+                </p>
+                <h3>
+                  <span>AIを教える。</span>
+                  <span>御社の仕事に実装する。</span>
+                </h3>
+                <p className="cp-pillar-desc">
+                  AIを現場の仕事に組み込み、外注費と手作業を減らして、本業に時間とお金を回します。
+                </p>
               </article>
 
-              <article className="cp-pillar">
-                <b className="cp-pillar-marker" aria-hidden="true">
+              <article className="cp-pillar-card">
+                <span className="cp-pillar-num" aria-hidden="true">
                   03
-                </b>
-                <div className="cp-pillar-body">
-                  <p className="cp-pillar-voice-cue">
-                    「社員を一人採用する前に」への答え
-                  </p>
-                  <h3>
-                    <span>御社の専門性を、</span>
-                    <span>より多く、よりよく、より広く届ける。</span>
-                  </h3>
-                  <p className="cp-pillar-desc">
-                    日々の実務にAIを組み込み、仕事の質を高め、受けられる仕事を広げる土台を整えます。
-                  </p>
-                </div>
+                </span>
+                <p className="cp-pillar-voice-cue">
+                  「社員を一人採用する前に」への答え
+                </p>
+                <h3>
+                  <span>御社の専門性を、</span>
+                  <span>より多く、よりよく、より広く届ける。</span>
+                </h3>
+                <p className="cp-pillar-desc">
+                  日々の実務にAIを組み込み、仕事の質を高め、受けられる仕事を広げる土台を整えます。
+                </p>
               </article>
+            </div>
+
+            {/* 安全設計・確認承認・自走定着の4基準 */}
+            <div className="cp-safety-box">
+              <div className="cp-safety-head">
+                <div className="cp-safety-title-wrap">
+                  <ShieldCheck className="cp-safety-icon" aria-hidden="true" />
+                  <h3 className="cp-safety-heading">
+                    実務データを安心して扱うための4つの標準設計
+                  </h3>
+                </div>
+                <Link href="/reason/" className="cp-inline-link">
+                  <span>市場比較表・安全設計の詳細を見る</span>
+                  <ArrowUpRight className="cp-inline-icon" aria-hidden="true" />
+                </Link>
+              </div>
+              <div className="cp-safety-grid">
+                {CONCEPT_PREVIEW_SAFETY_STANDARDS.map((std) => (
+                  <div key={std.number} className="cp-safety-item">
+                    <span className="cp-safety-num">{std.number}</span>
+                    <h4>{std.title}</h4>
+                    <p>{std.description}</p>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </section>
 
-        {/* Screen 3: Audience, Customer Voices & Closing */}
+        {/* 区切り4：対象となる企業・現場の3つの壁 */}
         <section
           id="audience"
-          className="cp-screen cp-audience-screen"
+          className="cp-screen cp-band-tint"
           aria-labelledby="audience-heading"
         >
-          <div className="cp-audience cp-wrap">
-            <div className="cp-audience-head">
-              <p className="cp-section-eyebrow">対象となる企業</p>
-              <h2 id="audience-heading" className="cp-section-heading">
-                <span>本業を伸ばしたい</span>
-                <span>中小企業の経営者へ。</span>
-              </h2>
+          <div className="cp-wrap cp-band-inner">
+            <div className="cp-section-head-split">
+              <div>
+                <p className="cp-section-eyebrow">TARGET &amp; CHALLENGES / 対象となる企業</p>
+                <h2 id="audience-heading" className="cp-section-heading">
+                  <span>本業を伸ばしたい</span>
+                  <span>中小企業の経営者へ。</span>
+                </h2>
+              </div>
+              <p className="cp-section-lead">
+                ツール契約や単発研修だけでは現場の手順は変わりません。ご相談の多くは、中小企業の現場でよく起きる次の3つの壁から始まります。
+              </p>
             </div>
 
-            <p className="cp-testimonial-label">お客様の声</p>
-            <div className="cp-audience-grid">
-              <div className="cp-testimonial-list">
-                <figure className="cp-testimonial-card">
-                  <blockquote className="cp-testimonial-quote">
-                    「担当者の方自身も手を動かしていただける」
-                  </blockquote>
-                  <figcaption className="cp-testimonial-author">
-                    <cite>店舗運営会社 経営者様</cite>
-                  </figcaption>
-                </figure>
+            <div className="cp-barriers-grid">
+              {CONCEPT_PREVIEW_AUDIENCE_BARRIERS.map((barrier) => (
+                <article key={barrier.number} className="cp-barrier-card">
+                  <div className="cp-barrier-top">
+                    <span className="cp-barrier-num">WALL {barrier.number}</span>
+                    <span className="cp-barrier-tag">{barrier.tag}</span>
+                  </div>
+                  <h3>{barrier.title}</h3>
+                  <p>{barrier.description}</p>
+                </article>
+              ))}
+            </div>
 
-                <figure className="cp-testimonial-card">
-                  <blockquote className="cp-testimonial-quote">
-                    「うちの会社のボトルネックとか課題の部分から汲み取って提案してくれる」
-                  </blockquote>
-                  <figcaption className="cp-testimonial-author">
-                    <cite>SNSマーケティング支援会社 経営者様</cite>
-                  </figcaption>
-                </figure>
-              </div>
-
-              <aside className="cp-closing" aria-label="AIの右腕のご案内">
+            <aside className="cp-audience-banner" aria-label="AIの右腕のご案内">
+              <div className="cp-audience-banner-copy">
                 <p className="cp-closing-brand">AIの右腕</p>
                 <p className="cp-closing-title">
-                  <span>次の事業に、</span>
-                  <span>時間とお金を回す。</span>
+                  次の事業に、時間とお金を回す。
                 </p>
                 <p className="cp-closing-sub">
-                  本業を伸ばす経営者に、AIの右腕を。
+                  本業を伸ばす経営者の隣で、優先業務の見極めから実装・現場定着まで手を動かして伴走します。
                 </p>
-                <div className="cp-closing-links">
-                  <a className="cp-closing-primary-link" href="#strengths">
-                    <span>支援内容を確認する</span>
-                    <svg
-                      className="cp-arrow-icon"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth={2}
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M5 12h14" />
-                      <path d="m12 5 7 7-7 7" />
-                    </svg>
-                  </a>
-                  <a className="cp-closing-secondary-link" href="#process">
-                    <span>支援の進め方を見る</span>
-                    <svg
-                      className="cp-arrow-icon"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth={2}
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M12 5v14" />
-                      <path d="m19 12-7 7-7-7" />
-                    </svg>
-                  </a>
-                  <a className="cp-closing-top-link" href="#top">
-                    ページの先頭へ戻る
-                  </a>
-                </div>
-              </aside>
+              </div>
+              <div className="cp-audience-banner-actions">
+                <a className="cp-cta-button" href="#cases">
+                  <span>導入事例8社を見る</span>
+                  <ArrowRight className="cp-arrow-icon" aria-hidden="true" />
+                </a>
+                <a className="cp-btn-outline-dark" href="#process">
+                  <span>支援の進め方を見る</span>
+                </a>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        {/* 区切り5：導入事例・お客様の声（8社：実名3社＋公開確認中伏せ字5社） */}
+        <section
+          id="cases"
+          className="cp-screen cp-band-light"
+          aria-labelledby="cases-heading"
+        >
+          <div className="cp-wrap cp-band-inner">
+            <div className="cp-section-head-split">
+              <div>
+                <p className="cp-section-eyebrow">CASE STUDIES / 導入事例・お客様の声（全8社）</p>
+                <h2 id="cases-heading" className="cp-section-heading">
+                  <span>実際に業務を組み替えた、</span>
+                  <span>8社の導入事例</span>
+                </h2>
+              </div>
+              <p className="cp-section-lead">
+                導入前の困りごと、当社が作った実物、導入後の変化をご本人の言葉とあわせてまとめました。実名掲出の3社に加え、公開確認中の5社は業種・規模表記で掲載しています。
+              </p>
+            </div>
+
+            {/* 実名掲出 3社 */}
+            <div className="cp-cases-tier">
+              <div className="cp-cases-tier-head">
+                <h3 className="cp-cases-tier-title">実名掲載の導入事例（3社）</h3>
+                <p className="cp-cases-tier-note">
+                  公開インタビュー・公式LP掲載実績・ご本人体験記に基づく事例です（数値はいずれもご本人申告）。
+                </p>
+              </div>
+              <div className="cp-cases-featured-stack">
+                {CONCEPT_PREVIEW_NAMED_CASES.map((item) => (
+                  <FeaturedCaseCard key={item.id} item={item} />
+                ))}
+              </div>
+            </div>
+
+            {/* 公開確認中 5社（業種表記） */}
+            <div className="cp-cases-tier cp-cases-tier-anon">
+              <div className="cp-cases-tier-head">
+                <h3 className="cp-cases-tier-title">
+                  公開確認中の導入事例（5社・業種表記）
+                </h3>
+                <p className="cp-cases-tier-note">
+                  ※以下の5社は社名・お名前を公開確認中のため業種・規模表記としています。記載の業務内容・変化はいずれも導入企業ご本人の発言・申告に基づきます。
+                </p>
+              </div>
+
+              <div className="cp-cases-featured-stack">
+                <FeaturedCaseCard item={featuredAnonymizedCase} />
+              </div>
+
+              <div className="cp-cases-compact-grid">
+                {gridAnonymizedCases.map((item) => (
+                  <CompactCaseCard key={item.id} item={item} />
+                ))}
+              </div>
+            </div>
+
+            <div className="cp-section-foot-strip">
+              <p>
+                実際のご支援内容は、各社の業務フロー・既存ツール・優先順位に合わせて初回ヒアリングで設計します。
+              </p>
+              <a className="cp-inline-link" href="#contact">
+                <span>自社の業務で相談してみる</span>
+                <ArrowRight className="cp-inline-icon" aria-hidden="true" />
+              </a>
             </div>
           </div>
         </section>
 
-        {/* Screen 4: Support Process */}
+        {/* 区切り6：支援の進め方（4ステップ） */}
         <section
           id="process"
-          className="cp-screen cp-process-screen"
+          className="cp-screen cp-band-tint"
           aria-labelledby="process-heading"
         >
-          <div className="cp-process cp-wrap">
-            <div className="cp-process-head">
+          <div className="cp-wrap cp-band-inner">
+            <div className="cp-section-head-split">
               <div>
-                <p className="cp-section-eyebrow">ご相談から定着まで</p>
+                <p className="cp-section-eyebrow">PROCESS / ご相談から定着まで</p>
                 <h2 id="process-heading" className="cp-section-heading">
                   支援の進め方
                 </h2>
               </div>
-              <p className="cp-process-lead">
-                ご相談から、社内で使い続けるまで。各段階で、次に進む前に確かめることをお伝えします。
+              <p className="cp-section-lead">
+                初回30分の無料相談から、社内で使い続けられる状態まで。各段階で、次に進む前に経営者が確かめられることを明確にします。
               </p>
             </div>
 
@@ -952,6 +555,7 @@ export default function ConceptPreviewPage() {
                     <span className="cp-process-num">01</span>
                   </div>
                   <div className="cp-process-main">
+                    <span className="cp-process-tag">初回30分無料</span>
                     <h3 className="cp-process-title">いまの仕事を話す</h3>
                     <p className="cp-process-desc">
                       普段の業務や資料をもとに、現場の困りごとと変えたい業務の候補を整理します。
@@ -973,6 +577,7 @@ export default function ConceptPreviewPage() {
                     <span className="cp-process-num">02</span>
                   </div>
                   <div className="cp-process-main">
+                    <span className="cp-process-tag">優先順位と判断境界</span>
                     <h3 className="cp-process-title">先に変える仕事を決める</h3>
                     <p className="cp-process-desc">
                       売上・利益につながる業務を絞り込み、AIに任せる工程と人の判断箇所を揃えます。
@@ -994,9 +599,10 @@ export default function ConceptPreviewPage() {
                     <span className="cp-process-num">03</span>
                   </div>
                   <div className="cp-process-main">
+                    <span className="cp-process-tag">人の確認承認・安全設計つき</span>
                     <h3 className="cp-process-title">いつもの業務で試す</h3>
                     <p className="cp-process-desc">
-                      御社の現場の仕事にAIを組み込み、日々の実務で動かしながら使いやすさを調整します。
+                      学習オフ設定と確認承認ルールを整えたうえで御社の現場の仕事にAIを組み込み、日々の実務で動かしながら使いやすさを調整します。
                     </p>
                   </div>
                   <div className="cp-process-verify">
@@ -1015,11 +621,12 @@ export default function ConceptPreviewPage() {
                     <span className="cp-process-num">04</span>
                   </div>
                   <div className="cp-process-main">
+                    <span className="cp-process-tag">手順書・社内自走</span>
                     <h3 className="cp-process-title">
                       自社で使い続けられる形にする
                     </h3>
                     <p className="cp-process-desc">
-                      日々の使い方と確認箇所を社内の手順として整え、現場で回し続けられる形にします。
+                      日々の使い方と確認箇所を社内の手順書として整え、現場で回し続けられる形にします。
                     </p>
                   </div>
                   <div className="cp-process-verify">
@@ -1033,41 +640,106 @@ export default function ConceptPreviewPage() {
                 </li>
               </ol>
             </div>
+          </div>
+        </section>
 
-            <div className="cp-process-foot">
-              <p className="cp-process-foot-note">
-                各段階で確認を挟みながら、御社の現場に合う形へ進めます。
-              </p>
-              <div className="cp-process-foot-links">
-                <a className="cp-process-foot-link" href="#plans">
-                  プランを見る
-                </a>
-                <a className="cp-process-foot-link" href="#strengths">
-                  支援内容を見直す
-                </a>
-                <a className="cp-process-foot-top" href="#top">
-                  ページの先頭へ戻る
-                </a>
+        {/* 区切り7A：提供サービス（AIの右腕3領域）＋WorkAsHobbyの他事業 */}
+        <section
+          id="services"
+          className="cp-screen cp-band-light"
+          aria-labelledby="services-heading"
+        >
+          <div className="cp-wrap cp-band-inner">
+            <div className="cp-section-head-split">
+              <div>
+                <p className="cp-section-eyebrow">SERVICES / 提供サービス</p>
+                <h2 id="services-heading" className="cp-section-heading">
+                  <span>提供サービスと、</span>
+                  <span>WorkAsHobbyの事業領域</span>
+                </h2>
+              </div>
+              <div className="cp-section-lead-col">
+                <p className="cp-section-lead">
+                  主軸である「AIの右腕」の3支援領域に加え、事業成長を支える営業組織づくり・人材マッチング・副業支援も展開しています。
+                </p>
+                <Link href="/service/" className="cp-inline-link">
+                  <span>サービス一覧・詳細ページを見る</span>
+                  <ArrowUpRight className="cp-inline-icon" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+
+            <div className="cp-services-block">
+              <h3 className="cp-subblock-title">AIの右腕｜3つの支援領域</h3>
+              <div className="cp-services-grid">
+                {CONCEPT_PREVIEW_SERVICE_DOMAINS.map((svc) => (
+                  <article key={svc.number} className="cp-service-card">
+                    <div className="cp-service-card-top">
+                      <div className="cp-service-meta">
+                        <span className="cp-service-tag">{svc.tag}</span>
+                        <span className="cp-service-num">{svc.number}</span>
+                      </div>
+                      <h4>{svc.title}</h4>
+                      <p className="cp-service-summary">{svc.summary}</p>
+                      <ul className="cp-service-deliverables">
+                        {svc.deliverables.map((d) => (
+                          <li key={d}>
+                            <CheckCircle2
+                              className="cp-check-icon"
+                              aria-hidden="true"
+                            />
+                            <span>{d}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    <Link href={svc.href} className="cp-card-link">
+                      <span>詳しく見る</span>
+                      <ArrowRight className="cp-inline-icon" aria-hidden="true" />
+                    </Link>
+                  </article>
+                ))}
+              </div>
+            </div>
+
+            <div className="cp-other-biz-block">
+              <div className="cp-other-biz-head">
+                <h3 className="cp-subblock-title">WorkAsHobbyの他事業</h3>
+                <p className="cp-other-biz-lead">
+                  AI活用支援を主軸に、事業と人の次の一歩を支える3つの領域も展開しています。
+                </p>
+              </div>
+              <div className="cp-other-biz-grid">
+                {CONCEPT_PREVIEW_OTHER_BUSINESSES.map((biz) => (
+                  <article key={biz.number} className="cp-other-biz-card">
+                    <div className="cp-other-biz-meta">
+                      <span className="cp-other-biz-num">{biz.number} / 04</span>
+                      <span className="cp-other-biz-target">{biz.target}</span>
+                    </div>
+                    <h4>{biz.title}</h4>
+                    <p>{biz.summary}</p>
+                  </article>
+                ))}
               </div>
             </div>
           </div>
         </section>
 
-        {/* Screen 5: Plans & Pricing */}
+        {/* 区切り7B：標準料金プラン（現行本番準拠） */}
         <section
           id="plans"
-          className="cp-screen cp-plans-screen"
+          className="cp-screen cp-band-tint"
           aria-labelledby="plans-heading"
         >
-          <div className="cp-plans cp-wrap">
-            <div className="cp-plans-head">
+          <div className="cp-wrap cp-band-inner">
+            <div className="cp-section-head-split">
               <div>
-                <p className="cp-section-eyebrow">料金と支援プラン</p>
+                <p className="cp-section-eyebrow">PRICING / 料金と支援プラン</p>
                 <h2 id="plans-heading" className="cp-section-heading">
-                  プラン
+                  標準料金プラン
                 </h2>
               </div>
-              <p className="cp-plans-lead">
+              <p className="cp-section-lead">
                 現場をどこまで一緒に進めるかに合わせて選べる月払い2プランと、初期費用免除の6か月一括・年間プランをご用意しています。
               </p>
             </div>
@@ -1153,7 +825,7 @@ export default function ConceptPreviewPage() {
                 <article className="cp-plan-card cp-plan-card-pro">
                   <div className="cp-plan-card-head">
                     <div className="cp-plan-meta-row">
-                      <span className="cp-plan-term-badge">
+                      <span className="cp-plan-term-badge cp-plan-term-badge-pro">
                         基本6か月・定例 毎週
                       </span>
                     </div>
@@ -1330,173 +1002,25 @@ export default function ConceptPreviewPage() {
                 </div>
               </div>
             </div>
-
-            <div className="cp-plans-foot">
-              <p className="cp-plans-foot-note">
-                お支払い方法や開始時期の詳細は、ご契約前にあらためてご案内します。
-              </p>
-              <div className="cp-plans-foot-links">
-                <a className="cp-process-foot-link" href="#cases">
-                  事例を見る
-                </a>
-                <a className="cp-process-foot-link" href="#process">
-                  支援の進め方に戻る
-                </a>
-                <a className="cp-process-foot-link" href="#strengths">
-                  支援内容を確認する
-                </a>
-                <a className="cp-process-foot-top" href="#top">
-                  ページの先頭へ戻る
-                </a>
-              </div>
-            </div>
           </div>
         </section>
 
-        {/* Screen 6: Client Cases */}
-        <section
-          id="cases"
-          className="cp-screen cp-cases-screen"
-          aria-labelledby="cases-heading"
-        >
-          <div className="cp-cases cp-wrap">
-            <div className="cp-cases-head">
-              <div>
-                <p className="cp-section-eyebrow">導入企業の事例</p>
-                <h2 id="cases-heading" className="cp-section-heading">
-                  事例
-                </h2>
-              </div>
-              <p className="cp-cases-lead">
-                実際に「AIの右腕」を導入いただいた企業様の事例です。どのような課題から始め、現場の仕組みをどう変えたかを、ご本人の声とあわせてまとめました。
-              </p>
-            </div>
-
-            <div className="cp-cases-grid">
-              <article className="cp-case-article">
-                <div className="cp-case-header">
-                  <div className="cp-case-meta">
-                    <span className="cp-case-tag">導入事例</span>
-                    <p className="cp-case-client">
-                      店舗運営会社 経営者様
-                    </p>
-                  </div>
-                  <h3 className="cp-case-title">
-                    店舗の経営数字を、ダッシュボードに
-                  </h3>
-                </div>
-
-                <dl className="cp-case-flow">
-                  <div className="cp-case-flow-row">
-                    <dt className="cp-case-flow-label">課題</dt>
-                    <dd className="cp-case-flow-text">
-                      店舗の売上など、経営に必要な数字の確認に時間がかかっていた。
-                    </dd>
-                  </div>
-                  <div className="cp-case-flow-row">
-                    <dt className="cp-case-flow-label cp-case-flow-label-solution">
-                      仕組み
-                    </dt>
-                    <dd className="cp-case-flow-text">
-                      売上などの経営数字を見られる、店舗の経営管理ダッシュボードを作成。
-                    </dd>
-                  </div>
-                </dl>
-
-                <figure className="cp-case-voice">
-                  <p className="cp-case-voice-label">本人の声</p>
-                  <p className="cp-case-voice-context">
-                    ダッシュボード作成後の変化について、店舗運営会社の経営者はこう振り返ります。
-                  </p>
-                  <blockquote className="cp-case-quote">
-                    「時間的な工数がまず減ったなと思っています」
-                  </blockquote>
-                  <figcaption className="cp-case-voice-author">
-                    <cite>店舗運営会社 経営者様</cite>
-                  </figcaption>
-                </figure>
-              </article>
-
-              <article className="cp-case-article">
-                <div className="cp-case-header">
-                  <div className="cp-case-meta">
-                    <span className="cp-case-tag">導入事例</span>
-                    <p className="cp-case-client">
-                      SNSマーケティング支援会社 経営者様
-                    </p>
-                  </div>
-                  <h3 className="cp-case-title">
-                    営業まわりの外注体制を見直す
-                  </h3>
-                </div>
-
-                <dl className="cp-case-flow">
-                  <div className="cp-case-flow-row">
-                    <dt className="cp-case-flow-label">課題</dt>
-                    <dd className="cp-case-flow-text">
-                      営業まわりの仕事を外注しており、固定費がかかっていた。
-                    </dd>
-                  </div>
-                  <div className="cp-case-flow-row">
-                    <dt className="cp-case-flow-label cp-case-flow-label-solution">
-                      仕組み
-                    </dt>
-                    <dd className="cp-case-flow-text">
-                      集客・営業・顧客対応を一つずつ見直し、営業まわりの業務にAIを取り入れた。
-                    </dd>
-                  </div>
-                </dl>
-
-                <figure className="cp-case-voice">
-                  <p className="cp-case-voice-label">本人の声</p>
-                  <p className="cp-case-voice-context">
-                    外注にかかる固定費が減ったとSNSマーケティング支援会社の経営者は振り返ります。
-                  </p>
-                  <blockquote className="cp-case-quote">
-                    「そこのところはすごい大きかったです」
-                  </blockquote>
-                  <figcaption className="cp-case-voice-author">
-                    <cite>SNSマーケティング支援会社 経営者様</cite>
-                  </figcaption>
-                </figure>
-              </article>
-            </div>
-
-            <div className="cp-cases-foot">
-              <p className="cp-cases-foot-note">
-                実際のご支援内容は、各社の業務内容や優先順位に合わせて設計します。
-              </p>
-              <div className="cp-cases-foot-links">
-                <a className="cp-process-foot-link" href="#faq">
-                  よくある質問を見る
-                </a>
-                <a className="cp-process-foot-link" href="#plans">
-                  プランを確認する
-                </a>
-                <a className="cp-process-foot-link" href="#process">
-                  支援の進め方を見る
-                </a>
-                <a className="cp-process-foot-top" href="#top">
-                  ページの先頭へ戻る
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Screen 7: Frequently Asked Questions (single source of truth with FAQPage JSON-LD) */}
+        {/* 区切り8：よくある質問（全6問・JSON-LD FAQPage と100%完全一致） */}
         <section
           id="faq"
-          className="cp-screen cp-faq-screen"
+          className="cp-screen cp-band-light"
           aria-labelledby="faq-heading"
         >
-          <div className="cp-faq cp-wrap">
+          <div className="cp-wrap cp-band-inner">
             <div className="cp-faq-layout">
               <div className="cp-faq-side">
-                <p className="cp-section-eyebrow">ご契約前の確認</p>
+                <p className="cp-section-eyebrow">FAQ / ご契約前の確認</p>
                 <h2 id="faq-heading" className="cp-section-heading">
                   よくある質問
                 </h2>
+                <p className="cp-faq-side-lead">
+                  ご相談・体制・セキュリティ・ご契約条件について、検討時によくいただくご質問をまとめました。
+                </p>
               </div>
 
               <div className="cp-faq-list">
@@ -1513,31 +1037,218 @@ export default function ConceptPreviewPage() {
                 ))}
               </div>
             </div>
+          </div>
+        </section>
 
-            <div className="cp-faq-foot">
-              <a className="cp-process-foot-link" href="#contact">
-                相談・申込みへ進む
-              </a>
-              <a className="cp-process-foot-link" href="#plans">
-                プランを確認する
-              </a>
-              <a className="cp-process-foot-link" href="#cases">
-                事例を見直す
-              </a>
-              <a className="cp-process-foot-top" href="#top">
-                ページの先頭へ戻る
-              </a>
+        {/* 区切り9：実務コラム（土台 `/` と同じ実在記事3本） */}
+        {articles.length > 0 ? (
+          <section
+            id="column"
+            className="cp-screen cp-band-tint"
+            aria-labelledby="column-heading"
+          >
+            <div className="cp-wrap cp-band-inner">
+              <div className="cp-section-head-split">
+                <div>
+                  <p className="cp-section-eyebrow">COLUMN / 実務コラム</p>
+                  <h2 id="column-heading" className="cp-section-heading">
+                    AI導入・定着の実務コラム
+                  </h2>
+                </div>
+                <div className="cp-section-lead-col">
+                  <p className="cp-section-lead">
+                    導入設計や判断境界の決め方、費用相場の見方など、検討に役立つ実務知見を発信しています。
+                  </p>
+                  <Link href="/column/" className="cp-inline-link">
+                    <span>コラム一覧を見る</span>
+                    <ArrowUpRight className="cp-inline-icon" aria-hidden="true" />
+                  </Link>
+                </div>
+              </div>
+
+              <div className="cp-column-grid">
+                {articles.map((article) => (
+                  <Link
+                    key={article.slug}
+                    href={`/column/${article.slug}/`}
+                    className="cp-column-card"
+                  >
+                    <div className="cp-column-card-top">
+                      <div className="cp-column-meta">
+                        <span className="cp-column-category">
+                          {article.category}
+                        </span>
+                        <span className="cp-column-date">
+                          <Calendar
+                            className="cp-inline-icon"
+                            aria-hidden="true"
+                          />
+                          <time dateTime={article.published_at}>
+                            {article.published_at}
+                          </time>
+                        </span>
+                      </div>
+                      <h3 className="cp-column-title">{article.title}</h3>
+                      <p className="cp-column-lead">{article.lead}</p>
+                    </div>
+                    <span className="cp-card-link">
+                      <span>記事を読む</span>
+                      <ArrowRight className="cp-inline-icon" aria-hidden="true" />
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </section>
+        ) : null}
+
+        {/* 区切り10：末尾の会社紹介（株式会社WorkAsHobbyについて） */}
+        <section
+          id="company"
+          className="cp-screen cp-band-light"
+          aria-labelledby="company-heading"
+        >
+          <div className="cp-wrap cp-band-inner">
+            <div className="cp-section-head-split">
+              <div>
+                <p className="cp-section-eyebrow">ABOUT US / 会社紹介</p>
+                <h2
+                  id="company-heading"
+                  className="cp-section-heading cp-heading-inline-break"
+                >
+                  <span>{CONCEPT_PREVIEW_ORG_LEGAL_NAME}</span>
+                  <span>について</span>
+                </h2>
+              </div>
+              <div className="cp-section-lead-col">
+                <p className="cp-section-lead">
+                  東京都品川区西五反田を拠点に2023年創業。AI活用支援を主軸に、中堅・中小企業の業務設計から実装、現場への定着まで一貫して伴走しています。
+                </p>
+                <Link href="/company/" className="cp-inline-link">
+                  <span>会社概要・代表プロフィール詳細を見る</span>
+                  <ArrowUpRight className="cp-inline-icon" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+
+            <div className="cp-company-top-grid">
+              {/* 大切にしている3つの姿勢 */}
+              <div className="cp-company-values-panel">
+                <h3 className="cp-company-subhead">大切にしている3つの姿勢</h3>
+                <div className="cp-company-values-list">
+                  {cp.values.map((val) => (
+                    <article key={val.number} className="cp-value-item">
+                      <span className="cp-value-num">{val.number}</span>
+                      <div className="cp-value-body">
+                        <h4>{val.title}</h4>
+                        <p>{val.body}</p>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </div>
+
+              {/* 代表紹介カード */}
+              <div className="cp-rep-card">
+                <h3 className="cp-company-subhead">代表紹介</h3>
+                <div className="cp-rep-profile-row">
+                  {rep.photo_asset ? (
+                    /* eslint-disable-next-line @next/next/no-img-element */
+                    <img
+                      src={assetUrl(rep.photo_asset)}
+                      alt={`${rep.title} ${rep.name}`}
+                      width={356}
+                      height={356}
+                      decoding="async"
+                      className="cp-rep-photo"
+                    />
+                  ) : null}
+                  <div className="cp-rep-identity">
+                    <p className="cp-rep-org">{CONCEPT_PREVIEW_ORG_LEGAL_NAME}</p>
+                    <p className="cp-rep-name">
+                      {rep.title} {rep.name}
+                    </p>
+                    {rep.english_name ? (
+                      <p className="cp-rep-en">{rep.english_name}</p>
+                    ) : null}
+                    <p className="cp-rep-founded">2023年創業</p>
+                  </div>
+                </div>
+                <p className="cp-rep-bio">
+                  大手企業からスタートアップまでパートナー営業・新規事業開発・事業オペレーションに従事し、2023年にWorkAsHobbyを創業。普段お使いの業務ツールと元資料を起点に、社外送信や契約の最終判断は必ず人が確認する安全設計を徹底し、担当者が自走できる仕組みまで伴走しています。
+                </p>
+                <div className="cp-rep-links">
+                  <Link href="/company/" className="cp-inline-link">
+                    <span>代表経歴・会社詳細を見る</span>
+                    <ArrowRight className="cp-inline-icon" aria-hidden="true" />
+                  </Link>
+                </div>
+              </div>
+            </div>
+
+            {/* 企業情報テーブル */}
+            <div className="cp-company-info-card">
+              <h3 className="cp-company-subhead">企業情報</h3>
+              <dl className="cp-company-dl">
+                <div className="cp-company-dl-row">
+                  <dt>会社名</dt>
+                  <dd>
+                    {CONCEPT_PREVIEW_ORG_LEGAL_NAME}（{cp.brand_name}）
+                  </dd>
+                </div>
+                <div className="cp-company-dl-row">
+                  <dt>代表者</dt>
+                  <dd>
+                    {rep.title} {rep.name}
+                  </dd>
+                </div>
+                <div className="cp-company-dl-row">
+                  <dt>創業</dt>
+                  <dd>2023年創業</dd>
+                </div>
+                <div className="cp-company-dl-row">
+                  <dt>所在地</dt>
+                  <dd>
+                    〒{cp.headquarters.postal_code}{" "}
+                    {cp.headquarters.address_display}
+                  </dd>
+                </div>
+                <div className="cp-company-dl-row">
+                  <dt>事業内容</dt>
+                  <dd>
+                    AI活用支援（主事業：AI業務実装支援・AIエージェント構築・社内定着支援）／営業組織構築・研修／副業人材マッチング・BPO／副業支援プログラム
+                  </dd>
+                </div>
+                <div className="cp-company-dl-row">
+                  <dt>対応エリア</dt>
+                  <dd>東京都内・首都圏の対面相談および全国オンライン対応</dd>
+                </div>
+                <div className="cp-company-dl-row">
+                  <dt>窓口・ご案内</dt>
+                  <dd className="cp-company-dd-links">
+                    <Link href="/contact/" className="cp-inline-link">
+                      無料相談フォーム
+                    </Link>
+                    <Link href="/download/" className="cp-inline-link">
+                      サービス紹介資料
+                    </Link>
+                    <Link href="/company/" className="cp-inline-link">
+                      会社概要ページ
+                    </Link>
+                  </dd>
+                </div>
+              </dl>
             </div>
           </div>
         </section>
 
-        {/* Screen 8: Final Contact CTA & Application Flow */}
+        {/* 区切り11A：申込み・相談への導線 */}
         <section
           id="contact"
           className="cp-screen cp-contact-screen"
           aria-labelledby="contact-heading"
         >
-          <div className="cp-contact cp-wrap">
+          <div className="cp-wrap cp-contact">
             <div className="cp-contact-top">
               <div className="cp-contact-copy">
                 <p className="cp-contact-cue">
@@ -1550,6 +1261,11 @@ export default function ConceptPreviewPage() {
                 <p className="cp-contact-lead">
                   変えたい仕事をお聞かせください。売上や利益につながる業務から、どこにAIを組み込むかを整理します。
                 </p>
+                <ul className="cp-contact-reassurance-list">
+                  <li>初回30分無料</li>
+                  <li>1営業日以内にご返信</li>
+                  <li>しつこい営業なし</li>
+                </ul>
               </div>
 
               <div className="cp-contact-action-card">
@@ -1558,39 +1274,19 @@ export default function ConceptPreviewPage() {
                   href={CONCEPT_PREVIEW_OFFICIAL_LINKS.contact}
                 >
                   <span>AI活用について相談する</span>
-                  <svg
-                    className="cp-arrow-icon"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth={2}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M5 12h14" />
-                    <path d="m12 5 7 7-7 7" />
-                  </svg>
+                  <ArrowRight className="cp-arrow-icon" aria-hidden="true" />
                 </a>
+                <Link className="cp-contact-doc-cta" href="/download/">
+                  <FileText className="cp-inline-icon" aria-hidden="true" />
+                  <span>サービス紹介資料を見る</span>
+                </Link>
                 <p className="cp-contact-note">
-                  公式のお問い合わせページが開きます。
+                  相談ボタンから公式のお問い合わせページ（workashobby.com）が開きます。サイト内の
+                  <Link href="/contact/" className="cp-contact-inline-link">
+                    無料相談フォーム
+                  </Link>
+                  もご利用いただけます。
                 </p>
-                <a className="cp-contact-secondary-cta" href="#application-flow">
-                  <span>申込みの流れを見る</span>
-                  <svg
-                    className="cp-arrow-icon"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth={2}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M12 5v14" />
-                    <path d="m19 12-7 7-7-7" />
-                  </svg>
-                </a>
               </div>
             </div>
 
@@ -1644,38 +1340,127 @@ export default function ConceptPreviewPage() {
                   </p>
                 </li>
               </ol>
-
-              <div className="cp-contact-aux">
-                <a className="cp-contact-aux-link" href="#plans">
-                  プランを確認する
-                </a>
-                <a className="cp-contact-aux-link" href="#faq">
-                  よくある質問に戻る
-                </a>
-                <a className="cp-contact-aux-link" href="#top">
-                  ページの先頭へ戻る
-                </a>
-              </div>
             </section>
           </div>
         </section>
       </main>
 
+      {/* 区切り11B：充実フッター（土台 `/` と同等情報量） */}
       <footer className="cp-site-footer">
-        <div className="cp-site-footer-inner cp-wrap">
-          <div className="cp-site-footer-brand">
-            <p className="cp-site-footer-company">株式会社Work As Hobby</p>
-            <p className="cp-site-footer-service">AIの右腕</p>
+        <div className="cp-footer-accent-rule" aria-hidden="true" />
+        <div className="cp-wrap cp-footer-main">
+          <div className="cp-footer-grid">
+            <div className="cp-footer-brand-col">
+              <p className="cp-footer-brand-name">
+                {cp.brand_name}
+                <span className="cp-footer-brand-tag">AIの右腕</span>
+              </p>
+              <p className="cp-footer-tagline">{spec.header.logo_top_tagline}</p>
+              <h2 className="cp-footer-about-heading">
+                {CONCEPT_PREVIEW_ORG_LEGAL_NAME}について
+              </h2>
+              <p className="cp-footer-about-body">
+                {CONCEPT_PREVIEW_ORG_DESCRIPTION}
+              </p>
+              <p className="cp-footer-address">
+                〒{cp.headquarters.postal_code} {cp.headquarters.address_display}
+              </p>
+            </div>
+
+            <nav className="cp-footer-nav-cols" aria-label="フッターサイトマップ">
+              <div className="cp-footer-nav-col">
+                <h3>サービス</h3>
+                <ul>
+                  <li>
+                    <Link href="/service/">サービス一覧・標準料金</Link>
+                  </li>
+                  <li>
+                    <Link href="/service/ai/">AI業務実装支援</Link>
+                  </li>
+                  <li>
+                    <Link href="/service/ai-agent/">
+                      AIエージェント・業務自動化システム構築
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/service/ai-enablement/">
+                      社内定着・実務スキル内製化支援
+                    </Link>
+                  </li>
+                  <li>
+                    <a href="#plans">AIの右腕 料金プラン</a>
+                  </li>
+                </ul>
+              </div>
+
+              <div className="cp-footer-nav-col">
+                <h3>特徴・事例・コラム</h3>
+                <ul>
+                  <li>
+                    <a href="#strengths">支援の3本柱・安全設計</a>
+                  </li>
+                  <li>
+                    <a href="#cases">導入事例（全8社）</a>
+                  </li>
+                  <li>
+                    <Link href="/reason/">選ばれる理由・市場比較</Link>
+                  </li>
+                  <li>
+                    <Link href="/case/">支援モデル・対応業務例</Link>
+                  </li>
+                  <li>
+                    <Link href="/column/">実務コラム一覧</Link>
+                  </li>
+                </ul>
+              </div>
+
+              <div className="cp-footer-nav-col">
+                <h3>企業情報・窓口</h3>
+                <ul>
+                  <li>
+                    <Link href="/company/">会社概要・代表プロフィール</Link>
+                  </li>
+                  <li>
+                    <Link href="/download/">サービス紹介資料</Link>
+                  </li>
+                  <li>
+                    <Link href="/contact/">無料相談・お問い合わせ</Link>
+                  </li>
+                  <li>
+                    <Link href="/privacy/">プライバシーポリシー</Link>
+                  </li>
+                  <li>
+                    <Link href="/legal/">特定商取引法に基づく表記</Link>
+                  </li>
+                  <li>
+                    <Link href="/legal/terms/">利用規約</Link>
+                  </li>
+                  <li>
+                    <a href={CONCEPT_PREVIEW_OFFICIAL_LINKS.legal}>
+                      公式 特定商取引法に基づく表記
+                    </a>
+                  </li>
+                  <li>
+                    <a href={CONCEPT_PREVIEW_OFFICIAL_LINKS.privacy}>
+                      公式 プライバシーポリシー
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </nav>
           </div>
-          <nav className="cp-site-footer-links" aria-label="法務情報とページ案内">
-            <a href={CONCEPT_PREVIEW_OFFICIAL_LINKS.legal}>
-              特定商取引法に基づく表記
-            </a>
-            <a href={CONCEPT_PREVIEW_OFFICIAL_LINKS.privacy}>
-              プライバシーポリシー
-            </a>
-            <a href="#top">ページの先頭へ</a>
-          </nav>
+
+          <div className="cp-footer-bottom">
+            <p className="cp-footer-copy">
+              © 2026 {CONCEPT_PREVIEW_ORG_LEGAL_NAME}. All rights reserved.
+            </p>
+            <div className="cp-footer-bottom-links">
+              <Link href={spec.forms.sales_partnership.url}>
+                営業・協業・取材のご連絡（専用フォーム）
+              </Link>
+              <a href="#top">ページの先頭へ</a>
+            </div>
+          </div>
         </div>
       </footer>
     </div>
